@@ -3,8 +3,7 @@
 // captions that would show an empty step, the two captions are joined (Quem's draw + Sage summon, F&V's activate + destroy,
 // Azure's pass + your draw). Picks, stacking and expect: Claude, 3 Dec 21:15. Every route here plays to the end on the real
 // engine (duel.mjs unchanged) in Node before it is listed. Not here yet: enc-opening-cartesia (engine asks Quem's target
-// before Granguignol, so the spec's chain order can't be shown as written) and enc-white-fv (needs an opponent-turn fast-effect
-// window script). enc-one-card-aluber is the live one-card-aluber route.
+// before Granguignol, so the spec's chain order can't be shown as written). enc-white-fv added 4 Dec 09:15 (see its comment). enc-one-card-aluber is the live one-card-aluber route.
 const FUSE=[{act:/^Activate · Branded Fusion/},{cards:['Lubellion the Searing Dragon']},{cards:['Fallen of Albaz','Aluber the Jester of Despia']}];
 const LUB=[{act:/^Activate · Lubellion/},{cards:['Ghost Ogre & Snow Rabbit']}];
 const MJ=[{cards:['Mirrorjade the Iceblade Dragon']},{cards:['Fallen of Albaz','Lubellion the Searing Dragon']},{idle:true}];
@@ -212,4 +211,20 @@ export const ENC_ROUTES=[
    {caption:'In a new Main Phase Chain, target Titaniklad in your Graveyard and their face-up Blue-Eyes with Dark Dragon. Shuffle away Blue-Eyes and return Dark Dragon and Titaniklad to your Extra Deck.',picks:[{act:/Ecclesia and the Dark Dragon/},{cards:['Titaniklad the Ash Dragon']},{cards:['Blue-Eyes White Dragon']},{settle:true}]},
    {caption:'Normal Summon Dogmatika Ecclesia and add another The Fallen & The Virtuous.',picks:[{act:/^Normal Summon · Dogmatika Ecclesia/},{yes:true},{cards:['The Fallen & The Virtuous']}]},
    {caption:'Set the second copy for their turn and keep the rest of your hand.',picks:[{act:/^Set · The Fallen & The Virtuous/},{idle:true}]}],
-  expect:{monsters:['Dogmatika Ecclesia, the Virtuous'],spells:['The Fallen & The Virtuous'],hand:['Ash Blossom & Joyous Spring','Droll & Lock Bird','Ghost Ogre & Snow Rabbit','Mulcharmy Fuwalos'],grave:['Nadir Servant','The Fallen & The Virtuous']}}].map(r=>({...r,group:'enc'}));
+  expect:{monsters:['Dogmatika Ecclesia, the Virtuous'],spells:['The Fallen & The Virtuous'],hand:['Ash Blossom & Joyous Spring','Droll & Lock Bird','Ghost Ogre & Snow Rabbit','Mulcharmy Fuwalos'],grave:['Nadir Servant','The Fallen & The Virtuous']}},
+ // 4 Dec 09:15 (Claude, scheduled): enc-white-fv. Their turn is scripted: Blue-Eyes Normal Summons Sage and declines its search
+ // (the spec's setup). The "separate legal fast-effect window" for the Set F&V is their Battle Phase start (the engine gives no
+ // window in Main Phase once the Albaz chain has resolved and they just pass) - same choice as enc-dark-dragon-toon-quem.
+ {id:'enc-white-fv',deck:'branded',first:true,opponent:'blueeyes',title:'Bring Albaz back after Ecclesia turns him into Sanctifire',
+  hand:['Fallen of the White Dragon','The Fallen & The Virtuous','Ghost Ogre & Snow Rabbit','Ash Blossom & Joyous Spring','Droll & Lock Bird'],
+  oppHand:['Sage with Eyes of Blue','Effect Veiler','Maiden of White','Dominus Purge','Infinite Impermanence'],
+  steps:[{caption:'White\u2019s hand effect sends Titaniklad as cost and summons White.',picks:WHITE3},
+   {caption:'White\u2019s trigger summons Incredible Ecclesia from Deck.',picks:WECC3},
+   {caption:'Set The Fallen & The Virtuous.',picks:[{act:/^Set · The Fallen & The Virtuous/}]},
+   {caption:'In the End Phase, Titaniklad adds the second Fallen of the White Dragon from the Deck and leaves the original Fallen of Albaz there.',picks:[{act:/^End turn/},{act:/Titaniklad/},{cards:['Fallen of the White Dragon']},{act:/^Add the card/}]},
+   {caption:'After Sage\u2019s Normal Summon and a legal fast-effect window, Tribute Incredible Ecclesia to Special Summon the original Fallen of Albaz from the Deck.',picks:[{opp:true,act:/^Normal Summon · Sage with Eyes of Blue/},{act:/Incredible Ecclesia/},{cards:['Fallen of Albaz']}]},
+   {caption:'On the next Chain, activate Albaz discarding Ogre.',picks:[{act:/Fallen of Albaz/},{cards:['Ghost Ogre & Snow Rabbit']}]},
+   {caption:'Resolve Albaz with Sage to summon Albion the Sanctifire Dragon.',picks:[{cards:['Albion the Sanctifire Dragon']},{cards:['Sage with Eyes of Blue']},{settle:true}]},
+   {caption:'In a separate legal fast-effect window, activate the Set The Fallen & The Virtuous in revival mode, targeting Albaz in GY.',picks:[{opp:true,act:/^Enter Battle Phase/},{act:/^(Activate|Chain) · The Fallen & The Virtuous/},{act:/^Special Summon 1 monster from either GY/},{cards:['Fallen of Albaz']}]},
+   {caption:'Resolve the revival; do not try a second use of Albaz\u2019s once-per-turn effect.',picks:[{opp:true,act:/^Do not chain/},{settle:true}]}],
+  expect:{monsters:['Fallen of the White Dragon','Albion the Sanctifire Dragon','Fallen of Albaz'],hand:['Fallen of the White Dragon','Ash Blossom & Joyous Spring','Droll & Lock Bird'],grave:['Titaniklad the Ash Dragon','Incredible Ecclesia, the Virtuous','Ghost Ogre & Snow Rabbit','The Fallen & The Virtuous']}}].map(r=>({...r,group:'enc'}));
