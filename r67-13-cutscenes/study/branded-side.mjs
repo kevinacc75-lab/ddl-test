@@ -3,7 +3,10 @@
 // by Claude. Label kept: "Authored by ChatGPT - pending Seto/team fact check". Card codes: Claude, from decks.json.
 export const SIDE_SOURCE='Authored by ChatGPT (3 Dec 2026) · pending Seto/team fact check · starting plans, not simulator results';
 const NIB=27204311,BAN=24203749,ARR=4227096,EVE=15693423,TYP=14883228,RET=17751597,FUW=42141493,OGR=59438930,DRO=94145021;
-export const SIDE_CARDS=[[NIB,2],[BAN,3],[ARR,3],[EVE,3],[TYP,3],[RET,1]];
+// 3 Dec 22:30 (Kevy, live): new Side Deck. The six plans below were written for the OLD 15 (Nibiru x2, Bandit, Arrest,
+// Evenly, Typhoon, Retribution), so the Study page hides them until dot writes plans for this list.
+export const SIDE_CARDS=[[8267140,3],[10045474,3],[52038441,3],[NIB,3],[73642296,3]];
+export const SIDE_PLANS_PENDING='Your Side Deck changed on 3 Dec (3 Cosmic Cyclone, 3 Infinite Impermanence, 3 Ghost Mourner, 3 Nibiru, 3 Ghost Belle). The side-in / side-out plans were written for your old 15, so they are hidden until new ones are written. The game plans below still apply.';
 export const SIDE_INTRO='Six starting plans for Games 2–3. Use one row from the list; don’t stack two rows. Every card you bring in replaces one you take out. The Extra Deck stays untouched. “Going first” and “going second” mean the turn order for the next game.';
 export const MATCHUPS=[
  {id:'toon',name:'Toon',deck:'Ink Riot / Toons (2026)',plans:[

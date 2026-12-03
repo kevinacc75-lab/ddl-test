@@ -3,7 +3,7 @@
 // Deck, Extra Deck, Combos (each with "Watch it" into Combo Theatre when the route is playable) and Side plans for the
 // CURRENT 15-card Side Deck (ChatGPT, 3 Dec). Display only: nothing here changes a deck or a duel.
 import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
-import {SIDE_SOURCE,SIDE_CARDS,SIDE_INTRO,MATCHUPS,SIDE_REMINDERS} from './study/branded-side.mjs';
+import {SIDE_SOURCE,SIDE_CARDS,SIDE_INTRO,MATCHUPS,SIDE_REMINDERS,SIDE_PLANS_PENDING} from './study/branded-side.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // v10 combo scroll > Combo Theatre route (same line, same hand idea). Theatre-only routes are listed after these.
 export const WATCH={'c-aluber':'one-card-aluber','c-opening':'opening-quem','c-white':'white-dragon','c-sarc':'gold-sarc','c-spirits':'high-spirits','c-albaz2':'albaz-eats','c-ecclesia':'ecclesia-albaz'};
@@ -75,13 +75,13 @@ ${c.sensei?`<p class="st-sensei"><b>${c.theatreOnly?'Note':'Sensei'}:</b> ${esc(
 <div class="st-cfoot">${c.route?`<button type="button" class="st-watch" data-watch="${esc(c.route)}">▶ Watch it</button>`:'<span class="muted small">Not in Combo Theatre yet.</span>'}${c.tested?'<span class="st-ok">engine-tested</span>':''}</div></article>`).join('')}</div>`}
  function sideTab(){const m=MATCHUPS.find(x=>x.id===mu),p=m.plans.find(x=>x.turn===turn),cnt=sideCount(p,data.main);
   const row=x=>`<li class="st-io st-${x[0]}"><button type="button" class="st-ioart${fc(x[1])}" data-code="${x[1]}" style="background-image:url('${esc(crop(x[1]))}')" aria-label="${esc(nm(x[1]))}"></button><div><p><span class="st-pill">${x[0]==='in'?'IN':'OUT'} ×${x[2]}</span> <b>${esc(nm(x[1]))}</b></p><p>${esc(x[3])}</p></div></li>`;
-  return `<p class="st-lead">${esc(SIDE_INTRO)}</p>
+  return `<p class="st-lead">${esc(SIDE_PLANS_PENDING||SIDE_INTRO)}</p>
 <div class="st-sidecards">${SIDE_CARDS.map(([c,n])=>`<button type="button" class="st-sc" data-code="${c}"><span style="background-image:url('${esc(full(c))}')"></span><small>${esc(nm(c))} ×${n}</small></button>`).join('')}</div>
 <div class="st-chips" role="group" aria-label="Matchup">${MATCHUPS.map(x=>`<button type="button" data-mu="${x.id}" aria-pressed="${x.id===mu}">${esc(x.name)}</button>`).join('')}</div>
 <div class="st-chips" role="group" aria-label="Turn order next game"><button type="button" data-turn="first" aria-pressed="${turn==='first'}">Going first</button><button type="button" data-turn="second" aria-pressed="${turn==='second'}">Going second</button></div>
-<section class="st-plan"><h3>${esc(m.name)} <span class="muted">· ${esc(m.deck)} · going ${turn}</span></h3><p class="st-headline">${esc(p.headline)}</p>
+${SIDE_PLANS_PENDING?'':`<section class="st-plan"><h3>${esc(m.name)} <span class="muted">· ${esc(m.deck)} · going ${turn}</span></h3><p class="st-headline">${esc(p.headline)}</p>
 <p class="st-count ${cnt.ok?'':'st-warn'}">${cnt.ins} in / ${cnt.outs} out · stays 40/15/15${cnt.ok?'':' · CHECK: counts do not match'}</p>
-<ul class="st-iolist">${p.io.filter(x=>x[0]==='in').map(row).join('')}${p.io.filter(x=>x[0]==='out').map(row).join('')}</ul></section>
+<ul class="st-iolist">${p.io.filter(x=>x[0]==='in').map(row).join('')}${p.io.filter(x=>x[0]==='out').map(row).join('')}</ul></section>`}
 ${gamePlan()}
 <section class="st-remind"><h3>Three reminders before you play</h3>${SIDE_REMINDERS.map(([h,t],i)=>`<p><b>${i+1}. ${esc(h)}</b> ${esc(t)}</p>`).join('')}</section>
 <p class="muted small">${esc(SIDE_SOURCE)}.</p>`}
@@ -127,7 +127,7 @@ ${f.map(([k,l])=>`<h4>${l}</h4><p>${esc(p[k])}</p>`).join('')}
 <div class="st-combos">${list.map(x=>{const t=x[turn]||{};return `<article class="st-combo st-sev${x.severity}"><header><span class="st-belt">${esc(sev[x.severity]||'')}</span><h3>${esc(x.card)}</h3><p>${esc(x.threat)}</p></header>
 <h4>How to play around it · going ${turn}</h4><p>${esc(t.howTo)}</p>${t.bait?`<h4>Bait it with</h4><p>${esc(t.bait)}</p>`:''}${t.hold?`<h4>Hold back</h4><p>${esc(t.hold)}</p>`:''}
 <h4>The tell</h4><p>${esc(x.tell)}</p><h4>If it lands anyway</h4><p>${esc(x.ifItLands)}</p>
-${x.sideAnswer?.length?`<p class="st-board"><b>Side answer:</b> ${x.sideAnswer.map(([c,n])=>link(c)+(n>1?' ×'+n:'')).join(' · ')}</p>`:''}${cardsRow(x.cards)}</article>`}).join('')}</div>
+${x.sideAnswer?.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).length?`<p class="st-board"><b>Side answer:</b> ${x.sideAnswer.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).map(([c,n])=>link(c)+(n>1?' ×'+n:'')).join(' · ')}</p>`:''}${cardsRow(x.cards)}</article>`}).join('')}</div>
 <p class="muted small">${esc(prac.source)}</p>`}
  const showBtns=()=>`<div class="st-qnav"><button type="button" data-pstep="-1" ${pi===0?'disabled':''}>‹ Back</button>${reveal?'':'<button type="button" class="st-watch" data-reveal>Show answer</button>'}<button type="button" ${reveal?'class="st-watch"':''} data-pstep="1" ${pi===(prac[pk].length-1)?'disabled':''}>Next ›</button></div>`;
  const ol=a=>`<ol>${(a||[]).map(x=>`<li>${esc(String(x).replace(/^\d+\.\s*/,''))}</li>`).join('')}</ol>`;
@@ -185,7 +185,7 @@ ${a!=null?`<p class="st-qres ${a===q.best?'ok':'no'}">${a===q.best?'Right!':'Not
   else if(x)h+=`<span class="st-tag st-extra">Extra Deck</span><h3>${esc(x.name)}${x.count>1?' ×'+x.count:''}</h3><p class="muted">Materials: ${esc(x.materials)}</p><h4>How you make it</h4><p>${esc(x.made)}</p><h4>What it does</h4><p>${esc(x.does)}</p><h4>Its job</h4><p>${esc(x.job)}</p><h4>Sensei tip</h4><p class="st-sensei">${esc(x.tip)}</p>`;
   else{h+=`<span class="st-tag st-side">${side?'Side Deck':'Card'}</span><h3>${esc(nm(code))}${side&&side[1]>1?' ×'+side[1]:''}</h3>`;
    const uses=MATCHUPS.flatMap(mm=>mm.plans.flatMap(p=>p.io.filter(i=>i[1]===code).map(i=>`<li><b>${esc(mm.name)}, going ${p.turn}:</b> ${i[0]==='in'?'IN':'OUT'} ×${i[2]}. ${esc(i[3])}</li>`)));
-   if(uses.length)h+=`<h4>In your side plans</h4><ul class="st-uses">${uses.join('')}</ul>`;
+   if(uses.length&&!SIDE_PLANS_PENDING)h+=`<h4>In your side plans</h4><ul class="st-uses">${uses.join('')}</ul>`;
    if(s)h+=`<h4>Sensei tip (v10)</h4><p class="st-sensei">${esc(s.watch)}</p>`}
   h+=`<p><button type="button" class="st-official" data-card="${code}">Official card text</button></p></div></div>`;
   sheet.innerHTML=h;sheet.hidden=false;sheet.scrollTop=0;sheet.querySelector('[data-sheet-close]').focus({preventScroll:true})}

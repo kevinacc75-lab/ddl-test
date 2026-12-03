@@ -48,11 +48,12 @@ export const BRANDED_ROUTES=[
    {caption:'Normal Summon Aluber and add Branded Fusion to your hand.',
     picks:[{act:/^Normal Summon · Aluber/},{yes:true},{cards:['Branded Fusion']}]},
    {caption:'Use Branded Fusion to make Lubellion with another Albaz and Aluber from your Deck.',
-    picks:[{act:/^Activate · Branded Fusion/},{cards:['Lubellion the Searing Dragon']},{cards:['Fallen of Albaz','Aluber the Jester of Despia']}]},
+    /* 3 Dec 22:30: Kevy's list now has 1 Albaz + 2 White Dragon, so the "other Albaz" is White Dragon (always treated as Albaz) */
+    picks:[{act:/^Activate · Branded Fusion/},{cards:['Lubellion the Searing Dragon']},{cards:['Fallen of the White Dragon','Aluber the Jester of Despia']}]},
    {caption:'Put Quem\'s effect on the Chain first, targeting one Albaz in your Graveyard, then activate Lubellion and discard one card.',
     picks:[{act:/Guiding Quem/},{cards:['Fallen of Albaz']},{act:/Lubellion/},{cards:['Ash Blossom & Joyous Spring']}]},
    {caption:'Resolve Lubellion first: shuffle it back with the other Albaz to summon Mirrorjade.',
-    picks:[{cards:['Mirrorjade the Iceblade Dragon']},{cards:['Fallen of Albaz','Lubellion the Searing Dragon'],last:true}]},
+    picks:[{cards:['Mirrorjade the Iceblade Dragon']},{cards:['Fallen of the White Dragon','Lubellion the Searing Dragon']}]},
    {caption:'Resolve Quem next to bring back the Albaz you targeted.',
     picks:[{pos:'Fallen of Albaz'},{idle:true}]}
   ],
