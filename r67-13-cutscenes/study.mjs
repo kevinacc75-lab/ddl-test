@@ -12,8 +12,12 @@ const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['sy
 // 3 Dec 19:00: Play around (88), Practice (hand trainer r2 60, puzzles 40, board breakers 18, choke points r3 60, mistakes 40) and the
 // 7-day path = ChatGPT dot's RELAY-464/465/466 files, merged into study/practice.json. Pending Seto/team fact check.
 export const OPP={toon:'Ink Riot',toonfriend:'Toons (2026)',blueeyes:'Azure Sovereign',kashtira:'Sealed Horizon',mikanko:'Borrowed Bosses',sky:'Zero Protocol',luna:'Moonlit Hunt',hero:'HERO - Mask & Vision',dtw:'Time Typhoon'};
-export const PKINDS=[['hands','Opening hands'],['puzzles','Puzzles'],['drills','Board breakers'],['choke','Hand-trap timing'],['mistakes','Mistakes']];
-const PATH_TAB={'Combos':'combos','Extra Deck':'extra','Discard for costs':'costs','Side & matchups':'side','Main Deck':'deck','Synergy':'synergy','Rules':'rules','Tips':'tips','Quiz':'quiz'};
+export const PKINDS=[['hands','Opening hands'],['puzzles','Puzzles'],['drills','Board breakers'],['choke','Hand-trap timing'],['mistakes','Mistakes'],['siderow','Pick your Side'],['synchro','Dark Dragon or Champions?']];
+// 4 Dec 00:15: RELAY-471 (dot, new list) merged at build time: n471-* items first in each kind, Pick your Side rows, Side answers, 9 game plans,
+// 31 tips, Quiz r3, 7-day path r2, White Dragon Why r2. Items needing a 2nd Albaz or old Side cards moved to practice.retired.
+// 4 Dec 06:15: dot's RELAY-469 errata applied at build time (Claude): 70 field patches, synergy graph Dark Dragon node/edges, opening-quem
+// captions + Why, v10 Opening combo wording; h30, p03, m25, m28, m36, m39, m40 restored with the errata fixes (8 HOLD rows stay retired).
+const PATH_TAB={'Combos':'combos','Extra Deck':'extra','Discard for costs':'costs','Side & matchups':'side','Main Deck':'deck','Synergy':'synergy','Rules':'rules','Tips':'tips','Quiz':'quiz','Play around':'play','Practice':'practice','7-day path':'path'};
 const PATH_KIND={hand:'hands',puzzle:'puzzles',drill:'drills',choke:'choke',mistake:'mistakes'};
 // 3 Dec 18:15: Combo Encyclopedia (27), Synergy, Vs hand traps, Tips and matchup game plans = ChatGPT dot's RELAY-462/463 Study JSON,
 // merged into study/extra.json (codes checked against the 40/15/15 list, Watch it ids against the live routes). Pending Seto/team fact check.
@@ -112,7 +116,7 @@ ${g.locks.map(l=>`<p class="st-count st-warn"><b>Lock:</b> ${esc(l.text)}</p>`).
 <div class="st-chips" role="group" aria-label="Tip type">${TIP_TAGS.filter(([k])=>k==='all'||T.some(t=>t.tag===k)).map(([k,l])=>`<button type="button" data-tip="${k}" aria-pressed="${tipTag===k}">${l} · ${k==='all'?T.length:T.filter(t=>t.tag===k).length}</button>`).join('')}</div>
 <ol class="st-tips">${list.map(t=>`<li><p>${esc(t.text)}</p><p class="st-tipcards"><span class="st-tag">${esc(t.tag)}</span> ${t.cards.map(link).join(' · ')}</p></li>`).join('')}</ol>
 <p class="muted small">${esc(ext.source)}</p>`}
- function gamePlan(){const g=ext?.matchups?.find(x=>x.id===mu);if(!g)return '';const p=g[turn]||{};
+ function gamePlan(id=mu){const g=ext?.matchups?.find(x=>x.id===id);if(!g)return '';const p=g[turn]||{};
   const f=[['plan','Plan'],['holdFor','Hold your hand traps for'],['baitOut','Bait'],['breakers','Board breakers'],['order','Order']].filter(([k])=>p[k]);
   return `<section class="st-plan st-game"><h3>Game plan <span class="muted">· going ${turn}</span></h3><p class="st-headline">${esc(g.bigIdea)}</p>
 ${f.map(([k,l])=>`<h4>${l}</h4><p>${esc(p[k])}</p>`).join('')}
@@ -124,7 +128,7 @@ ${f.map(([k,l])=>`<h4>${l}</h4><p>${esc(p[k])}</p>`).join('')}
   return `<p class="st-lead">The cards and plays from each opponent that hurt Branded most, and how to play around them. Pick a deck and turn order.</p>
 <div class="st-chips" role="group" aria-label="Opponent deck">${Object.entries(OPP).map(([k,n])=>`<button type="button" data-pa="${k}" aria-pressed="${k===paOpp}">${esc(n)} · ${P.filter(x=>x.opponent===k).length}</button>`).join('')}</div>
 <div class="st-chips" role="group" aria-label="Turn order"><button type="button" data-turn="first" aria-pressed="${turn==='first'}">Going first</button><button type="button" data-turn="second" aria-pressed="${turn==='second'}">Going second</button></div>
-<div class="st-combos">${list.map(x=>{const t=x[turn]||{};return `<article class="st-combo st-sev${x.severity}"><header><span class="st-belt">${esc(sev[x.severity]||'')}</span><h3>${esc(x.card)}</h3><p>${esc(x.threat)}</p></header>
+${gamePlan(paOpp)}<div class="st-combos">${list.map(x=>{const t=x[turn]||{};return `<article class="st-combo st-sev${x.severity}"><header><span class="st-belt">${esc(sev[x.severity]||'')}</span><h3>${esc(x.card)}</h3><p>${esc(x.threat)}</p></header>
 <h4>How to play around it · going ${turn}</h4><p>${esc(t.howTo)}</p>${t.bait?`<h4>Bait it with</h4><p>${esc(t.bait)}</p>`:''}${t.hold?`<h4>Hold back</h4><p>${esc(t.hold)}</p>`:''}
 <h4>The tell</h4><p>${esc(x.tell)}</p><h4>If it lands anyway</h4><p>${esc(x.ifItLands)}</p>
 ${x.sideAnswer?.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).length?`<p class="st-board"><b>Side answer:</b> ${x.sideAnswer.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).map(([c,n])=>link(c)+(n>1?' ×'+n:'')).join(' · ')}</p>`:''}${cardsRow(x.cards)}</article>`}).join('')}</div>
@@ -133,7 +137,7 @@ ${x.sideAnswer?.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).length?`<p class="s
  const ol=a=>`<ol>${(a||[]).map(x=>`<li>${esc(String(x).replace(/^\d+\.\s*/,''))}</li>`).join('')}</ol>`;
  const field=f=>[...(f.monsters||[]).map(m=>m.code?nm(m.code)+(m.pos&&m.pos!=='atk'?' ('+m.pos+')':''):m.name+(m.pos&&m.pos!=='atk'?' ('+m.pos+')':'')),...(f.spellTrap||[]).map(c=>(c.code?nm(c.code):c.name)+(c.set?' (Set)':'')),...(f.field?[typeof f.field==='number'?nm(f.field):f.field]:[])];
  function practiceItem(x){
-  if(pk==='hands')return {q:`<p class="st-headline">${x.first?'Going first':'Going second'}. What's your line?</p>${cardsRow(x.hand)}${x.draw?`<p class="muted">Draw: ${link(x.draw)}</p>`:''}`,
+  if(pk==='hands')return {q:`<p class="st-headline">${x.postSide?pill('Game 2/3, after siding')+' ':''}${x.first?'Going first':'Going second'}. What's your line?</p>${cardsRow(x.hand)}${x.draw?`<p class="muted">Draw: ${link(x.draw)}</p>`:''}`,
    a:`<p>${pill(x.rating)} ${esc(x.bestLine)}</p>${ol(x.steps)}${x.endBoard?.length?`<p class="st-board"><b>End board:</b> ${x.endBoard.map(link).join(' · ')}</p>`:''}<h4>If it goes wrong</h4><p>${esc(x.backup)}</p><h4>Hold</h4><p>${esc(x.hold)}</p>`};
   if(pk==='puzzles'){const y=x.you||{},t=x.them||{};return {q:`<p>${pill(['','★','★★','★★★'][x.difficulty]||'')} ${pill(x.goal)} vs ${esc(OPP[x.opponent]||x.opponent)} · ${esc(x.turn==='theirs'?'their turn':'your turn')}, ${esc(x.phase)} · LP ${x.lp?.you??8000} / ${x.lp?.them??8000}</p>
 <p class="st-headline">${esc(x.prompt)}</p><h4>Your hand</h4>${cardsRow(y.hand)}${field(y).length?`<p><b>Your field:</b> ${field(y).map(esc).join(' · ')}</p>`:''}${y.gy?.length?`<p><b>Your GY:</b> ${y.gy.map(link).join(' · ')}</p>`:''}
@@ -141,9 +145,15 @@ ${x.sideAnswer?.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).length?`<p class="s
 ${hint?`<p class="st-sensei"><b>Hint:</b> ${esc(x.hint)}</p>`:reveal?'':'<p><button type="button" data-hint class="st-link">Need a hint?</button></p>'}`,
    a:`${ol(x.solution)}<p class="st-sensei"><b>Key idea:</b> ${esc(x.why)}</p>${(x.wrongTries||[]).map(w=>`<p><b>Tempting:</b> ${esc(w.try)} <span class="muted">— ${esc(w.fails)}</span></p>`).join('')}`}}
   if(pk==='drills'){const b=x.board||{},sd=x.afterSide||{},io=(a,w)=>a?.length?`<b>${w}:</b> `+a.map(([c,n])=>link(c)+' ×'+n).join(' · '):'';return {q:`<p class="st-headline">Going second vs ${esc(OPP[x.opponent]||x.opponent)}. How do you break this?</p><p><b>Monsters:</b> ${(b.monsters||[]).map(esc).join(' · ')||'none'}</p><p><b>Spells/Traps:</b> ${(b.spellTrap||[]).map(esc).join(' · ')||'none'} · <b>Hand:</b> ${esc(b.hand)}</p>`,
-   a:`<h4>What actually stops you</h4><ul>${(x.stoppers||[]).map(s=>`<li><b>${esc(s.card)}:</b> ${esc(s.stops)}</li>`).join('')}</ul><h4>Main Deck only</h4><p>${esc(x.mainOnly?.plan)}</p>${ol(x.mainOnly?.order)}<h4>After siding</h4><p>${io(sd.in,'In')} ${io(sd.out,'Out')}</p><p>${esc(sd.plan)}</p>${ol(sd.order)}<h4>Keep for their next turn</h4><p>${esc(x.keepForNextTurn)}</p>`}}
+   a:`<h4>What actually stops you</h4><ul>${(x.stoppers||[]).map(s=>`<li><b>${esc(s.card)}:</b> ${esc(s.stops)}</li>`).join('')}</ul><h4>Main Deck only</h4><p>${esc(x.mainOnly?.plan)}</p>${ol(x.mainOnly?.order)}${x.afterSideRetired?'<h4>After siding</h4><p class="muted">This after-side line used your old Side Deck, so it is hidden until it is rewritten for the new one.</p>':`<h4>After siding</h4><p>${io(sd.in,'In')} ${io(sd.out,'Out')}</p><p>${esc(sd.plan)}</p>${ol(sd.order)}`}<h4>Keep for their next turn</h4><p>${esc(x.keepForNextTurn)}</p>`}}
   if(pk==='choke')return {q:`<p class="st-headline">${esc(OPP[x.opponent]||x.opponent)} opens with this hand. Where do you use your hand trap?</p><p>${(x.hand||[]).map(esc).join(' · ')}</p>`,
    a:`<h4>Their line</h4>${ol(x.theirLine)}<h4>The choke point</h4><p><b>${esc(x.choke?.use)}</b> at ${esc(x.choke?.when)}.</p><p class="muted">After it: ${esc(x.choke?.after)}</p><h4>Tempting but worse</h4><p><b>${esc(x.wrong?.when)}</b> ${esc(x.wrong?.why)}</p><h4>Droll or Fuwalos?</h4><p>${esc(x.drollFuwalos)}</p>`};
+  if(pk==='siderow'){const [mid,tt]=String(x.answer).split(':'),m=MATCHUPS.find(z=>z.id===mid),pl=m?.plans.find(z=>z.turn===tt);
+   const io=pl?`<ul class="st-iolist st-iomini">${pl.io.map(r=>`<li><span class="st-pill">${r[0]==='in'?'IN':'OUT'} ×${r[2]}</span> ${link(r[1])}</li>`).join('')}</ul>`:'';
+   return {q:`<p class="st-headline">Game 2/3 vs ${esc(OPP[x.matchup]||x.matchup)} · you go ${esc(x.turn)}. Which Side row do you use?</p><ul>${(x.saw||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="muted">Think about which cards come in and out, then check.</p>`,
+    a:`<p>${pill(m?m.name+' · going '+tt:x.answer)} ${esc(pl?.headline||'')}</p>${io}<p class="st-sensei"><b>Why:</b> ${esc(x.why)}</p>`}}
+  if(pk==='synchro')return {q:`<p class="st-headline">Level 8 Synchro: Ecclesia and the Dark Dragon, The Three Champions of Swordsoul, or neither?</p><ul>${(x.saw||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${pi===0&&prac.synchroIntro?`<p class="muted small">${esc(prac.synchroIntro)}</p>`:''}`,
+   a:`<p>${pill(x.answer)} ${esc(x.advice)}</p><p class="st-sensei"><b>Trade-off:</b> ${esc(x.tradeoff)}</p>`};/* 4 Dec: dot's Synchro decision guide (RELAY-471 Part A) */
   return {q:`<p class="st-headline">${esc(x.board)}</p><p><b>You're tempted to:</b> ${esc(x.wrong)}</p><p class="muted">What's wrong with that, and what's better?</p>${cardsRow(x.cards)}`,a:`<p>${esc(x.why)}</p><p class="st-sensei"><b>Better:</b> ${esc(x.right)}</p>`}}
  function practiceTab(){if(!prac)return noExt;const L=prac[pk];if(!L?.length)return noExt;pi=Math.min(pi,L.length-1);const x=L[pi],it=practiceItem(x);
   return `<p class="st-lead">Try it yourself first, then tap <b>Show answer</b>. Nothing is saved.</p>
@@ -156,6 +166,7 @@ ${hint?`<p class="st-sensei"><b>Hint:</b> ${esc(x.hint)}</p>`:reveal?'':'<p><but
    if(s.what==='theatre'&&BRANDED_ROUTES.some(r=>r.id===s.ref))return `<button type="button" class="st-link" data-watch="${esc(s.ref)}">▶ Watch ${esc(BRANDED_ROUTES.find(r=>r.id===s.ref).title)}</button>`;
    if(s.what==='quiz')return `<button type="button" class="st-link" data-go-quiz="${Number(s.ref)-1}">Quiz question ${esc(s.ref)}</button>`;
    const k=PATH_KIND[s.what];if(k){const i=prac[k]?.findIndex(x=>x.id===s.ref);if(i>=0)return `<button type="button" class="st-link" data-go-prac="${k}:${i}">Open ${esc(s.ref)}</button>`}
+   if(s.what==='theatre')return `${esc(s.ref)} <span class="muted">(not in Combo Theatre yet)</span>`;
    if(s.what==='duel')return `<span class="muted">Close Study and start a duel: Branded vs ${esc(OPP[s.ref]||s.ref)}.</span>`;return esc(s.ref)};
   return `<p class="st-lead">Seven 25-minute sessions, from the main line to piloting against Toon, Blue-Eyes and Kashtira. Tap a step to open it.</p>
 <div class="st-chips" role="group" aria-label="Day">${P.map((x,i)=>`<button type="button" data-day="${i}" aria-pressed="${i===day}">Day ${x.day}</button>`).join('')}</div>
@@ -186,7 +197,8 @@ ${a!=null?`<p class="st-qres ${a===q.best?'ok':'no'}">${a===q.best?'Right!':'Not
   else{h+=`<span class="st-tag st-side">${side?'Side Deck':'Card'}</span><h3>${esc(nm(code))}${side&&side[1]>1?' ×'+side[1]:''}</h3>`;
    const uses=MATCHUPS.flatMap(mm=>mm.plans.flatMap(p=>p.io.filter(i=>i[1]===code).map(i=>`<li><b>${esc(mm.name)}, going ${p.turn}:</b> ${i[0]==='in'?'IN':'OUT'} ×${i[2]}. ${esc(i[3])}</li>`)));
    if(uses.length&&!SIDE_PLANS_PENDING)h+=`<h4>In your side plans</h4><ul class="st-uses">${uses.join('')}</ul>`;
-   if(s)h+=`<h4>Sensei tip (v10)</h4><p class="st-sensei">${esc(s.watch)}</p>`}
+   const sn=data.sideNotes?.[code];if(sn){h+=`<h4>What it does</h4><p>${esc(sn.does)}</p><h4>Why it's in your Side</h4><p>${esc(sn.why)}</p><h4>Sensei tip</h4><p class="st-sensei">${esc(sn.tip)}</p>`}
+   else if(s)h+=`<h4>Sensei tip (v10)</h4><p class="st-sensei">${esc(s.watch)}</p>`}
   h+=`<p><button type="button" class="st-official" data-card="${code}">Official card text</button></p></div></div>`;
   sheet.innerHTML=h;sheet.hidden=false;sheet.scrollTop=0;sheet.querySelector('[data-sheet-close]').focus({preventScroll:true})}
  const closeSheet=()=>{sheet.hidden=true;sheet.innerHTML=''};

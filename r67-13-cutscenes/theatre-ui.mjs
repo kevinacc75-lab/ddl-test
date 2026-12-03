@@ -49,7 +49,7 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
 <div class="tb-controls"><button type="button" data-th="back">⏮ Back</button><button type="button" class="tb-whybtn" data-th="why" aria-pressed="false" hidden>💡 Why?</button><button type="button" class="tb-main" data-th="main">▶</button><button type="button" data-th="replay">↺ Replay</button><button type="button" data-th="exit">✕ Exit</button></div>`;
  document.body.append(bar);
  let last=null,lastX=null,whyOn=false,WHY=null;
- /* 3 Dec 19:00: "Why?" notes per step (ChatGPT dot, RELAY-466 Part C), 9 of the 10 routes (white-dragon's notes follow an older step order). */
+ /* 3 Dec 19:00: "Why?" notes per step (ChatGPT dot, RELAY-466 Part C), all 10 routes (4 Dec: white-dragon = dot's White Dragon Why r2, RELAY-471). */
  fetch('./theatre/why-branded.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{WHY=j?.routes||null;if(lastX)state(lastX)}).catch(()=>{});
  bar.addEventListener('click',e=>{const b=e.target.closest?.('[data-th]');if(!b||!last)return;const t=last.theatre,v=theatreView(t,last.paused);
   if(b.dataset.th==='main'){if(v.mode==='end'){rewind(0);return}$('#pause')?.click();return}

@@ -2,6 +2,7 @@
 // used word for word. Picks (what the engine is told to do) and the stacked hand: Claude. A route is only listed in the
 // Theatre once tests/theatre-routes.test.mjs plays it to the end on the real engine.
 import {ENC_ROUTES} from './routes-branded-enc.mjs';
+import {DD_ROUTES} from './routes-branded-dd.mjs';/* 4 Dec: six more Dark Dragon lines (dot's RELAY-471 Part A) */
 export const BRANDED_ROUTES=[
  {id:'one-card-aluber',deck:'branded',first:true,title:'One-card Aluber',
   hand:['Aluber the Jester of Despia','Nadir Servant','Ghost Ogre & Snow Rabbit','Droll & Lock Bird','Ash Blossom & Joyous Spring'],
@@ -43,18 +44,18 @@ export const BRANDED_ROUTES=[
   steps:[
    {caption:'Use Branded Opening to discard one card and summon Quem from your Deck in Defense Position.',
     picks:[{act:/^Activate · Branded Opening/},{cards:['Ghost Ogre & Snow Rabbit']},{cards:['Guiding Quem, the Virtuous']},{act:/Special Summon/}]},
-   {caption:'Use Quem to send Albaz from your Deck to the Graveyard.',
+   {caption:'Use Quem to send the original Fallen of Albaz from your Deck to the Graveyard.',
     picks:[{act:/Guiding Quem/},{cards:['Fallen of Albaz']}]},
    {caption:'Normal Summon Aluber and add Branded Fusion to your hand.',
     picks:[{act:/^Normal Summon · Aluber/},{yes:true},{cards:['Branded Fusion']}]},
-   {caption:'Use Branded Fusion to make Lubellion with another Albaz and Aluber from your Deck.',
+   {caption:'Use Branded Fusion to make Lubellion with Fallen of the White Dragon and Aluber from your Deck.',
     /* 3 Dec 22:30: Kevy's list now has 1 Albaz + 2 White Dragon, so the "other Albaz" is White Dragon (always treated as Albaz) */
     picks:[{act:/^Activate · Branded Fusion/},{cards:['Lubellion the Searing Dragon']},{cards:['Fallen of the White Dragon','Aluber the Jester of Despia']}]},
-   {caption:'Put Quem\'s effect on the Chain first, targeting one Albaz in your Graveyard, then activate Lubellion and discard one card.',
+   {caption:'Put Quem\'s effect on the Chain first, targeting original Fallen of Albaz in your Graveyard, then activate Lubellion and discard one card.',
     picks:[{act:/Guiding Quem/},{cards:['Fallen of Albaz']},{act:/Lubellion/},{cards:['Ash Blossom & Joyous Spring']}]},
-   {caption:'Resolve Lubellion first: shuffle it back with the other Albaz to summon Mirrorjade.',
+   {caption:'Resolve Lubellion first: shuffle it back with White Dragon to summon Mirrorjade.',
     picks:[{cards:['Mirrorjade the Iceblade Dragon']},{cards:['Fallen of the White Dragon','Lubellion the Searing Dragon']}]},
-   {caption:'Resolve Quem next to bring back the Albaz you targeted.',
+   {caption:'Resolve Quem to revive the original Fallen of Albaz you targeted.',
     picks:[{pos:'Fallen of Albaz'},{idle:true}]}
   ],
   expect:{monsters:['Guiding Quem, the Virtuous','Aluber the Jester of Despia','Mirrorjade the Iceblade Dragon','Fallen of Albaz']}},
@@ -163,4 +164,4 @@ export const BRANDED_ROUTES=[
   expect:{monsters:['Alba-Lenatus the Abyss Dragon'],spells:['Branded in White']}}
 ];
 // 3 Dec 21:15: 19 more lines from dot's Combo Encyclopedia (group 'enc'), listed after the guide routes.
-BRANDED_ROUTES.push(...ENC_ROUTES);
+BRANDED_ROUTES.push(...ENC_ROUTES,...DD_ROUTES);
