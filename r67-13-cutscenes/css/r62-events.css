@@ -100,3 +100,43 @@ body.in-duel[data-pc-play="1"][data-compact-footer="1"]:not(#_):not(#_):not(#_):
    row; without scroll padding a row scrolled to the sheet's top (Shift+Tab) or to a static/compact/hidden footer's edge has its ring clipped.
    8 px top and bottom on tablets; this is ring room, not footer padding. The sticky rule above is more specific and keeps cover+8 (not stacked). */
 body.in-duel.tablet-stage[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column{scroll-padding-top:8px;scroll-padding-bottom:8px}
+
+/* r20 (LOW-427-1, ChatGPT RELAY-430): generic card rows with a sibling Inspect (app.mjs renderDecisionBody). The row is as tall as its answer button and Inspect stretches to it in an inline column, so Inspect no longer sets the row height (rows measured shorter than r19, RELAY-431). The look follows the nested .choice .inspect. Every mode, not only Play. */
+#choices .choice-row-insp{display:flex;align-items:stretch;gap:6px}
+#choices .choice-row-insp>.choice{flex:1 1 auto;min-width:0}
+#choices .choice-row-insp>.inspect{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:0;height:auto;align-self:stretch;padding:0 4px;color:var(--mint);font-size:12px;border-radius:6px;cursor:pointer}
+body.in-duel:not(#_):not(#_) #duel .decision-column #choices .choice-row-insp>.inspect{height:auto!important;min-height:44px!important}
+#choices .choice-row-insp>.inspect:focus-visible{outline:2px solid var(--lt-ivory,#f4e9d0);outline-offset:-2px}
+
+/* r21 (INFO-433-1, ChatGPT RELAY-435 item 3; separable): an unbroken long label wraps instead of running under the sibling Inspect. */
+#choices .choice-row-insp .choice-text{overflow-wrap:anywhere}
+
+/* r22 (LOW-432-1 part B, ChatGPT RELAY-440): binary Yes/No rows with a card now use the sibling Inspect row; mirror the compact binary rules that targeted #choices>button.choice. */
+body.in-duel.portrait-overview[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) #choices>.choice-row-insp{flex:none!important;margin:6px 0 0!important;width:100%!important}
+/* r23.1 (LOW-447-1, Seto RELAY-447): the r22 mirrors keep the @media scopes of their r61-decide.css sources; only the portrait flex/margin rule above is global there. */
+@media (max-width:260px),(max-height:460px){
+body.in-duel.portrait-overview[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) #choices>.choice-row-insp>button.choice{font-size:12px!important;line-height:1.3!important}
+body.in-duel.portrait-overview[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) #choices>.choice-row-insp{margin-top:4px!important}
+}
+@media (max-height:460px){
+body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) #choices>.choice-row-insp{flex:none!important;margin:6px 0 0!important;width:100%!important}
+body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) #choices>.choice-row-insp>button.choice{font-size:12px!important;line-height:1.3!important}
+body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) #choices>.choice-row-insp{margin-top:4px!important}
+}
+
+/* r23 (LOW-432-1 chain part, ChatGPT RELAY-446): card-bearing chain rows use the sibling Inspect row. The wrapped answer drops the empty Inspect column; the compact binary .chain-prompt>.chain-yes rules are transferred to the wrapper inside the same @media scopes as the r61-decide.css originals. */
+#choices .chain-prompt .choice-row-insp>button.choice{grid-template-columns:auto minmax(0,1fr)}
+body.in-duel.portrait-overview[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row{margin-top:6px!important}
+@media (max-width:260px),(max-height:460px){
+body.in-duel.portrait-overview[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row{flex:none!important;margin-top:0!important;margin-bottom:0!important;width:100%!important}
+body.in-duel.portrait-overview[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row>.chain-yes{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;gap:2px 6px!important;text-align:left!important}
+body.in-duel.portrait-overview[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row>.chain-yes>.choice-text{grid-column:1!important;min-width:0!important}
+body.in-duel.portrait-overview[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row>.chain-yes>.chain-yes-label{grid-column:1/-1!important}
+}
+@media (max-height:460px){
+body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row{flex:none!important;margin-top:0!important;margin-bottom:0!important;width:100%!important}
+body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row>.chain-yes{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;gap:2px 6px!important;text-align:left!important}
+body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row>.chain-yes>.choice-text{grid-column:1!important;min-width:0!important}
+body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row>.chain-yes>.chain-yes-label{grid-column:1/-1!important}
+body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row>.chain-yes{padding-top:4px!important;padding-bottom:4px!important;row-gap:0!important}
+}

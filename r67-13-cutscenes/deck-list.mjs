@@ -90,7 +90,13 @@ export function installDeckList({fetchJson=u=>fetch(u,{cache:'no-cache'}).then(r
   const hits=(await allBrains()).filter(([,b])=>b?.cards?.[name]).sort((a,b)=>(order.indexOf(b[0])>-1?1:0)-(order.indexOf(a[0])>-1?1:0)).slice(0,3);
   if(!hits.length||box.querySelector('.dv-dossier-brain'))return;const deckName=id=>decks.find(d=>d.id===id)?.name||id;
   const div=document.createElement('div');div.className='dv-dossier-brain';
-  div.innerHTML='<h3>In this deck</h3>'+hits.map(([d,b])=>{const k=b.cards[name];return `<p><b>${esc(deckName(d))}</b> <i class="dv-role" data-role="${esc(k.role)}">${esc(ROLE_LABEL[k.role]||k.role)}</i><br>${esc(k.does)}</p>`}).join('')+'<p class="muted small">From the deck brain (draft, Akiza review pending).</p>';
+  // M1 part 2 (Claude, 2 Dec): the brains' "does" lines mostly restate the card text (Kevy saw the effect two or three times) and
+  // some carry build notes (relay numbers, ruling flags). Show each deck's role; give one plain-English version, folded away,
+  // only when the dossier has no IN SHORT note and the line is free of build notes.
+  const plain=!box.querySelector('.dossier-note'),jargon=/RELAY|\br\d{2}\b|UNVERIFIED|playbook|Alexis|Akiza|\bR\d\b/;
+  let shownDoes=false;
+  div.innerHTML='<h3>In your decks</h3>'+hits.map(([d,b])=>{const k=b.cards[name];const does=plain&&!shownDoes&&k.does&&!jargon.test(k.does)?(shownDoes=true,k.does):'';
+   return `<p><b>${esc(deckName(d))}</b> <i class="dv-role" data-role="${esc(k.role)}">${esc(ROLE_LABEL[k.role]||k.role)}</i></p>${does?`<details class="dv-plain"><summary>Plain-English version</summary><p>${esc(does)}</p></details>`:''}`}).join('');
   box.append(div)}
  if(modalBody&&typeof MutationObserver!=='undefined')new MutationObserver(()=>{const dos=modalBody.querySelector('.card-dossier');if(!dos||dos.querySelector('.dv-dossier-brain'))return;
   const m=/CARD DOSSIER · (\d+)/.exec(dos.querySelector('.eyebrow')?.textContent||'');const box=dos.children[1];if(m&&box)dossierNote(box,Number(m[1])).catch(()=>{})}).observe(modalBody,{childList:true});

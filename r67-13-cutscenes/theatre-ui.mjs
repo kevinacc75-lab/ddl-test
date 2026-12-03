@@ -1,0 +1,63 @@
+// M2 Combo Theatre (Claude, 2 Dec 2026). Pick a deck > pick a combo > watch it on the real duel field, one captioned step
+// at a time, with Back / Next / Pause / Replay. The worker plays the recorded route on the rules engine (combo-theatre.mjs)
+// and pauses after each step; this file is only the picker and the caption bar. It drives the app's own buttons (#start,
+// #pause, #new) and the journal rewind, so app.mjs keeps its own duel logic.
+import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
+export const THEATRE_DECKS=[{deck:'branded',name:"Kevy's Branded Deck",short:'Branded',routes:BRANDED_ROUTES,pending:2,pendingText:'2 more Branded combos are written but not shown yet: Aluber + Cartesia (being re-sequenced so Cartesia comes after the Chain) and Ghost Mourner + Albaz (Ghost Mourner is not in your deck list).'}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Which caption to show for a theatre state (pure; tested in Node).
+export function theatreView(t,paused){const {at,bounds,captions,total}=t,n=captions.length;
+ const done=bounds.filter(b=>b<=at).length;/* steps completed */
+ if(at>=total)return {mode:'end',step:n,of:n,text:captions[n-1],next:null,label:'↺ Watch again'};
+ const atBoundary=at===0||bounds.includes(at);
+ if(paused&&atBoundary)return done===0?{mode:'start',step:0,of:n,text:'Opening hand. Nothing has happened yet.',next:captions[0],label:'▶ Start step 1'}:{mode:'done',step:done,of:n,text:captions[done-1],next:captions[done],label:'▶ Step '+(done+1)};
+ return {mode:paused?'paused':'playing',step:done+1,of:n,text:captions[done],next:null,label:paused?'▶ Resume':'❚❚ Pause'}}
+
+export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{},notify=()=>{}}={}){
+ if(document.getElementById('theatre-picker'))return {state(){}};
+ if(!document.querySelector('link[href$="theatre.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='./theatre.css';document.head.append(l)}
+ const $=s=>document.querySelector(s);
+ // Picker
+ const dlg=document.createElement('dialog');dlg.id='theatre-picker';dlg.className='deck-viewer theatre-picker';dlg.setAttribute('aria-labelledby','th-title');
+ dlg.innerHTML=`<header class="dv-head"><div><p class="eyebrow">COMBO THEATRE</p><h2 id="th-title">Watch a combo, step by step</h2><p class="muted">Each combo plays on the real duel field. It stops after every step so you can read what happened.</p></div><button type="button" class="dv-close" id="th-close" aria-label="Close Combo Theatre">×</button></header>
+<div class="dv-body">${THEATRE_DECKS.map(d=>`<section class="th-deck"><h3>${esc(d.name)}</h3><div class="th-list">${d.routes.map(r=>`<button type="button" class="th-route" data-route="${esc(r.id)}" data-deck="${esc(d.deck)}"><b>${esc(r.title)}</b><span>${r.steps.length} steps · ${r.first===false?'going second':'going first'} · hand: ${esc(r.hand[0])}</span>${r.skipped?`<span class="th-note">${esc(r.skipped)}</span>`:''}</button>`).join('')}</div>${d.pending?`<p class="muted small">${esc(d.pendingText||d.pending+' more '+(d.short||'')+' combos are written and will appear here once each one has been played through on the rules engine.')}</p>`:''}</section>`).join('')}</div>`;
+ document.body.append(dlg);
+ const close=()=>{try{dlg.close()}catch{dlg.removeAttribute('open')}};$('#th-close').onclick=close;dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+ const open=()=>{try{dlg.showModal()}catch{dlg.setAttribute('open','')}};
+ const btn=document.createElement('button');btn.type='button';btn.id='theatre-open';btn.className='quiet binder-open theatre-open';btn.innerHTML='<span aria-hidden="true">▶</span> Combos';btn.onclick=open;
+ const anchor=$('#binder-open')||$('header.topbar #sound');if(anchor)anchor.before(btn);
+ let saved=null;/* the player's own pace, restored when the Theatre ends */
+ let seatBefore=null;/* the player's own seat choice, restored too */
+ const restore=()=>{if(seatBefore!=null){const v=$('#seat');if(v)v.value=seatBefore;seatBefore=null}if(!saved||!preferences)return;preferences.preset=saved.preset;const sp=$('#speed');if(sp)sp.value=saved.speed;saved=null;applyPreferences()};
+ function launch(deckId,routeId){const deck=THEATRE_DECKS.find(d=>d.deck===deckId),route=deck?.routes.find(r=>r.id===routeId);if(!route)return;
+  const a=$('#deck-a'),b=$('#deck-b'),mode=$('#mode'),first=$('#first'),start=$('#start');
+  if(!a||!start||start.disabled){notify('The card library is still loading. Try again in a moment.');return}
+  if(![...a.options].some(o=>o.value===route.deck)){notify('This deck is not loaded on this device.',true);return}
+  const vals=[...b.options].map(o=>o.value),want=route.opponent||'sky';const opp=vals.find(v=>v!==route.deck&&v===want)||vals.find(v=>v!==route.deck);
+  if(route.opponent&&opp!==route.opponent){notify('This combo needs the '+route.opponent+' deck as the opponent, and it is not loaded on this device.',true);return}
+  /* 3 Dec: a going-second route puts the opponent in the first seat and shows the field from Kevy's side (seat 2) */
+  const second=route.first===false;a.value=second?opp:route.deck;a.dispatchEvent(new Event('change'));b.value=second?route.deck:opp;b.dispatchEvent(new Event('change'));
+  mode.value='watch';mode.dispatchEvent(new Event('change'));if(first)first.value='0';const view=$('#seat');if(view){seatBefore??=view.value;view.value=second?'1':'0';view.dispatchEvent(new Event('change'))}const seed=$('#game-seed');if(seed)seed.value='';
+  // Learning pace for the Theatre (route lines, longer holds); the player's own pace comes back afterwards.
+  if(preferences){saved??={preset:preferences.preset,speed:$('#speed')?.value};preferences.preset='learning';const sp=$('#speed');if(sp)sp.value='100';applyPreferences()}
+  globalThis.__ddlTheatre=route;close();start.click()}
+ dlg.addEventListener('click',e=>{const r=e.target.closest?.('[data-route]');if(r)launch(r.dataset.deck,r.dataset.route)});
+ // Caption bar (only while a Theatre route is loaded)
+ const bar=document.createElement('section');bar.id='theatre-bar';bar.hidden=true;bar.setAttribute('aria-live','polite');
+ bar.innerHTML=`<div class="tb-head"><span class="tb-eyebrow">COMBO THEATRE</span><b class="tb-title"></b><span class="tb-step"></span></div><p class="tb-text"></p><p class="tb-next"></p>
+<div class="tb-controls"><button type="button" data-th="back">⏮ Back</button><button type="button" class="tb-main" data-th="main">▶</button><button type="button" data-th="replay">↺ Replay</button><button type="button" data-th="exit">✕ Exit</button></div>`;
+ document.body.append(bar);
+ let last=null;
+ bar.addEventListener('click',e=>{const b=e.target.closest?.('[data-th]');if(!b||!last)return;const t=last.theatre,v=theatreView(t,last.paused);
+  if(b.dataset.th==='main'){if(v.mode==='end'){rewind(0);return}$('#pause')?.click();return}
+  if(b.dataset.th==='replay'){rewind(0);return}
+  if(b.dataset.th==='back'){const done=t.bounds.filter(x=>x<=t.at).length,onEdge=t.at===0||t.bounds.includes(t.at);const target=onEdge?(done>=2?t.bounds[done-2]:0):(done>=1?t.bounds[done-1]:0);rewind(target);return}
+  if(b.dataset.th==='exit'){bar.hidden=true;last=null;document.body.classList.remove('in-theatre');restore();($('#new')||$('#controls-new'))?.click()}});
+ function state(x){if(!x||x.type!=='state')return;const t=x.theatre;
+  if(!t){if(last||saved){bar.hidden=true;last=null;document.body.classList.remove('in-theatre');restore()}return}
+  last={theatre:t,paused:!!x.paused};const v=theatreView(t,!!x.paused);bar.hidden=false;document.body.classList.add('in-theatre');
+  bar.dataset.mode=v.mode;bar.querySelector('.tb-title').textContent=t.title;bar.querySelector('.tb-step').textContent=v.step?`Step ${v.step} of ${v.of}`+(v.mode==='done'||v.mode==='end'?' ✓':''):'Ready';
+  bar.querySelector('.tb-text').textContent=v.text;const nx=bar.querySelector('.tb-next');nx.hidden=!v.next;nx.textContent=v.next?'Next: '+v.next:'';
+  bar.querySelector('.tb-main').textContent=v.label;bar.querySelector('[data-th=back]').disabled=t.at===0}
+ return {state,open,launch}}

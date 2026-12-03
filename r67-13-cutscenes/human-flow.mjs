@@ -72,11 +72,11 @@ export function renderChainChoicesHTML(model,img=()=>'',name=c=>String(c)){
  const prior=model.priorContext?`<p class="chain-prior">Chain Link ${esc(model.priorContext.chainSize)}: ${esc(model.priorContext.name)}</p>`:'';
  const pass=model.passResponse?`<button type="button" class="choice chain-pass" data-chain-pass="true">${esc(model.passLabel)}</button>`:'';
  const inspect=c=>c.code?`<span class="inspect" data-inspect="${esc(c.code)}" role="button" tabindex="0" aria-label="Inspect ${esc(name(c.code))}">ⓘ</span>`:'';
- const card=c=>`${img(c.code)}<span class="choice-text"><b>${esc(c.displayCardName)}</b><small>${esc(c.locationLabel)}${c.locationLabel?' · ':''}${esc(c.effectLabel)}${c.clauseNote?' · '+esc(c.clauseNote):''}</small></span>${inspect(c)}`;
+ const card=c=>`${img(c.code)}<span class="choice-text"><b>${esc(c.displayCardName)}</b><small>${esc(c.locationLabel)}${c.locationLabel?' · ':''}${esc(c.effectLabel)}${c.clauseNote?' · '+esc(c.clauseNote):''}</small></span>`;/* r23 (LOW-432-1 chain, RELAY-446): Inspect is a sibling of the answer button, so a queued (disabled) answer no longer swallows the tap */
  let body;
  if(model.kind==='single-optional'||model.kind==='single-mandatory'){const c=model.candidates[0];
-  body=`<button type="button" class="choice chain-yes" data-chain-index="${c.index}">${card(c)}<b class="chain-yes-label">${model.kind==='single-optional'?'Yes, chain':'Chain (mandatory)'}</b></button>${pass}`}
- else if(model.candidates.length)body=model.candidates.map(c=>`<div class="chain-row"><button type="button" class="choice" data-chain-index="${c.index}" aria-label="Chain this effect: ${esc(c.displayCardName)}, ${esc(c.effectLabel)}">${card(c)}<b class="chain-yes-label">Chain this effect</b></button></div>`).join('')+pass;
+  const yes=`<button type="button" class="choice chain-yes" data-chain-index="${c.index}">${card(c)}<b class="chain-yes-label">${model.kind==='single-optional'?'Yes, chain':'Chain (mandatory)'}</b></button>`;body=(c.code?`<div class="chain-yes-row choice-row-insp">${yes}${inspect(c)}</div>`:yes)+pass}
+ else if(model.candidates.length)body=model.candidates.map(c=>`<div class="chain-row${c.code?' choice-row-insp':''}"><button type="button" class="choice" data-chain-index="${c.index}" aria-label="Chain this effect: ${esc(c.displayCardName)}, ${esc(c.effectLabel)}">${card(c)}<b class="chain-yes-label">Chain this effect</b></button>${inspect(c)}</div>`).join('')+pass;
  else body=pass;
  return `<section class="chain-prompt" data-chain-kind="${esc(model.kind)}">${prior}<p class="chain-title" role="status" aria-live="polite" aria-atomic="true">${esc(model.title)}</p>${body}</section>`;
 }

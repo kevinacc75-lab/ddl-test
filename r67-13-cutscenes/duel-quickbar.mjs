@@ -10,5 +10,29 @@ export function installDuelQuickbar(){
  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;document.getElementById(b.dataset.for)?.click();setTimeout(sync,0)});
  const mo=new MutationObserver(sync);for(const id of ['pause','step']){const n=document.getElementById(id);if(n)mo.observe(n,{attributes:true,childList:true,characterData:true,subtree:true})}
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync();
- return {sync};
+ // Bug batch 2 Dec 18:xx (Claude, self-checked): the bar and Skip FX overlapped at 1180x820 / 820x1180, and on phones Skip FX
+ // covered the Learn/Duel/Broadcast/Instant pace row. The CSS for both comes from many layered theme files, so instead of
+ // another !important rule this measures the real boxes and moves things apart: the bar goes beside Skip FX (right, else
+ // left, else above), never over the decision panel or Continue effect; on narrow screens Skip FX is lifted above the
+ // pace row. Placement is remembered while Skip FX is hidden, so the bar doesn't jump every scene.
+ const skip=document.getElementById('skip-fx'),pace=document.getElementById('quick-pace');let slot=null,raf=0;
+ const vis=e=>!!e&&!e.hidden&&!e.closest('[hidden]')&&e.getClientRects().length>0&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden';
+ const hit=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+ function place(){raf=0;if(!document.body.classList.contains('in-duel'))return;
+  if(skip){skip.style.removeProperty('bottom');if(innerWidth<=760&&vis(skip)&&vis(pace)){const s=skip.getBoundingClientRect(),q=pace.getBoundingClientRect();if(hit(s,q))skip.style.setProperty('bottom',Math.round(innerHeight-q.top+8)+'px','important')}}
+  if(!vis(bar))return;
+  if(vis(skip)){const s=skip.getBoundingClientRect();
+   for(const p of ['left','top','right','bottom'])bar.style.removeProperty(p);
+   const w=bar.offsetWidth,h=bar.offsetHeight,G=8,M=8;
+   const avoid=[...document.querySelectorAll('.decision-column,#continue-effect,#quick-pace')].filter(vis).map(e=>e.getBoundingClientRect());
+   const mid=s.top+(s.height-h)/2,cands=[{l:s.right+G,t:mid},{l:s.left-G-w,t:mid},{l:Math.min(Math.max(M,s.left+(s.width-w)/2),innerWidth-M-w),t:s.top-G-h}];
+   slot=cands.find(c=>{const r={left:c.l,top:c.t,right:c.l+w,bottom:c.t+h};return c.l>=M&&c.t>=M&&r.right<=innerWidth-M&&r.bottom<=innerHeight-M&&!hit(r,s)&&!avoid.some(a=>hit(r,a))})||null;
+   if(slot)slot={l:slot.l,b:innerHeight-slot.t-h}}
+  if(slot&&!vis(skip)){const r={left:slot.l,right:slot.l+bar.offsetWidth,bottom:innerHeight-slot.b,top:innerHeight-slot.b-bar.offsetHeight};if([...document.querySelectorAll('.decision-column,#continue-effect')].filter(vis).some(e=>hit(r,e.getBoundingClientRect())))slot=null}
+  if(slot){bar.style.setProperty('left',Math.round(slot.l)+'px','important');bar.style.setProperty('right','auto','important');bar.style.setProperty('bottom',Math.round(slot.b)+'px','important');bar.style.setProperty('top','auto','important')}
+  else for(const p of ['left','top','right','bottom'])bar.style.removeProperty(p)}
+ const later=()=>{if(!raf)raf=requestAnimationFrame(place)};
+ if(skip)new MutationObserver(later).observe(skip,{attributes:true,attributeFilter:['hidden','class']});
+ addEventListener('resize',()=>{slot=null;later()});new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class']});later();
+ return {sync,place};
 }

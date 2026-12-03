@@ -1,0 +1,847 @@
+{
+ "source": "Branded Dojo v10 (Claude, 16 Nov 2026; fact-checked by ChatGPT RELAY-249/250/252/254; pending Seto team)",
+ "roles": {
+  "starter": "Starter",
+  "core": "The heart",
+  "extender": "Extender",
+  "fusion": "Fusion maker",
+  "interrupt": "Their-turn interrupt",
+  "engine": "Search & engine",
+  "removal": "Removal",
+  "handtrap": "Hand trap"
+ },
+ "main": [
+  {
+   "code": 62962630,
+   "name": "Aluber the Jester of Despia",
+   "count": 3,
+   "role": "starter",
+   "typeline": "DARK Fairy · Level 4 · 1800",
+   "does": "When it's Normal or Special Summoned, add any Branded Spell or Trap from your Deck. From the GY: if your Fusion Monster is destroyed in battle or removed by your opponent's card, it comes back and switches off one of their Effect Monsters for the turn.",
+   "why": "Your best one-card starter. Aluber finds Branded Fusion, and Branded Fusion is the whole engine.",
+   "tip": "It's DARK, so it's perfect Lubellion material. Its search and its GY comeback share one use per turn, so if Aluber searched this turn, the GY one waits until next turn.",
+   "tested": true
+  },
+  {
+   "code": 68468459,
+   "name": "Fallen of Albaz",
+   "count": 2,
+   "role": "core",
+   "typeline": "DARK Dragon · Level 4 · 1800",
+   "does": "When it's Normal or Special Summoned, discard 1 card to Fusion Summon using Albaz plus monsters on EITHER field. It can't use your other monsters.",
+   "why": "Albaz is a named material on all your core Branded Fusions (your utility Fusions like Quaeritis, Mixousia, the Wingmen and Garura use other materials). Its own effect eats your opponent's monsters as material: no targeting, no destroying, so most protection doesn't help them.",
+   "tip": "Going first with an empty enemy field, Albaz has nothing to eat. Don't Normal Summon it for value on turn 1. Use it as material or send it with Quem. When Albaz asks for a discard, Branded in White is the best one: it Sets itself in the End Phase.",
+   "tested": true
+  },
+  {
+   "code": 73819701,
+   "name": "Fallen of the White Dragon",
+   "count": 1,
+   "role": "starter",
+   "typeline": "DARK Dragon · Level 4 · 1800 · counts as Albaz",
+   "does": "From your hand: send an Extra Deck monster that mentions Albaz to the GY to Special Summon it (then only Level 8 Fusions or Synchros from the Extra Deck this turn). When it's summoned, Special Summon an Ecclesia from your hand, Deck or GY.",
+   "why": "A one-card starter that gives you two bodies AND puts a Fusion in the GY for an End Phase payoff. It's treated as Fallen of Albaz everywhere.",
+   "tip": "Pay with Titaniklad (End Phase: get Albaz or a Dogmatika) or Alba-Lenatus (End Phase: get Branded Fusion). Never pay with Mirrorjade.",
+   "tested": true
+  },
+  {
+   "code": 19304410,
+   "name": "Tri-Brigade Springans Kitt",
+   "count": 1,
+   "role": "extender",
+   "typeline": "LIGHT Beast · Level 4 · 1700",
+   "does": "Special Summon it from your hand if you control another Tri-Brigade or Springans monster. When it's sent to the GY, revive a Tri-Brigade, Springans or Albaz-family monster from your GY in Defense.",
+   "why": "A Beast body for Rindbrumm and Dogma, a High Spirits reveal, and a way to bring Albaz back.",
+   "tip": "It has no search when Normal Summoned. Don't mix it up with the DARK Springans Kitt.",
+   "tested": false
+  },
+  {
+   "code": 45484331,
+   "name": "Springans Kitt",
+   "count": 1,
+   "role": "extender",
+   "typeline": "DARK Beast · Level 4 · 1700",
+   "does": "Special Summon it from your hand if you have an Albaz Fusion on the field or in the GY. When it's summoned, add a Branded Spell or Trap from your Deck, GY or banishment, then put 1 card from your hand on the bottom of the Deck.",
+   "why": "Your grind card. Once Branded Fusion is used up, Kitt brings it back from the GY for next turn.",
+   "tip": "It's DARK (Lubellion material) and a Beast (a High Spirits reveal that sends Dogma).",
+   "tested": false
+  },
+  {
+   "code": 45883110,
+   "name": "Guiding Quem, the Virtuous",
+   "count": 1,
+   "role": "extender",
+   "typeline": "LIGHT Spellcaster Tuner · Level 4 · counts as Dogmatika and Despia",
+   "does": "When it's summoned, send Albaz or a card that mentions Albaz from your Deck to the GY. When a card leaves your Extra Deck, revive an Albaz-family monster from your GY.",
+   "why": "It puts Albaz in the GY (that turns on Cartesia), then brings Albaz back the moment you Fusion Summon.",
+   "tip": "Engine-tested lesson: Quem picks its Albaz target when it triggers. If Lubellion's effect resolves first, make Lubellion shuffle the OTHER Albaz, or Quem's revive fizzles. Branded Opening can summon Quem because it's a Despia.",
+   "tested": true
+  },
+  {
+   "code": 55273560,
+   "name": "Incredible Ecclesia, the Virtuous",
+   "count": 2,
+   "role": "interrupt",
+   "typeline": "LIGHT Spellcaster Tuner · Level 4",
+   "does": "Special Summon it from your hand if your opponent controls more monsters. During either player's Main Phase: Tribute it to Special Summon Albaz from your hand or Deck. In the End Phase, if a Fusion went to your GY this turn, it returns to your hand.",
+   "why": "On THEIR Main Phase it becomes Albaz, and Albaz eats one of their monsters. That's a hand-trap-style interruption from a monster you left on the field.",
+   "tip": "Engine-tested: Ecclesia tributes into Albaz, and Albaz eats a Blue-Eyes White Dragon. It's also a Level 4 Tuner, so White Dragon + Ecclesia makes The Three Champions of Swordsoul.",
+   "tested": true
+  },
+  {
+   "code": 60303688,
+   "name": "Dogmatika Ecclesia, the Virtuous",
+   "count": 1,
+   "role": "extender",
+   "typeline": "LIGHT Spellcaster · Level 4",
+   "does": "Special Summon it from your hand if a monster Special Summoned from the Extra Deck is on the field (either side). Can't be destroyed in battle by Extra Deck monsters. When it's summoned you may search a Dogmatika card, but then you can't summon from the Extra Deck this turn.",
+   "why": "Going second it's often a free body. It's an Ecclesia (turns on The Fallen & The Virtuous's revive and Dogma's protection) and a LIGHT Spellcaster for Sanctifire.",
+   "tip": "Its search locks your Extra Deck for the turn. Only use the search when you're done fusing, or just skip it.",
+   "tested": false
+  },
+  {
+   "code": 95515789,
+   "name": "Blazing Cartesia, the Virtuous",
+   "count": 2,
+   "role": "fusion",
+   "typeline": "LIGHT Spellcaster Tuner · Level 4",
+   "does": "Special Summon it from your hand if you control Albaz or Albaz is in your GY. During either player's Main Phase: Fusion Summon a Level 8+ Fusion using monsters from your hand or field. In the End Phase, if a Fusion went to your GY this turn, it returns to your hand.",
+   "why": "A Fusion Spell on legs that also works on your opponent's turn.",
+   "tip": "Cartesia + any LIGHT/DARK monster makes Granguignol. Cartesia + Albaz makes Sanctifire or Mixousia. White Dragon in the GY counts as Albaz for its summon.",
+   "tested": true
+  },
+  {
+   "code": 94395649,
+   "name": "Cocatorium the Heavy Metal Avian",
+   "count": 1,
+   "role": "engine",
+   "typeline": "WIND Winged Beast · Level 4 · 1300",
+   "does": "From your hand or GY: Tribute a Beast, Beast-Warrior or Winged Beast to Special Summon it. Banish a Level 4 or lower Beast, Beast-Warrior or Winged Beast from your Deck to copy its name, Type, Attribute and Level until the End Phase.",
+   "why": "Banishing Tri-Brigade Mercourier from the Deck triggers Mercourier's search. That's an Albaz-family card from a Normal Summon.",
+   "tip": "Engine-tested: Cocatorium banishes Mercourier and Mercourier searches. It's also a Winged Beast for Rindbrumm.",
+   "tested": true
+  },
+  {
+   "code": 19096726,
+   "name": "Tri-Brigade Mercourier",
+   "count": 1,
+   "role": "engine",
+   "typeline": "DARK Winged Beast · Level 4 · 800",
+   "does": "Quick Effect while you control an Albaz Fusion: when your opponent activates a monster effect, send it from your hand or field to negate that effect. When it's banished, add Albaz or a monster that mentions Albaz from your Deck.",
+   "why": "Gold Sarcophagus and Cocatorium banish it from the Deck, which equals a search. Later it's a monster-effect negate.",
+   "tip": "Search options (engine list): Albaz, White Dragon, Quem, Cartesia, Incredible Ecclesia, both Kitts. White Dragon is usually the best pick.",
+   "tested": true
+  },
+  {
+   "code": 42141493,
+   "name": "Mulcharmy Fuwalos",
+   "count": 3,
+   "role": "handtrap",
+   "typeline": "WIND Winged Beast · Level 4 · 100",
+   "does": "Only while you control no cards: discard it. For the rest of that turn, each time your opponent Special Summons from the Deck or Extra Deck, you draw 1. Several monsters summoned at once still count as one draw. In the End Phase you shuffle back down to their field count + 6.",
+   "why": "Going second it punishes big combos with a pile of cards.",
+   "tip": "Going first, once you've played anything it's dead. Use it as discard fodder for Lubellion, Opening or Super Poly. It's a Winged Beast, so High Spirits can reveal it to send Rindbrumm.",
+   "tested": true
+  },
+  {
+   "code": 14558127,
+   "name": "Ash Blossom & Joyous Spring",
+   "count": 3,
+   "role": "handtrap",
+   "typeline": "FIRE Zombie Tuner · Level 3",
+   "does": "When a card or effect that adds from the Deck, Special Summons from the Deck, or sends from the Deck is activated: discard Ash to negate it.",
+   "why": "Stops their first starter.",
+   "tip": "Engine-tested: Ash can't respond to Gold Sarcophagus (it adds from banishment, not the Deck). Watch your own lines: Ash hits Aluber, Branded Fusion, Opening, Mercourier and Quem.",
+   "tested": true
+  },
+  {
+   "code": 59438930,
+   "name": "Ghost Ogre & Snow Rabbit",
+   "count": 3,
+   "role": "handtrap",
+   "typeline": "LIGHT Psychic Tuner · Level 3",
+   "does": "When a monster on the field activates its effect, or a face-up Spell or Trap activates its effect: send Ghost Ogre from your hand or field to destroy that card.",
+   "why": "Kills monsters mid-combo and face-up Field Spells like Sky Striker Area Zero.",
+   "tip": "It only hits cards on the field. Effects from the hand or GY are out of its reach.",
+   "tested": false
+  },
+  {
+   "code": 94145021,
+   "name": "Droll & Lock Bird",
+   "count": 1,
+   "role": "handtrap",
+   "typeline": "WIND Spellcaster · Level 1",
+   "does": "After your opponent adds a card from the Main Deck outside the Draw Phase: send it from your hand. No one can add from the Main Deck for the rest of that turn.",
+   "why": "Shuts down search-heavy turns after their first search.",
+   "tip": "It's a Spellcaster, so High Spirits can reveal it to send Granguignol. On your own turn it would lock you too.",
+   "tested": false
+  },
+  {
+   "code": 1984618,
+   "name": "Nadir Servant",
+   "count": 3,
+   "role": "engine",
+   "typeline": "Normal Spell",
+   "does": "Send a monster from your Extra Deck to the GY, then add a Dogmatika monster or Albaz from your Deck or GY with ATK equal to or less than the sent monster's. After it resolves you can't summon from the Extra Deck for the rest of the turn.",
+   "why": "Turns Titaniklad into an Albaz now plus an End Phase payoff later.",
+   "tip": "Play it LAST. Engine-tested: Nadir sends Titaniklad and adds Albaz; in the End Phase Titaniklad adds White Dragon. Garura (1500 ATK) is another good send: it draws you a card and Nadir adds Quem or an Ecclesia.",
+   "tested": true
+  },
+  {
+   "code": 34995106,
+   "name": "Branded in White",
+   "count": 1,
+   "role": "fusion",
+   "typeline": "Normal Spell",
+   "does": "Fusion Summon using monsters from your hand or field, including a Dragon. If Albaz is a material you can also banish monsters from your GY as material. In the End Phase, if it was discarded for Albaz's effect this turn, Set it.",
+   "why": "A second Fusion Spell, and a free card whenever Albaz needs a discard.",
+   "tip": "Albaz discards Branded in White, then it Sets itself in the End Phase.",
+   "tested": false
+  },
+  {
+   "code": 44362883,
+   "name": "Branded Fusion",
+   "count": 1,
+   "role": "starter",
+   "typeline": "Normal Spell · Limited",
+   "does": "Fusion Summon an Albaz Fusion using 2 monsters from your hand, Deck or field. You can only summon Fusion Monsters from the Extra Deck the turn you use it.",
+   "why": "Two materials straight from the Deck. Albaz + Aluber from the Deck makes Lubellion, and Lubellion makes Mirrorjade.",
+   "tip": "Albion the Branded Dragon is Forbidden on your list, so Lubellion is the target now. Using Deck materials keeps your field Aluber and fills the GY.",
+   "tested": true
+  },
+  {
+   "code": 75500286,
+   "name": "Gold Sarcophagus",
+   "count": 1,
+   "role": "starter",
+   "typeline": "Normal Spell · Limited",
+   "does": "Banish 1 card from your Deck face-up. On your 2nd Standby Phase after you activate it (usually your third turn if you used it on your first), that card goes to your hand.",
+   "why": "Banish Tri-Brigade Mercourier: Mercourier's banish trigger searches right away, and Mercourier comes to your hand later.",
+   "tip": "Engine-tested: Sarcophagus banishes Mercourier, Mercourier triggers, and Ash Blossom isn't offered against Sarcophagus. Ash CAN still hit Mercourier's search.",
+   "tested": true
+  },
+  {
+   "code": 29948294,
+   "name": "Branded in High Spirits",
+   "count": 1,
+   "role": "engine",
+   "typeline": "Quick-Play Spell · Limited",
+   "does": "Reveal a monster in your hand and send a Level 8 Fusion of the same Type with 2500 ATK or DEF from your Extra Deck to the GY. Then you can discard the revealed monster to add Albaz or a monster that mentions Albaz from your Deck. In the End Phase, if a Fusion went to your GY this turn, it returns from the GY to your hand.",
+   "why": "Turns a dead card into Albaz AND loads a Fusion into the GY for its End Phase effect.",
+   "tip": "Only one High Spirits effect per turn: if you activated it this turn, the End Phase return waits. It's a Quick-Play, so you can Set it and use it on their turn.",
+   "tested": true
+  },
+  {
+   "code": 30271097,
+   "name": "The Fallen & The Virtuous",
+   "count": 3,
+   "role": "removal",
+   "typeline": "Quick-Play Spell · counts as Branded and Dogmatika",
+   "does": "Choose one. Removal: when you activate it, send an Albaz Fusion from your Extra Deck to the GY and target a face-up card; when it resolves, destroy that card. If it gets negated, the Fusion stays in your GY. OR, if you have an Ecclesia on your field or in your GY, revive a monster from either GY to your field.",
+   "why": "Removal on their turn that also puts a Fusion in your GY (End Phase payoff), or steals their best monster from the GY.",
+   "tip": "Pay with Titaniklad, Dogma or Alba-Lenatus, never Mirrorjade. With nothing of theirs to hit, the first mode would destroy your own card. If you Set it, you can't activate it until your opponent's turn. Dogma's End Phase search can add it.",
+   "tested": false
+  },
+  {
+   "code": 36637374,
+   "name": "Branded Opening",
+   "count": 1,
+   "role": "starter",
+   "typeline": "Quick-Play Spell · Limited",
+   "does": "When it resolves, discard 1 card, then take a Despia monster (Aluber or Quem) from your Deck: add it to your hand or Special Summon it in Defense. Only Fusions from the Extra Deck for the rest of the turn. From the GY: banish it to save a Fusion from being destroyed by a card effect.",
+   "why": "It's a 4th Aluber that doesn't use your Normal Summon.",
+   "tip": "Engine-tested in two shapes: Opening summons Aluber (searches Branded Fusion), or Opening summons Quem while you Normal Summon Aluber from your hand.",
+   "tested": true
+  },
+  {
+   "code": 48130397,
+   "name": "Super Polymerization",
+   "count": 3,
+   "role": "removal",
+   "typeline": "Quick-Play Spell",
+   "does": "Discard 1 card: Fusion Summon using monsters from EITHER field. Neither player can respond to its activation.",
+   "why": "Removal that gets past targeting protection, destruction protection and negaters like Blue-Eyes Ultimate Spirit Dragon.",
+   "tip": "Always keep a spare card in hand for its discard. Set it and use it on their turn. It can't use a monster that is unaffected by Spell effects. Without your Albaz on the field you can still make Flame Wingman, Garura, Mixousia, Despian Quaeritis or Shining Flare Wingman from their monsters.",
+   "tested": true
+  }
+ ],
+ "extra": [
+  {
+   "code": 44146295,
+   "name": "Mirrorjade the Iceblade Dragon",
+   "count": 1,
+   "materials": "Albaz + 1 Fusion, Synchro, Xyz or Link Monster",
+   "made": "Lubellion's effect · Super Poly with their Extra Deck monster · Albaz eating their Extra Deck monster",
+   "does": "Once per turn (Quick): send an Albaz Fusion from your Extra Deck to the GY to banish 1 monster on the field. Then it can't use this next turn. If it was Fusion Summoned and your opponent's card removes it, destroy all their monsters in the End Phase.",
+   "job": "Your boss. A banish on their turn, every other turn.",
+   "tip": "Use it on THEIR turn so it's ready again on their next turn. Its cost is a Fusion going to the GY: pick Titaniklad, Dogma or Alba-Lenatus for an End Phase payoff."
+  },
+  {
+   "code": 70534340,
+   "name": "Lubellion the Searing Dragon",
+   "count": 1,
+   "materials": "1 DARK monster + Albaz",
+   "made": "Branded Fusion (Albaz + Aluber from the Deck) · Albaz eating a DARK monster",
+   "does": "When it's Fusion Summoned: discard 1 to Fusion Summon a Level 8 or lower Fusion by shuffling that Fusion's materials from your field, GY or banishment into the Deck. Then it can't attack, and only Fusions from the Extra Deck this turn.",
+   "job": "The bridge. Branded Fusion makes Lubellion, Lubellion makes Mirrorjade.",
+   "tip": "With just Lubellion + an Albaz (on the field, in the GY or banished face-up) it can make Mirrorjade, Titaniklad or Alba-Lenatus, and if that Albaz is face-up on the field, Shining Flare Wingman too (a Fusion + a face-up monster on the field). Lubellion doesn't even have to be one of the materials. Anything else needs other monsters to use: Dogma needs three different monsters, Rindbrumm a Beast/Beast-Warrior/Winged Beast, Quaeritis a Despia, Mixousia a Spellcaster, Flame Wingman same Type + different Attribute. Mirrorjade is almost always right."
+  },
+  {
+   "code": 41373230,
+   "name": "Titaniklad the Ash Dragon",
+   "count": 1,
+   "materials": "Albaz + 1 monster with 2500 or more ATK",
+   "made": "Albaz eating a big monster · Super Poly · Lubellion",
+   "does": "Gains ATK equal to its materials' Levels x100. The turn it's Fusion Summoned, it's unaffected by the activated effects of any other monster that was Special Summoned from the Extra Deck. In the End Phase, if it was sent to the GY this turn: add or Special Summon Albaz or a Dogmatika monster from your Deck.",
+   "job": "Eats bosses, and it's your best GY food.",
+   "tip": "When something asks you to send a Fusion to the GY (Nadir, White Dragon, Mirrorjade, The Fallen & The Virtuous), Titaniklad is usually the answer."
+  },
+  {
+   "code": 3410461,
+   "name": "Alba-Lenatus the Abyss Dragon",
+   "count": 1,
+   "materials": "1 Albaz + 1 or more Dragon monsters",
+   "made": "Fusion Summon, or Special Summon by sending the materials from the Monster Zones",
+   "does": "Can't be used as Fusion Material. Each Battle Phase it can attack monsters, up to as many times as the number of materials used. In the End Phase, if it was sent to the GY this turn: add a Polymerization or Fusion Normal Spell from your Deck (that's Branded Fusion).",
+   "job": "Eats Dragons (hello, Blue-Eyes), can swing at several monsters, and if it went to the GY this turn, adds Branded Fusion from your Deck in the End Phase.",
+   "tip": "Engine-tested: with Albaz and Lubellion on your field, the game offers Alba-Lenatus as a Special Summon by sending them. Its send-summon can also use your opponent's monsters (ChatGPT-checked)."
+  },
+  {
+   "code": 38811586,
+   "name": "Albion the Sanctifire Dragon",
+   "count": 1,
+   "materials": "Albaz + 1 LIGHT Spellcaster",
+   "made": "Cartesia (Cartesia + Albaz) · Branded Fusion · Albaz eating a LIGHT Spellcaster (Sage, Maiden)",
+   "does": "Can't be used as Fusion Material; your opponent can't target it. On their turn (Quick): revive 2 monsters from the GYs, one to each field. From your GY: Tribute the 4 monsters in both Extra Monster Zones and both middle Main Monster Zones to revive it. Those are set by the zone, not the owner, so some can be your opponent's.",
+   "job": "On their turn it revives your Albaz, and Albaz eats one of their monsters.",
+   "tip": "Give them the weakest thing in a GY, like a hand trap. Blue-Eyes Spirit Dragon stops it (nobody can summon 2 at once)."
+  },
+  {
+   "code": 76666602,
+   "name": "The Dragon that Devours the Dogma",
+   "count": 2,
+   "materials": "Albaz + 1 LIGHT or DARK monster + 1 Effect Monster",
+   "made": "Albaz eating two of their monsters · Super Poly · Lubellion",
+   "does": "While an Ecclesia is on the field or in either GY: +500 ATK and unaffected by other cards' effects. When it's Special Summoned: shuffle up to 2 cards from the GYs or banishment into the Deck. In the End Phase, if it was sent to the GY this turn: add a Dogmatika or Tri-Brigade card from your Deck.",
+   "job": "A three-material eater that can be untouchable, and great GY food.",
+   "tip": "Engine-tested End Phase list: The Fallen & The Virtuous, Quem, Dogmatika Ecclesia, Mercourier, Tri-Brigade Kitt. Nadir Servant is NOT on it."
+  },
+  {
+   "code": 51409648,
+   "name": "Rindbrumm the Striking Dragon",
+   "count": 1,
+   "materials": "Albaz + 1 Beast, Beast-Warrior or Winged Beast",
+   "made": "Albaz eating a Beast or Winged Beast · Super Poly with your Kitt, Fuwalos, Mercourier or Cocatorium",
+   "does": "Quick: when a Fusion, Synchro, Xyz or Link Monster's effect activates, negate it, then you may return 1 monster on the field to the hand. On their turn from your GY: target an Albaz in your GY; Special Summon one of them and banish the other.",
+   "job": "Stops Extra Deck monster effects.",
+   "tip": "High Spirits can send it (reveal Fuwalos, Mercourier or Cocatorium), and then it waits in the GY for its swap trick."
+  },
+  {
+   "code": 24915933,
+   "name": "Granguignol the Dusk Dragon",
+   "count": 1,
+   "materials": "Blazing Cartesia + 1 LIGHT or DARK monster",
+   "made": "Cartesia's own Quick Fusion",
+   "does": "When it's Fusion Summoned: send a Level 6+ LIGHT or DARK monster from your Deck or Extra Deck to the GY. When your opponent Special Summons with a monster effect: banish it from your field or GY to Special Summon a Dogmatika from your Deck or a Despia (Quaeritis) from your Extra Deck.",
+   "job": "Loads Titaniklad or Dogma into the GY, then turns into another body on their turn.",
+   "tip": "It works from the GY too, so a Granguignol sent by High Spirits still has a job."
+  },
+  {
+   "code": 72272462,
+   "name": "Despian Quaeritis",
+   "count": 1,
+   "materials": "1 Despia monster + 1 LIGHT or DARK monster",
+   "made": "Cartesia + Aluber or Quem · Super Poly · Branded in White (Albaz + Aluber) · Lubellion · Granguignol's banish",
+   "does": "During either Main Phase (Quick): monsters on the field become 0 ATK this turn, except Level 8+ Fusions on either side. If your opponent's card effect makes it leave the field while face-up in your control: add or Special Summon Albaz or a Despia from your Deck.",
+   "job": "Lethal maths and wall-breaking: their monsters go to 0, your Level 8 Fusions don't.",
+   "tip": "Activate it BEFORE you summon your small monsters: it only shrinks monsters already on the field (engine-tested). See the Quaeritis spotlight lesson."
+  },
+  {
+   "code": 80843006,
+   "name": "Mixousia the Confounder",
+   "count": 1,
+   "materials": "1 Spellcaster + 1 non-Spellcaster",
+   "made": "Cartesia + Albaz · Super Poly with their Spellcaster + another monster",
+   "does": "Change a face-up monster's Attribute. During your opponent's Main Phase (Quick), while Mixousia is on your field: Fusion Summon by banishing it plus monsters from your field or GY (for example Mixousia + an Albaz in your GY makes Mirrorjade). In the GY it can change its own Attribute.",
+   "job": "A flexible piece that fuses again on their turn.",
+   "tip": "Changing Attributes can set up Flame Wingman or Garura for Super Poly."
+  },
+  {
+   "code": 13243124,
+   "name": "Favorite HERO Flame Wingman",
+   "count": 1,
+   "materials": "2 monsters with the same Type but different Attributes",
+   "made": "Super Poly with two of THEIR monsters",
+   "does": "When it battles a monster with 2200+ ATK: +1000 ATK, then you may Special Summon a Level 4 or lower monster from your hand in Defense. If a monster was destroyed in battle this turn (Quick): Fusion Summon using monsters from your hand or field.",
+   "job": "Your 'eat two of theirs' Super Poly answer.",
+   "tip": "Engine-tested: Super Poly makes it from Sky Striker Raye + Roze (both Warriors) and from Blue-Eyes White Dragon + Primite Dragon Ether Beryl (both Dragons). Albaz can make it too, but Albaz usually has better options."
+  },
+  {
+   "code": 87758525,
+   "name": "Favorite HERO Shining Flare Wingman",
+   "count": 1,
+   "materials": "1 Fusion Monster + 1 face-up monster on the field",
+   "made": "Super Poly with any Fusion + any face-up monster",
+   "does": "When it's Special Summoned from the Extra Deck: shuffle 5 monsters from your GY into the Deck, draw 2, and it gains 1000 ATK. When it destroys a monster in battle, your opponent takes damage equal to that monster's original ATK.",
+   "job": "When Super Poly uses their monsters to make it, that summon is your removal. Then Shining Flare draws you 2 (and gains 1000 ATK), and burns when it wins a battle.",
+   "tip": "It needs 5 monsters in your GY for the draw. Their Fusion Monster can be one of its materials."
+  },
+  {
+   "code": 11765832,
+   "name": "Garura, Wings of Resonant Life",
+   "count": 1,
+   "materials": "2 monsters with the same Type AND Attribute, different names",
+   "made": "Super Poly with two of their matching monsters · Nadir sends it",
+   "does": "Battle damage your opponent takes from its battles is doubled. When it's sent to the GY: draw 1.",
+   "job": "Eats two of theirs, or becomes a draw from Nadir.",
+   "tip": "Sky Striker's DARK Machine Links (Azalea, Camellia, Zeke, Amatsu) are perfect pairs."
+  },
+  {
+   "code": 74405783,
+   "name": "The Three Champions of Swordsoul",
+   "count": 1,
+   "materials": "1 Level 4 Tuner + 1 or more non-Tuners (Synchro)",
+   "made": "White Dragon + Incredible Ecclesia",
+   "does": "When it's Synchro Summoned: add a Level 4 or 8 Spellcaster whose ATK equals its DEF from your Deck or GY (Ecclesias, Quem, Cartesia). Target a face-up card: negate its effects, then destroy it if an Ecclesia or Albaz is in your GY.",
+   "job": "A search plus a negate-and-destroy on your turn.",
+   "tip": "Engine-tested: White Dragon + Ecclesia makes it, it searches Cartesia, and Cartesia can then summon itself. Its negate is NOT a Quick Effect, so it's for your turn."
+  }
+ ],
+ "combos": [
+  {
+   "id": "c-aluber",
+   "title": "One-card Aluber",
+   "belt": "First lesson",
+   "when": "Going first. Hand: Aluber + anything.",
+   "tested": true,
+   "steps": [
+    [
+     [
+      62962630
+     ],
+     "Normal Summon Aluber. Its effect adds Branded Fusion."
+    ],
+    [
+     [
+      44362883,
+      68468459,
+      62962630
+     ],
+     "Branded Fusion: use Albaz and a second Aluber straight from your Deck. Summon Lubellion."
+    ],
+    [
+     [
+      70534340,
+      42141493
+     ],
+     "Lubellion's effect: discard a dead card (Fuwalos is dead going first)."
+    ],
+    [
+     [
+      70534340,
+      68468459,
+      44146295
+     ],
+     "Shuffle Lubellion and the Albaz in your GY back. Summon Mirrorjade."
+    ],
+    [
+     [
+      1984618,
+      41373230
+     ],
+     "Got Nadir Servant? Play it last: send Titaniklad, add Albaz."
+    ],
+    [
+     [
+      41373230,
+      73819701
+     ],
+     "End Phase: Titaniklad adds White Dragon (or Albaz, Quem, Dogmatika Ecclesia)."
+    ]
+   ],
+   "board": [
+    44146295,
+    62962630
+   ],
+   "gy": "Aluber waits in the GY to punish them if Mirrorjade gets removed.",
+   "sensei": "Branded Fusion takes materials from the Deck. That keeps your field Aluber AND fills the GY. Free value."
+  },
+  {
+   "id": "c-opening",
+   "title": "Opening + Aluber, with Quem",
+   "belt": "Second lesson",
+   "when": "Going first. Hand: Branded Opening + Aluber.",
+   "tested": true,
+   "steps": [
+    [
+     [
+      36637374,
+      45883110
+     ],
+     "Branded Opening: discard 1, Special Summon Quem from your Deck in Defense."
+    ],
+    [
+     [
+      45883110,
+      68468459
+     ],
+     "Quem's effect sends Albaz from your Deck to the GY."
+    ],
+    [
+     [
+      62962630,
+      44362883
+     ],
+     "Normal Summon Aluber. Add Branded Fusion."
+    ],
+    [
+     [
+      44362883,
+      70534340
+     ],
+     "Branded Fusion: Albaz + Aluber from the Deck. Summon Lubellion."
+    ],
+    [
+     [
+      45883110,
+      70534340
+     ],
+     "Two triggers at once: Quem (a card left the Extra Deck) targets an Albaz in the GY, and Lubellion goes on top of the chain."
+    ],
+    [
+     [
+      70534340,
+      44146295
+     ],
+     "Lubellion: discard 1, shuffle Lubellion + the OTHER Albaz. Summon Mirrorjade."
+    ],
+    [
+     [
+      45883110,
+      68468459
+     ],
+     "Quem resolves and revives the Albaz it targeted."
+    ]
+   ],
+   "board": [
+    44146295,
+    68468459,
+    45883110,
+    62962630
+   ],
+   "gy": "",
+   "sensei": "Count your discards before you start. Opening discards 1 when it resolves, Lubellion discards 1, and a Set Super Poly needs 1 more on their turn. In the engine run, the hand ran out and the Set Super Poly had nothing to discard."
+  },
+  {
+   "id": "c-white",
+   "title": "White Dragon on its own",
+   "belt": "Third lesson",
+   "when": "Going first. Hand: Fallen of the White Dragon.",
+   "tested": true,
+   "steps": [
+    [
+     [
+      73819701,
+      41373230
+     ],
+     "From your hand: send Titaniklad from the Extra Deck to the GY. Special Summon White Dragon."
+    ],
+    [
+     [
+      73819701,
+      55273560
+     ],
+     "White Dragon's summon effect: Special Summon Incredible Ecclesia from your Deck."
+    ],
+    [
+     [
+      55273560,
+      68468459
+     ],
+     "Path A (keep it): on THEIR Main Phase, Tribute Ecclesia for Albaz from the Deck. Albaz eats one of their monsters."
+    ],
+    [
+     [
+      74405783,
+      95515789
+     ],
+     "Path B (your turn): White Dragon + Ecclesia make The Three Champions of Swordsoul. It adds Cartesia, and Cartesia summons itself."
+    ],
+    [
+     [
+      41373230,
+      68468459
+     ],
+     "End Phase: Titaniklad adds Albaz."
+    ]
+   ],
+   "board": [
+    73819701,
+    55273560
+   ],
+   "gy": "That's Path A's board. Path B ends on Three Champions + Cartesia instead. Either way, Titaniklad in the GY pays out in the End Phase.",
+   "sensei": "White Dragon's lock is 'only Level 8 Fusions or Synchros' for the rest of the turn. Lubellion, Mirrorjade and Three Champions are all Level 8, so the lock doesn't block this line. It still stops Links, Xyz and other Levels."
+  },
+  {
+   "id": "c-sarc",
+   "title": "Gold Sarcophagus is a starter",
+   "belt": "Fourth lesson",
+   "when": "Hand: Gold Sarcophagus (or Cocatorium).",
+   "tested": true,
+   "steps": [
+    [
+     [
+      75500286,
+      19096726
+     ],
+     "Gold Sarcophagus: banish Tri-Brigade Mercourier from your Deck, face-up."
+    ],
+    [
+     [
+      19096726,
+      73819701
+     ],
+     "Mercourier was banished, so its effect adds an Albaz-family monster. White Dragon is the strongest pick."
+    ],
+    [
+     [
+      73819701,
+      55273560
+     ],
+     "Now play White Dragon like the lesson above."
+    ],
+    [
+     [
+      19096726
+     ],
+     "On your 2nd Standby Phase after Sarcophagus (usually your third turn if you used it on your first), Mercourier itself arrives in your hand."
+    ]
+   ],
+   "board": [
+    73819701,
+    55273560
+   ],
+   "gy": "",
+   "sensei": "Ash Blossom can't stop Gold Sarcophagus. It can still stop Mercourier's search, so Mercourier's search is what Ash can hit (they may save Ash for later). Sarcophagus itself can't be Ashed. Cocatorium does the same trick: banish Mercourier from the Deck as its effect."
+  },
+  {
+   "id": "c-spirits",
+   "title": "High Spirits turns junk into Albaz",
+   "belt": "Fifth lesson",
+   "when": "Hand: Branded in High Spirits + a monster whose Type matches a Fusion.",
+   "tested": true,
+   "steps": [
+    [
+     [
+      29948294,
+      42141493
+     ],
+     "Reveal Fuwalos (Winged Beast)."
+    ],
+    [
+     [
+      51409648
+     ],
+     "Send Rindbrumm (Winged Beast, 2500 ATK) from your Extra Deck to the GY."
+    ],
+    [
+     [
+      42141493,
+      68468459
+     ],
+     "Discard the Fuwalos you revealed. Add Albaz (or White Dragon, Cartesia, Quem...)."
+    ],
+    [
+     [
+      45484331,
+      76666602
+     ],
+     "Other version: reveal Springans Kitt (Beast) and send Dogma. In the End Phase Dogma adds The Fallen & The Virtuous, Quem or Mercourier."
+    ]
+   ],
+   "board": [],
+   "gy": "A Fusion is now in your GY. If Cartesia and/or Incredible Ecclesia are already in your GY, each can come back in the End Phase.",
+   "sensei": "High Spirits is a Quick-Play. Set it and use it on their turn, so their End Phase pays you."
+  },
+  {
+   "id": "c-albaz2",
+   "title": "Going second: Albaz eats",
+   "belt": "Sixth lesson",
+   "when": "Going second. Hand: Albaz + Branded in White.",
+   "tested": true,
+   "steps": [
+    [
+     [
+      68468459
+     ],
+     "Normal Summon Albaz."
+    ],
+    [
+     [
+      68468459,
+      34995106
+     ],
+     "Albaz's effect: discard Branded in White (it Sets itself in the End Phase)."
+    ],
+    [
+     [
+      68468459,
+      41373230,
+      3410461
+     ],
+     "Fuse Albaz with THEIR monster. Against one Blue-Eyes board (with those exact monsters on it) the game offered Titaniklad, Alba-Lenatus, Sanctifire (eats Sage), Dogma (eats two), Mixousia and Flame Wingman."
+    ],
+    [
+     [
+      34995106
+     ],
+     "End Phase: Branded in White Sets itself. Next turn it's another Fusion."
+    ]
+   ],
+   "board": [
+    41373230
+   ],
+   "gy": "",
+   "sensei": "Albaz doesn't target and doesn't destroy. The monster simply becomes material, so most protection doesn't help them."
+  },
+  {
+   "id": "c-ecclesia",
+   "title": "Their turn: Ecclesia becomes Albaz",
+   "belt": "Seventh lesson",
+   "when": "You left Incredible Ecclesia on the field.",
+   "tested": true,
+   "steps": [
+    [
+     [
+      55273560
+     ],
+     "Wait for their Main Phase. Let them commit a monster you want gone."
+    ],
+    [
+     [
+      55273560,
+      68468459
+     ],
+     "Quick Effect: Tribute Ecclesia, Special Summon Albaz from your Deck."
+    ],
+    [
+     [
+      68468459,
+      41373230
+     ],
+     "Albaz's effect: discard 1 and fuse with their monster. In the engine test, Albaz ate a Blue-Eyes White Dragon."
+    ],
+    [
+     [
+      55273560,
+      30271097
+     ],
+     "Ecclesia now sits in your GY. That turns on The Fallen & The Virtuous's revive mode and keeps Dogma unaffected."
+    ]
+   ],
+   "board": [
+    41373230
+   ],
+   "gy": "",
+   "sensei": "Your best interruptions are monsters. A hand trap needs their trigger; Ecclesia can go at a Main Phase moment you choose. It only works in a Main Phase, Albaz still needs a discard and something of theirs to eat, and they can respond to both."
+  }
+ ],
+ "sideNotesV10": {
+  "27204311": {
+   "name": "Nibiru, the Primal Being",
+   "does": "During the Main Phase, after your opponent has Normal or Special Summoned 5+ monsters that turn: Tribute as many face-up monsters on the field as possible, Special Summon Nibiru, and give them a Token with the Tributed monsters' combined original ATK/DEF.",
+   "play": "Hold it until their 5th summon, ideally right before their big finisher. Their whole board goes away as Tributes, so 'when destroyed' effects don't trigger.",
+   "watch": "It counts 5 monsters they summoned this turn, and Tributes YOUR face-up monsters too. It's an activated monster effect, so they can respond. If it Tributes Fenrir or Unicorn, they're gone before their trigger could be used."
+  },
+  "15693423": {
+   "name": "Evenly Matched",
+   "does": "At the end of the Battle Phase, if they control more cards than you: they banish cards from their field face-down until they have as many as you. From your hand if you control no cards.",
+   "play": "Going second vs Kashtira: banish face-down gets past Shangri-Ira's 'detach instead' and Arise-Heart. It checks at the end of your Battle Phase, so battle first.",
+   "watch": "THEY choose what to keep, so their best card stays. It counts itself, so with an empty field they usually keep 1 card. Go into battle without building, use it at the end, then build in Main Phase 2. Don't plan to attack for lethal that turn."
+  }
+ },
+ "img": {
+  "art": {
+   "62962630": "study/art/62962630-art.jpg",
+   "68468459": "study/art/68468459-art.jpg",
+   "73819701": "study/art/73819701-art.jpg",
+   "19304410": "study/art/19304410-art.jpg",
+   "45484331": "study/art/45484331-art.jpg",
+   "45883110": "study/art/45883110-art.jpg",
+   "55273560": "study/art/55273560-art.jpg",
+   "60303688": "study/art/60303688-art.jpg",
+   "95515789": "study/art/95515789-art.jpg",
+   "94395649": "study/art/94395649-art.jpg",
+   "19096726": "study/art/19096726-art.jpg",
+   "42141493": "study/art/42141493-art.jpg",
+   "14558127": "study/art/14558127-art.jpg",
+   "59438930": "study/art/59438930-art.jpg",
+   "94145021": "study/art/94145021-art.jpg",
+   "1984618": "study/art/1984618-art.jpg",
+   "34995106": "study/art/34995106-art.jpg",
+   "44362883": "study/art/44362883-art.jpg",
+   "75500286": "study/art/75500286-art.jpg",
+   "29948294": "study/art/29948294-art.jpg",
+   "30271097": "study/art/30271097-art.jpg",
+   "36637374": "study/art/36637374-art.jpg",
+   "48130397": "study/art/48130397-art.jpg",
+   "38811586": "study/art/38811586-art.jpg",
+   "44146295": "study/art/44146295-art.jpg",
+   "76666602": "study/art/76666602-art.jpg",
+   "80843006": "study/art/80843006-art.jpg",
+   "70534340": "study/art/70534340-art.jpg",
+   "3410461": "study/art/3410461-art.jpg",
+   "24915933": "study/art/24915933-art.jpg",
+   "72272462": "study/art/72272462-art.jpg",
+   "87758525": "study/art/87758525-art.jpg",
+   "41373230": "study/art/41373230-art.jpg",
+   "51409648": "study/art/51409648-art.jpg",
+   "13243124": "study/art/13243124-art.jpg",
+   "11765832": "study/art/11765832-art.jpg",
+   "74405783": "study/art/74405783-art.jpg",
+   "27204311": "study/art/27204311-art.jpg",
+   "15693423": "study/art/15693423-art.jpg"
+  },
+  "full": {
+   "62962630": "study/art/62962630.jpg",
+   "68468459": "study/art/68468459.jpg",
+   "73819701": "study/art/73819701.jpg",
+   "19304410": "study/art/19304410.jpg",
+   "45484331": "study/art/45484331.jpg",
+   "45883110": "study/art/45883110.jpg",
+   "55273560": "study/art/55273560.jpg",
+   "60303688": "study/art/60303688.jpg",
+   "95515789": "study/art/95515789.jpg",
+   "94395649": "study/art/94395649.jpg",
+   "19096726": "study/art/19096726.jpg",
+   "42141493": "study/art/42141493.jpg",
+   "14558127": "study/art/14558127.jpg",
+   "59438930": "study/art/59438930.jpg",
+   "94145021": "study/art/94145021.jpg",
+   "1984618": "study/art/1984618.jpg",
+   "34995106": "study/art/34995106.jpg",
+   "44362883": "study/art/44362883.jpg",
+   "75500286": "study/art/75500286.jpg",
+   "29948294": "study/art/29948294.jpg",
+   "30271097": "study/art/30271097.jpg",
+   "36637374": "study/art/36637374.jpg",
+   "48130397": "study/art/48130397.jpg",
+   "38811586": "study/art/38811586.jpg",
+   "44146295": "study/art/44146295.jpg",
+   "76666602": "study/art/76666602.jpg",
+   "80843006": "study/art/80843006.jpg",
+   "70534340": "study/art/70534340.jpg",
+   "3410461": "study/art/3410461.jpg",
+   "24915933": "study/art/24915933.jpg",
+   "72272462": "study/art/72272462.jpg",
+   "87758525": "study/art/87758525.jpg",
+   "41373230": "study/art/41373230.jpg",
+   "51409648": "study/art/51409648.jpg",
+   "13243124": "study/art/13243124.jpg",
+   "11765832": "study/art/11765832.jpg",
+   "74405783": "study/art/74405783.jpg",
+   "27204311": "study/art/27204311.jpg",
+   "15693423": "study/art/15693423.jpg"
+  }
+ }
+}

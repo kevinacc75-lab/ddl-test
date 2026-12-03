@@ -1,0 +1,81 @@
+/* M3 Branded Study (study.mjs). Reuses the deck-viewer dialog frame (deck-list.css). Tablet first: 44 px+ targets,
+   no blur or heavy animation, so it scrolls smoothly. Colours follow the Branded accent (#ef705e) and the binder gold. */
+.study{--st-gold:#F2D48A;--st-acc:#ef705e;--st-card:#121c3c;--st-line:#64799b55;position:fixed}
+.study[open]{display:flex}
+#branded-study .st-head{position:relative;display:flex;align-items:flex-end;gap:14px;padding:22px 18px 14px;border-bottom:1px solid var(--st-line);overflow:hidden;isolation:isolate;min-height:118px}
+#branded-study .st-hero{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:50% 30%;opacity:.32;mask-image:linear-gradient(90deg,transparent 0,#000 35%,#000 70%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%,#000 70%,transparent)}
+#branded-study .st-head::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0c143000 0,#0c1430e6 85%)}
+#branded-study .st-headtext{flex:1;min-width:0}#branded-study .st-headtext h2{margin:2px 0;font-size:clamp(22px,3.2vw,30px);line-height:1.1}#branded-study .st-headtext p{margin:0}
+.study .eyebrow{color:var(--st-acc)}
+#branded-study .st-tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--st-line);overflow-x:auto;scrollbar-width:none;flex:none}
+#branded-study .st-tabs button{flex:none;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted,#9fb0d0);font-weight:700;font-size:15px}
+#branded-study .st-tabs button[aria-selected=true]{background:var(--st-acc);color:#1b0b07;border-color:var(--st-acc)}
+#branded-study .st-body{flex:1;overflow:auto;padding:14px 18px 32px;-webkit-overflow-scrolling:touch}
+#branded-study .st-lead{margin:2px 0 12px;color:var(--muted,#9fb0d0);line-height:1.55;font-size:15px;max-width:820px}
+#branded-study .st-empty{margin:30px 0;font-size:16px}
+#branded-study .st-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#branded-study .st-chips button{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid #64799b77;background:var(--st-card);color:inherit;font-size:14.5px}
+#branded-study .st-chips button[aria-pressed=true]{background:var(--st-gold);border-color:var(--st-gold);color:#1B1205;font-weight:700}
+/* Main Deck grid */
+#branded-study .st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+#branded-study .st-tile{display:flex;flex-direction:column;padding:0;border-radius:12px;overflow:hidden;border:1px solid var(--st-line);background:var(--st-card);text-align:left;min-height:44px}
+#branded-study .st-tile:hover{border-color:var(--st-gold)}
+#branded-study .st-art{display:block;aspect-ratio:1/1;background:#0a0f22 center/cover no-repeat}
+#branded-study .st-tb{display:flex;flex-direction:column;gap:4px;padding:9px 11px 11px;min-width:0}
+#branded-study .st-tb b{font-size:14.5px;line-height:1.25}#branded-study .st-tb small{color:var(--muted,#9fb0d0);font-size:12.5px}
+#branded-study .st-tag{align-self:flex-start;display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#ffffff14;color:var(--st-gold)}
+#branded-study .st-starter{background:#ef705e2e;color:#ffb3a6}#branded-study .st-core{background:#F2D48A2e;color:#F2D48A}#branded-study .st-extender{background:#7ef0c82a;color:#7ef0c8}#branded-study .st-fusion{background:#b48cff2e;color:#d4c0ff}
+#branded-study .st-interrupt{background:#ff7ad92a;color:#ffb8ec}#branded-study .st-engine{background:#7ab8ff2a;color:#b9dbff}#branded-study .st-removal{background:#ffb34d2a;color:#ffd29a}#branded-study .st-handtrap{background:#9fb0d02a;color:#d6def0}
+#branded-study .st-extra{background:#b48cff2e;color:#d4c0ff}#branded-study .st-side{background:#7ef0c82a;color:#7ef0c8}
+/* Extra Deck list */
+#branded-study .st-xlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+#branded-study .st-x{display:flex;gap:12px;align-items:stretch;padding:0;border-radius:12px;overflow:hidden;border:1px solid var(--st-line);background:var(--st-card);text-align:left}
+#branded-study .st-xart{flex:none;width:96px;background:#0a0f22 center/cover no-repeat}
+#branded-study .st-x .st-tb span{font-size:13.5px;line-height:1.45}#branded-study .st-mats{color:var(--st-gold)!important}
+/* Combos */
+#branded-study .st-combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}
+#branded-study .st-combo{border:1px solid var(--st-line);border-radius:14px;background:linear-gradient(180deg,#16224a,#0f1838);padding:14px 16px;display:flex;flex-direction:column}
+#branded-study .st-combo h3{margin:4px 0 2px;font-size:19px}#branded-study .st-combo header p{margin:0;font-size:13.5px}
+#branded-study .st-belt{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--st-acc)}
+#branded-study .st-combo ol{margin:10px 0;padding-left:22px;display:grid;gap:8px}
+#branded-study .st-combo li{font-size:14.5px;line-height:1.5}#branded-study .st-combo li>span:last-child{display:inline}
+#branded-study .st-mini{float:right;display:flex;gap:3px;margin:0 0 4px 8px}
+#branded-study .st-mini button{width:34px;height:34px;padding:0;border-radius:6px;border:1px solid #ffffff22;background:#0a0f22 center/cover no-repeat}
+#branded-study .st-board{font-size:14px;margin:4px 0}#branded-study .st-link{background:none;border:0;padding:4px 0;color:var(--st-gold);text-decoration:underline;font-size:14px;min-height:0}
+#branded-study .st-sensei{border-left:3px solid var(--st-gold);padding:6px 10px;background:#ffffff0a;border-radius:4px;line-height:1.5;font-size:14px}
+#branded-study .st-cfoot{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:12px}
+#branded-study .st-watch{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--st-acc);color:#1b0b07;font-weight:800;font-size:15px}
+#branded-study .st-ok{font-size:12px;color:#7ef0c8}
+/* Side */
+#branded-study .st-sidecards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 14px}
+#branded-study .st-sc{padding:0;border:0;background:none;text-align:center;display:flex;flex-direction:column;gap:4px;min-width:0}
+#branded-study .st-sc span{display:block;aspect-ratio:.686;border-radius:6px;background:#0a0f22 center/cover no-repeat;border:1px solid #ffffff22}
+#branded-study .st-sc small{font-size:12px;line-height:1.25;color:var(--muted,#9fb0d0)}
+#branded-study .st-plan,#branded-study .st-remind{border:1px solid var(--st-line);border-radius:14px;background:var(--st-card);padding:14px 16px;margin:6px 0 14px}
+#branded-study .st-plan h3,#branded-study .st-remind h3{margin:0 0 4px;font-size:19px}#branded-study .st-headline{margin:0 0 6px;font-weight:700;color:var(--st-gold);font-size:16px}
+#branded-study .st-count{margin:0 0 10px;font-size:13px;color:#7ef0c8}#branded-study .st-warn{color:#ff8a7a}
+#branded-study .st-iolist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#branded-study .st-io{display:flex;gap:12px;align-items:flex-start}#branded-study .st-io p{margin:0 0 3px;line-height:1.5;font-size:14.5px}
+#branded-study .st-ioart{flex:none;width:56px;height:56px;padding:0;border-radius:8px;border:1px solid #ffffff22;background:#0a0f22 center/cover no-repeat}
+#branded-study .st-pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+#branded-study .st-in .st-pill{background:#7ef0c8;color:#062a1e}#branded-study .st-out .st-pill{background:#ff8a7a;color:#2a0905}
+#branded-study .st-remind p{line-height:1.55;font-size:14.5px;margin:8px 0}
+/* Card sheet (slides over the body) */
+#branded-study .st-sheet{position:absolute;inset:auto 0 0 0;top:64px;z-index:5;background:#0c1430;border-top:2px solid var(--st-acc);box-shadow:0 -20px 50px #0009;overflow:auto;padding:18px 20px 30px;border-radius:16px 16px 0 0}
+
+#branded-study .st-sclose{position:sticky;top:0;float:right;width:46px;height:46px;border-radius:50%;padding:0;font-size:24px;background:#121c3c;z-index:1}
+#branded-study .st-sgrid{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:22px;align-items:start}
+#branded-study .st-sgrid img{width:100%;border-radius:10px;box-shadow:0 10px 30px #0008}
+#branded-study .st-sgrid h3{margin:8px 0 2px;font-size:24px}#branded-study .st-sgrid h4{margin:14px 0 4px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--st-acc)}
+#branded-study .st-sgrid p{margin:0 0 4px;line-height:1.6;font-size:15px}
+#branded-study .st-uses{margin:0;padding-left:18px;display:grid;gap:6px;line-height:1.5;font-size:14.5px}
+#branded-study .st-official{margin-top:16px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--st-gold);background:transparent;color:var(--st-gold);font-weight:700}
+@media (orientation:portrait),(max-width:860px){#branded-study .st-combos{grid-template-columns:1fr}#branded-study .st-sgrid{grid-template-columns:minmax(140px,220px) 1fr}}
+@media (max-width:600px){#branded-study .st-sgrid{grid-template-columns:1fr}#branded-study .st-sgrid img{max-width:260px;margin:auto;display:block}#branded-study .st-sidecards{grid-template-columns:repeat(3,minmax(0,1fr))}#branded-study .st-xlist{grid-template-columns:1fr}#branded-study .st-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}#branded-study .st-body{padding:12px}}
+
+/* full card image used as a square thumb (no HD crop): show the artwork box, not the card's corner */
+#branded-study .st-fc{background-size:128% auto!important;background-position:50% 27%!important}
+#branded-study .st-tabs button[aria-selected=true],#branded-study .st-tabs button[aria-selected=true]:hover{background:var(--st-acc);color:#1b0b07;border-color:var(--st-acc)}
+#branded-study .st-chips button[aria-pressed=true],#branded-study .st-chips button[aria-pressed=true]:hover{background:var(--st-gold);border-color:var(--st-gold);color:#1B1205}
+#branded-study .st-watch,#branded-study .st-watch:hover{background:var(--st-acc);color:#1b0b07;border:0}
+#branded-study .st-link,#branded-study .st-link:hover{background:none;border:0;border-radius:0;padding:4px 0}
