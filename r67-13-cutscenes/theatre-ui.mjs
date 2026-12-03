@@ -45,19 +45,25 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
  dlg.addEventListener('click',e=>{const r=e.target.closest?.('[data-route]');if(r)launch(r.dataset.deck,r.dataset.route)});
  // Caption bar (only while a Theatre route is loaded)
  const bar=document.createElement('section');bar.id='theatre-bar';bar.hidden=true;bar.setAttribute('aria-live','polite');
- bar.innerHTML=`<div class="tb-head"><span class="tb-eyebrow">COMBO THEATRE</span><b class="tb-title"></b><span class="tb-step"></span></div><p class="tb-text"></p><p class="tb-next"></p>
-<div class="tb-controls"><button type="button" data-th="back">⏮ Back</button><button type="button" class="tb-main" data-th="main">▶</button><button type="button" data-th="replay">↺ Replay</button><button type="button" data-th="exit">✕ Exit</button></div>`;
+ bar.innerHTML=`<div class="tb-head"><span class="tb-eyebrow">COMBO THEATRE</span><b class="tb-title"></b><span class="tb-step"></span></div><p class="tb-text"></p><p class="tb-next"></p><div class="tb-why" hidden></div>
+<div class="tb-controls"><button type="button" data-th="back">⏮ Back</button><button type="button" class="tb-whybtn" data-th="why" aria-pressed="false" hidden>💡 Why?</button><button type="button" class="tb-main" data-th="main">▶</button><button type="button" data-th="replay">↺ Replay</button><button type="button" data-th="exit">✕ Exit</button></div>`;
  document.body.append(bar);
- let last=null;
+ let last=null,lastX=null,whyOn=false,WHY=null;
+ /* 3 Dec 19:00: "Why?" notes per step (ChatGPT dot, RELAY-466 Part C), 9 of the 10 routes (white-dragon's notes follow an older step order). */
+ fetch('./theatre/why-branded.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{WHY=j?.routes||null;if(lastX)state(lastX)}).catch(()=>{});
  bar.addEventListener('click',e=>{const b=e.target.closest?.('[data-th]');if(!b||!last)return;const t=last.theatre,v=theatreView(t,last.paused);
   if(b.dataset.th==='main'){if(v.mode==='end'){rewind(0);return}$('#pause')?.click();return}
+  if(b.dataset.th==='why'){whyOn=!whyOn;state(lastX);return}
   if(b.dataset.th==='replay'){rewind(0);return}
   if(b.dataset.th==='back'){const done=t.bounds.filter(x=>x<=t.at).length,onEdge=t.at===0||t.bounds.includes(t.at);const target=onEdge?(done>=2?t.bounds[done-2]:0):(done>=1?t.bounds[done-1]:0);rewind(target);return}
   if(b.dataset.th==='exit'){bar.hidden=true;last=null;document.body.classList.remove('in-theatre');restore();($('#new')||$('#controls-new'))?.click()}});
- function state(x){if(!x||x.type!=='state')return;const t=x.theatre;
+ function state(x){if(!x||x.type!=='state')return;lastX=x;const t=x.theatre;
   if(!t){if(last||saved){bar.hidden=true;last=null;document.body.classList.remove('in-theatre');restore()}return}
   last={theatre:t,paused:!!x.paused};const v=theatreView(t,!!x.paused);bar.hidden=false;document.body.classList.add('in-theatre');
   bar.dataset.mode=v.mode;bar.querySelector('.tb-title').textContent=t.title;bar.querySelector('.tb-step').textContent=v.step?`Step ${v.step} of ${v.of}`+(v.mode==='done'||v.mode==='end'?' ✓':''):'Ready';
   bar.querySelector('.tb-text').textContent=v.text;const nx=bar.querySelector('.tb-next');nx.hidden=!v.next;nx.textContent=v.next?'Next: '+v.next:'';
-  bar.querySelector('.tb-main').textContent=v.label;bar.querySelector('[data-th=back]').disabled=t.at===0}
+  bar.querySelector('.tb-main').textContent=v.label;bar.querySelector('[data-th=back]').disabled=t.at===0;
+  const notes=WHY?.[t.id],w=notes&&v.step>0?notes[v.step-1]:null,wb=bar.querySelector('.tb-whybtn'),wd=bar.querySelector('.tb-why');
+  wb.hidden=!notes;wb.setAttribute('aria-pressed',String(whyOn));wd.hidden=!(whyOn&&w);
+  wd.innerHTML=whyOn&&w?`<p><b>Why:</b> ${esc(w.why)}</p>${w.ifInterrupted?`<p><b>If a hand trap hits:</b> ${esc(w.ifInterrupted)}</p>`:''}${w.rule?`<p><b>Rule:</b> ${esc(w.rule)}</p>`:''}`:''}
  return {state,open,launch}}
