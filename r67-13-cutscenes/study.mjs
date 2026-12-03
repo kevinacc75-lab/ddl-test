@@ -28,7 +28,7 @@ export function sideCount(plan,main){const ins=plan.io.filter(x=>x[0]==='in').re
  const bad=plan.io.filter(x=>x[0]==='out'&&!(main.find(m=>m.code===x[1])?.count>=x[2])).map(x=>x[1]);return {ins,outs,ok:ins===outs&&!bad.length,bad}}
 export function comboList(data,routes=BRANDED_ROUTES){const used=new Set();
  const v10=data.combos.map(c=>{const r=routes.find(x=>x.id===WATCH[c.id]);if(r)used.add(r.id);return {...c,route:r?.id||null}});
- const extra=routes.filter(r=>!used.has(r.id)).map(r=>({id:'t-'+r.id,title:r.title,belt:'Theatre combo',when:(r.first===false?'Going second. ':'Going first. ')+'Hand: '+r.hand.join(', ')+'.',steps:r.steps.map(s=>[[],s.caption]),board:[],gy:'',sensei:r.skipped||'',route:r.id,theatreOnly:true}));
+ const extra=routes.filter(r=>!used.has(r.id)&&r.group!=='enc').map(r=>({id:'t-'+r.id,title:r.title,belt:'Theatre combo',when:(r.first===false?'Going second. ':'Going first. ')+'Hand: '+r.hand.join(', ')+'.',steps:r.steps.map(s=>[[],s.caption]),board:[],gy:'',sensei:r.skipped||'',route:r.id,theatreOnly:true}));
  return [...v10,...extra]}
 
 export function quizScore(quiz,answers){let right=0,done=0;quiz.forEach((q,i)=>{if(answers[i]!=null){done++;if(answers[i]===q.best)right++}});return {right,done,total:quiz.length}}

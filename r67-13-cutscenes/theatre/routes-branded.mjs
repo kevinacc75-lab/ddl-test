@@ -1,6 +1,7 @@
 // Combo Theatre routes for Kevy's Branded deck. Captions: ChatGPT, "CONTENT - Branded combo captions.md" (2 Dec 2026),
 // used word for word. Picks (what the engine is told to do) and the stacked hand: Claude. A route is only listed in the
 // Theatre once tests/theatre-routes.test.mjs plays it to the end on the real engine.
+import {ENC_ROUTES} from './routes-branded-enc.mjs';
 export const BRANDED_ROUTES=[
  {id:'one-card-aluber',deck:'branded',first:true,title:'One-card Aluber',
   hand:['Aluber the Jester of Despia','Nadir Servant','Ghost Ogre & Snow Rabbit','Droll & Lock Bird','Ash Blossom & Joyous Spring'],
@@ -160,3 +161,5 @@ export const BRANDED_ROUTES=[
   ],
   expect:{monsters:['Alba-Lenatus the Abyss Dragon'],spells:['Branded in White']}}
 ];
+// 3 Dec 21:15: 19 more lines from dot's Combo Encyclopedia (group 'enc'), listed after the guide routes.
+BRANDED_ROUTES.push(...ENC_ROUTES);

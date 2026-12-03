@@ -29,3 +29,4 @@
 #theatre-bar .tb-why[hidden]{display:none}
 #theatre-bar .tb-why p{margin:0 0 4px}
 #theatre-bar .tb-whybtn[aria-pressed=true]{background:#F2D48A33;border-color:#F2D48A}
+.th-sub{margin:18px 0 8px;font:700 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cdb77a}
