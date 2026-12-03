@@ -184,4 +184,32 @@ export const ENC_ROUTES=[
    {caption:'Branded Fusion uses Deck Albaz + Deck Aluber for Lubellion.',picks:[{act:/^Activate · Branded Fusion/},{cards:['Lubellion the Searing Dragon']},{cards:['Fallen of Albaz','Aluber the Jester of Despia']}]},
    {caption:'Lubellion discards Droll and shuffles itself + Albaz back for Mirrorjade.',picks:[{act:/^Activate · Lubellion/},{cards:['Droll & Lock Bird']},{cards:['Mirrorjade the Iceblade Dragon']},{cards:['Fallen of Albaz','Lubellion the Searing Dragon']},{idle:true}]}],
   expect:{monsters:['Garura, Wings of Resonant Life','Aluber the Jester of Despia','Mirrorjade the Iceblade Dragon'],hand:['Ash Blossom & Joyous Spring','Mulcharmy Fuwalos'],grave:['Ghost Ogre & Snow Rabbit','Droll & Lock Bird','Aluber the Jester of Despia','Super Polymerization','Branded Fusion']}},
-].map(r=>({...r,group:'enc'}));
+// 3 Dec 22:55: dot's two Ecclesia and the Dark Dragon routes (RELAY-469 Part 2), captions word for word; the recycle route's
+// steps 4+5 are joined (one engine action).
+
+ {id:'enc-dark-dragon-sage',deck:'branded',first:true,opponent:'blueeyes',title:'Dark Dragon: turn their Sage into Sanctifire',skipped:'Setup: the opponent Normal Summons Sage with Eyes of Blue on their turn and takes its search. The playthrough stops at the start of your next turn.',
+  hand:['Fallen of the White Dragon','Ghost Ogre & Snow Rabbit','Ash Blossom & Joyous Spring','Droll & Lock Bird','Mulcharmy Fuwalos'],
+  oppHand:['Sage with Eyes of Blue','Effect Veiler','Primite Lordly Lode','Dominus Purge','Maiden of White','Ghost Belle & Haunted Mansion'],
+  steps:[
+   {caption:'Use White Dragon to send Titaniklad as cost and summon White Dragon.',picks:[{act:/· Fallen of the White Dragon/},{cards:['Titaniklad the Ash Dragon']}]},
+   {caption:'Use White Dragon to summon Incredible Ecclesia from the Deck.',picks:[{act:/Fallen of the White Dragon/},{cards:['Incredible Ecclesia, the Virtuous']}]},
+   {caption:'Synchro Summon Ecclesia and the Dark Dragon using those two Level 4 monsters.',picks:[{act:/^Special Summon · Ecclesia and the Dark Dragon/},{cards:['Incredible Ecclesia, the Virtuous']},{cards:['Fallen of the White Dragon']}]},
+   {caption:'In your End Phase, add your second White Dragon with Titaniklad, leaving original Albaz in the Deck.',picks:[{act:/^End turn/},{act:/Titaniklad/},{cards:['Fallen of the White Dragon']},{act:/^Add the card/}]},
+   {caption:'Return Incredible Ecclesia to your hand and pass.',picks:[{act:/Incredible Ecclesia/},{settle:true}]},
+   {caption:'When they activate Sage\'s search, chain Dark Dragon and bring out original Albaz from the Deck.',picks:[{opp:true,act:/^Normal Summon · Sage with Eyes of Blue/},{opp:true,yes:true},{act:/Ecclesia and the Dark Dragon/},{cards:['Fallen of Albaz']},{opp:true,cards:['Effect Veiler']}]},
+   {caption:'On a new Chain, discard Ghost Ogre to use Albaz\'s summon effect.',picks:[{act:/Fallen of Albaz/},{cards:['Ghost Ogre & Snow Rabbit']}]},
+   {caption:'Fuse Albaz and their LIGHT Spellcaster Sage into Albion the Sanctifire Dragon.',picks:[{cards:['Albion the Sanctifire Dragon']},{cards:['Sage with Eyes of Blue']},{settle:true}]},
+   {caption:'In their End Phase, let Dark Dragon return beside Sanctifire.',picks:[{opp:true,act:/^End turn/},{act:/Ecclesia and the Dark Dragon/},{idle:true}]}],
+  expect:{monsters:['Ecclesia and the Dark Dragon','Albion the Sanctifire Dragon'],hand:['Ash Blossom & Joyous Spring','Droll & Lock Bird','Mulcharmy Fuwalos','Fallen of the White Dragon','Incredible Ecclesia, the Virtuous'],grave:['Fallen of the White Dragon','Titaniklad the Ash Dragon','Fallen of Albaz','Ghost Ogre & Snow Rabbit']}},
+ {id:'enc-dark-dragon-recycle',deck:'branded',first:false,opponent:'blueeyes',title:'Dark Dragon: send it to break two cards',
+  hand:['Nadir Servant','The Fallen & The Virtuous','Ash Blossom & Joyous Spring','Droll & Lock Bird','Ghost Ogre & Snow Rabbit','Mulcharmy Fuwalos'],
+  oppHand:['Primite Lordly Lode','Sage with Eyes of Blue','Maiden of White','Effect Veiler','Dominus Purge'],
+  skipped:'Setup: the opponent goes first, activates Primite Lordly Lode (adds Ether Beryl, then summons Blue-Eyes White Dragon from the Deck) and ends the turn.',
+  steps:[
+   {caption:'Draw Fuwalos for turn two while their Lode and Blue-Eyes are on the field.',picks:[{opp:true,act:/^Activate · Primite Lordly Lode/},{opp:true,cards:['Primite Dragon Ether Beryl']},{opp:true,act:/Primite Lordly Lode/},{opp:true,cards:['Blue-Eyes White Dragon']},{opp:true,act:/^End turn/},{idle:true}]},
+   {caption:'Use Nadir to send Titaniklad and add Dogmatika Ecclesia.',picks:[{act:/^Activate · Nadir Servant/},{cards:['Titaniklad the Ash Dragon']},{cards:['Dogmatika Ecclesia, the Virtuous']}]},
+   {caption:'Use The Fallen & The Virtuous: send Dark Dragon and destroy Lordly Lode.',picks:[{act:/^Activate · The Fallen & The Virtuous/},{act:/^Destroy 1 face-up/},{cards:['Ecclesia and the Dark Dragon']},{cards:['Primite Lordly Lode']},{settle:true}]},
+   {caption:'In a new Main Phase Chain, target Titaniklad in your Graveyard and their face-up Blue-Eyes with Dark Dragon. Shuffle away Blue-Eyes and return Dark Dragon and Titaniklad to your Extra Deck.',picks:[{act:/Ecclesia and the Dark Dragon/},{cards:['Titaniklad the Ash Dragon']},{cards:['Blue-Eyes White Dragon']},{settle:true}]},
+   {caption:'Normal Summon Dogmatika Ecclesia and add another The Fallen & The Virtuous.',picks:[{act:/^Normal Summon · Dogmatika Ecclesia/},{yes:true},{cards:['The Fallen & The Virtuous']}]},
+   {caption:'Set the second copy for their turn and keep the rest of your hand.',picks:[{act:/^Set · The Fallen & The Virtuous/},{idle:true}]}],
+  expect:{monsters:['Dogmatika Ecclesia, the Virtuous'],spells:['The Fallen & The Virtuous'],hand:['Ash Blossom & Joyous Spring','Droll & Lock Bird','Ghost Ogre & Snow Rabbit','Mulcharmy Fuwalos'],grave:['Nadir Servant','The Fallen & The Virtuous']}}].map(r=>({...r,group:'enc'}));

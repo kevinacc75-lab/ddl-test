@@ -65,7 +65,7 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
  function comboTab(){const enc=cset==='enc'&&ext?.encyclopedia?.length;
   const live=new Set(BRANDED_ROUTES.map(r=>r.id));
   const list=enc?ext.encyclopedia.map(c=>({...c,route:live.has(c.route)?c.route:null})):comboList(data);
-  return `<p class="st-lead">${enc?'The Combo Encyclopedia: 27 Branded lines, starters first, then two-card and going-second lines.':'Every Branded line in your guide.'} <b>▶ Watch it</b> plays the combo on the real duel field, one captioned step at a time.</p>
+  return `<p class="st-lead">${enc?'The Combo Encyclopedia: '+ext.encyclopedia.length+' Branded lines, starters first, then two-card and going-second lines.':'Every Branded line in your guide.'} <b>▶ Watch it</b> plays the combo on the real duel field, one captioned step at a time.</p>
 <div class="st-chips" role="group" aria-label="Combo list"><button type="button" data-cset="guide" aria-pressed="${!enc}">Your guide · ${comboList(data).length}</button>${ext?.encyclopedia?.length?`<button type="button" data-cset="enc" aria-pressed="${!!enc}">Encyclopedia · ${ext.encyclopedia.length}</button>`:''}</div>
 ${enc?`<p class="st-scope">${esc(ext.source)} ${ext.encyclopedia.filter(c=>c.route).length} of ${ext.encyclopedia.length} lines are in Combo Theatre so far.</p>`:''}
 <div class="st-combos">${list.map(c=>`<article class="st-combo"><header><span class="st-belt">${esc(c.belt)}</span><h3>${esc(c.title)}</h3><p class="muted">${esc(c.when)}</p></header>
