@@ -11,6 +11,10 @@ export const R46={
  // W3 (AlbazExecutor MirrorjadeTheIcebladeDragonActivate): on the opponent's turn our Mirrorjade only banishes against an
  // Extra Deck monster or an activating Albaz, in the Battle Phase, or in their End Phase; not into a bare starter.
  mirrorjadeTiming:true,
+ // W3b (4 Dec 2026, dot's pilot benchmark, seed 497003 turn 2): if their unresolved chain holds a board wipe that would take
+ // Mirrorjade (Raigeki, Dark Hole, Lightning Storm, Evenly Matched, Interrupted Kaiju Slumber, Torrential Tribute, Mirror Force),
+ // Mirrorjade may banish now instead of being held for the End Phase.
+ mirrorjadeWipe:true,
  // W4 (same function, checkDict): Mirrorjade's Extra Deck send follows WindBot's priority (Rindbrumm / Titaniklad /
  // Alba-Lenatus / Lubellion / Sanctifire), adapted to the 41 list.
  mirrorjadeCost:true,

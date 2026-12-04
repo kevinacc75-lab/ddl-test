@@ -79,7 +79,9 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
  let ready=null;const data=()=>ready??=loadData();
  let db=null,cardDb=null;window.addEventListener('duel-state',e=>{if(e.detail?.db)db=cardDb=e.detail.db},{passive:true});
  const deckList=()=>{const a=$('#deck-a');return a?[...a.options].map(o=>({id:o.value,name:o.textContent.trim()})):[]};
- const deckObj=id=>DECKS.find(d=>d.id===id)||null;
+ /* 4 Dec 21:00: the duel uses the preset's version for the chosen banlist (app.mjs presetFor), so Side plans are checked against that version */
+ const presetFor=(d,id)=>{if(!d)return null;const {banlistVariants,banlistPending,...rest}=d,v=banlistVariants?.[id];return v?{...rest,...v}:rest};
+ const deckObj=id=>presetFor(DECKS.find(d=>d.id===id),document.getElementById('banlist')?.value);
  const dname=id=>DECKS.find(d=>d.id===id)?.name||(deckList().find(d=>d.id===id)?.name||id).split(' · ')[0];
 
  // Picker page
@@ -108,7 +110,7 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
  document.body.append(bar);
  const panel=document.createElement('dialog');panel.id='mr-panel';panel.className='mr-panel';document.body.append(panel);
 
- let M=null;/* the running match */let saved=null,lastLine=0,queue=[],tick=0;
+ let M=null;/* the running match */let lastTouch=0;document.addEventListener('pointerdown',e=>{if(e.isTrusted&&!e.target.closest?.('#mr-bar,#mr-panel'))lastTouch=Date.now()},{capture:true,passive:true});let saved=null,lastLine=0,queue=[],tick=0;
  const setPace=k=>{const P=PACES[k];if(!P||!preferences)return;preferences.preset=P.preset;const sp=$('#speed');if(sp){sp.value=P.speed;sp.dispatchEvent(new Event('change'))}const lp=$('#lab-pace');if(lp){lp.value=P.preset;lp.dispatchEvent(new Event('change'))}else applyPreferences()};
  const restore=()=>{if(saved&&preferences){preferences.preset=saved.preset;const sp=$('#speed');if(sp&&saved.speed)sp.value=saved.speed;applyPreferences()}saved=null};
  const names=()=>[dname(M.a),dname(M.b)];
@@ -144,7 +146,7 @@ ${s.key.length?`<h3>Key cards for ${esc(s.winnerName)}</h3><ul class="mr-key">${
 
  function between(){const n=names(),g=M.cur,nx=nextGame(M);if(!nx)return finish();
   const preview=[0,1].map(s=>{if(!M.side||!cardDb)return '';const r=sidePlanFor(SIDES,deckObj([M.a,M.b][s]),[M.a,M.b][1-s],nx.first===s,cardDb);return r.plan?`<li><b>${esc(n[s])} sides in ${r.plan.in.length} cards:</b> in ${esc(countList(r.plan.in))}; out ${esc(countList(r.plan.out))}. <span class="muted">${esc(r.why)}</span></li>`:`<li><b>${esc(n[s])}</b> keeps its Main Deck.</li>`}).join('');
-  panel.innerHTML=`<p class="eyebrow">GAME ${g.index+1} RESULT</p><h2>${g.winner==null?'Game '+(g.index+1)+' is a draw':esc(n[g.winner])+' takes game '+(g.index+1)}</h2><p class="mr-big">${esc(n[0])} ${M.score[0]} – ${M.score[1]} ${esc(n[1])}</p><p>${g.turns} turns · final LP ${g.lp?.join(' / ')}${g.reason?' · '+esc(g.reason):''}</p>
+  panel.innerHTML=`<p class="eyebrow">GAME ${g.index+1} RESULT</p><h2>${g.unfinished?'Game '+(g.index+1)+' didn’t finish, so it is played again':g.winner==null?'Game '+(g.index+1)+' is a draw':esc(n[g.winner])+' takes game '+(g.index+1)}</h2><p class="mr-big">${esc(n[0])} ${M.score[0]} – ${M.score[1]} ${esc(n[1])}</p><p>${g.turns} turns · final LP ${g.lp?.join(' / ')}${g.reason?' · '+esc(g.reason):''}</p>
 <h3>Game ${nx.index+1}: ${esc(n[nx.first])} goes first</h3>${M.side?`<ul class="mr-side">${preview}</ul>`:''}<div class="mr-actions"><button type="button" data-mr="next" class="primary">▶ Start game ${nx.index+1} <span class="mr-count"></span></button><button type="button" data-mr="end">✕ End match</button></div>`;
   try{panel.showModal()}catch{panel.setAttribute('open','')}
   let left=M.pace==='watch'?12:6;const c=panel.querySelector('.mr-count');const t=setInterval(()=>{if(!panel.open||M?.cur!==g){clearInterval(t);return}left--;if(c)c.textContent='('+left+')';if(left<=0){clearInterval(t);panel.close();launch()}},1000);if(c)c.textContent='('+left+')'}
@@ -170,6 +172,12 @@ ${s.key.length?`<h3>Key cards for ${esc(s.winnerName)}</h3><ul class="mr-key">${
    if(!M.talk)continue;const ids=[M.a,M.b];const line=h.seat==null?null:pickLine(TALK,h,ids[h.seat],ids[1-h.seat],g.used);if(line){if(h.event==='lethal'){queue=[];say(line)}else{queue.push(line);if(queue.length>3)queue.shift()}if(h.event==='lpSwing')g.hits.at(-1).text=line}}
   g.ctx.lastBoard=st.players.map(p=>({monsters:(p.zones?.[4]||[]).filter(Boolean).length,cards:(p.zones?.[8]||[]).filter(Boolean).length}));
   g.turns=st.turn;
+  /* 4 Dec 21:10 watchdog: an AI vs AI game can stop on a pause the player didn't ask for (e.g. "The computer's selection was
+     rejected"). Resume it after 6 s; after 3 tries, call the game unfinished and replay it (no score). The player's own
+     Pause (a tap in the last 10 s) is left alone. */
+  clearTimeout(g.dog);if(x.paused&&!st.finished&&!x.human?.prompt){g.dog=setTimeout(()=>{if(!M||M.cur!==g||g.over||Date.now()-lastTouch<10000)return;
+   g.stuck=(g.stuck||0)+1;if(g.stuck<=3){say('The computer paused; carrying on.');$('#pause')?.click();return}
+   g.over=true;g.unfinished=true;g.winner=null;g.lp=st.players.map(p=>p.lp);g.reason='Unfinished, played again';M.games.push(g);between()},6000)}
   if(st.finished){g.over=true;g.winner=st.winner??null;g.lp=st.players.map(p=>p.lp);g.reason=WIN_REASON[st.winReason]||null;if(g.winner!=null)M.score[g.winner]++;M.games.push(g);head();
    setTimeout(()=>{if(M&&M.cur===g){try{const v=$('#victory-scene');if(v?.open)v.close()}catch{}between()}},M.pace==='results'?1200:M.pace==='quick'?3500:6000)}});
  return {get match(){return M}};

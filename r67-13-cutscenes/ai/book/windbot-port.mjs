@@ -5,6 +5,9 @@
 import {R46} from '../r46-flags.mjs';
 const HAND=2,FIELD=4,SZONE=8,GY=16,EXTRA_DECK=64,EXTRA=64|8192|8388608|67108864;
 const CARTESIA=95515789,WHITE=73819701,SHROUDED=25451383,FUWALOS=42141493,NOT_MATERIAL=[38811586,3410461],ALBAZ=68468459,MIRRORJADE=44146295,RINDBRUMM=51409648,TITANIKLAD=41373230,LENATUS=3410461,LUBELLION=70534340,SANCTIFIRE=38811586,QUEM=45883110,FUSION=44362883;
+// W3b: opposing cards that would take our Mirrorjade off the field if they resolve (Raigeki, Dark Hole, Lightning Storm, Evenly
+// Matched, Interrupted Kaiju Slumber, Torrential Tribute, Mirror Force)
+const WIPES=new Set([12580477,53129443,14532163,15693423,99330325,53582587,44095762]);
 const faceUp=c=>Boolean(c?.position&5);
 const owner=(d,c)=>d.fromEngine?d.fromEngine(c.controller):c.controller;
 // Hand traps that answer an activation (DefaultTrap: only when LastChainPlayer is the opponent).
@@ -29,7 +32,8 @@ export function wbActivationBlock(d,seat,c){
   const extraMonster=enemy.some(x=>(d.db[x.code]?.type||0)&EXTRA);
   const activatingAlbaz=(d.chain||[]).some(l=>l&&!l.solved&&l.controller!==seat&&l.code===ALBAZ&&(l.triggering_location??l.location)===FIELD);
   const battle=[8,16,32,64,128].includes(d.phase),end=d.phase===512;
-  if(!(extraMonster||activatingAlbaz||battle||end))return 'W3 (WindBot Mirrorjade): hold Mirrorjade on their turn until an Extra Deck monster, an activating Albaz, the Battle Phase or their End Phase';
+  const wipeOnChain=R46.mirrorjadeWipe&&(d.chain||[]).some(l=>l&&!l.solved&&l.controller!==seat&&WIPES.has(l.code));/* W3b */
+  if(!(extraMonster||activatingAlbaz||battle||end||wipeOnChain))return 'W3 (WindBot Mirrorjade): hold Mirrorjade on their turn until an Extra Deck monster, an activating Albaz, the Battle Phase or their End Phase';
  }
  if(R46.fuwalosTiming&&c.code===FUWALOS&&c.location===HAND&&(d.active===seat||d.phase>=8))return 'W9 (WindBot Maxx "C" timing): Fuwalos only on the opponent\'s turn before their Battle Phase';
  if(R46.cartesia&&c.code===CARTESIA&&c.location===FIELD&&isBranded(d,seat)){
