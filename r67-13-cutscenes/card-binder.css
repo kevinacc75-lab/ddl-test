@@ -39,3 +39,15 @@ body.in-duel .binder-duel small{font-size:10px;font-weight:800;letter-spacing:.3
  header.topbar .brand>span:last-child{white-space:nowrap}
  header.topbar .brand small{white-space:nowrap}
 }
+
+/* 4 Dec (Kevy): Study, Combos and Cards are full-screen pages, not windows over the deck select. */
+dialog.deck-viewer.fs-page{inset:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border:0!important;border-radius:0!important;outline:0;box-shadow:none!important;background:#0b1128}
+dialog.deck-viewer.fs-page::backdrop{background:#070b18}
+dialog.deck-viewer.fs-page .dv-head{padding-top:max(14px,env(safe-area-inset-top))}
+dialog.deck-viewer.fs-page .dv-close{order:-1;font-size:16px;font-weight:800;padding:0 16px;min-height:46px;border-radius:999px;white-space:nowrap;align-self:center}
+dialog.deck-viewer.fs-page .dv-head>div{flex:1;min-width:0}
+body.fs-page-open{overflow:hidden}
+
+/* 4 Dec 15:15 (Seto playtest): one deck per line, nothing cut mid-word */
+.cb-use{display:grid!important;gap:1px;-webkit-line-clamp:unset}
+.cb-use span{display:block;white-space:normal;overflow-wrap:anywhere}

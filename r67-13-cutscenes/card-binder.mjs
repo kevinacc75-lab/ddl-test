@@ -15,8 +15,9 @@ const fold=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'
 export function buildIndex(decks,deckCards,library,overrides){
  // Deck usage: code -> [{id,name,n}] across main + extra + side.
  const use=new Map();
- for(const d of decks){const counts=new Map();for(const z of ['main','extra','side'])for(const c of d[z]||[])counts.set(String(c),(counts.get(String(c))||0)+1);
-  for(const [code,n] of counts){if(!use.has(code))use.set(code,[]);use.get(code).push({id:d.id,name:d.name,n})}}
+ for(const d of decks){const counts=new Map(),side=new Map();for(const z of ['main','extra','side'])for(const c of d[z]||[]){const m=z==='side'?side:counts;m.set(String(c),(m.get(String(c))||0)+1)}
+  /* 4 Dec 15:15 (Seto playtest): Side copies are counted apart, so Cosmic Cyclone x3 in the Side reads "Side x3" */
+  for(const code of new Set([...counts.keys(),...side.keys()])){if(!use.has(code))use.set(code,[]);use.get(code).push({id:d.id,name:d.name,n:counts.get(code)||0,side:side.get(code)||0})}}
  const over=overrides||{},out=new Map();
  const add=(code,x,fromLib)=>{if(out.has(code))return;const name=over[code]?.name||x.name;if(!name)return;
   out.set(code,{code,name,type:x.type|0,level:(x.level||0)&255,attribute:x.attribute,atk:fromLib?x.attack:x.atk,def:fromLib?x.defense:x.def,art:deckCards[code]?.art||x.art||null,sets:fromLib?(x.setcodes||[]):[],desc:over[code]?.desc||x.desc||'',decks:use.get(code)||[],key:fold(name)})};
@@ -54,14 +55,14 @@ export function search(index,{q='',scope='mine',deck='',kind='all',arch=0}={}){
  res.sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name));
  return res.map(r=>r[1])}
 
-function tile(c){const name=c.name,use=c.decks.slice(0,2).map(d=>esc(d.name)+(d.n>1?' ×'+d.n:'')).join(' · ')+(c.decks.length>2?' · +'+(c.decks.length-2):'');
- return `<button type="button" class="dv-card cb-card" data-card="${esc(c.code)}" data-frame="${frameOf(c)}" aria-label="${esc(name)}. Show card text"><span class="dv-art${c.art?'':' dv-noart'}" data-initial="${esc((name.match(/[A-Z0-9]/g)||['?']).slice(0,2).join(''))}">${c.art?`<img src="${esc(c.art)}" alt="" loading="lazy" decoding="async">`:''}</span><span class="dv-name">${esc(name)}</span><small class="dv-stats">${esc(statLine(c))}</small>${use?`<small class="cb-use">${use}</small>`:''}</button>`}
+function tile(c){const name=c.name,useOne=d=>esc(d.name)+(d.n>1||d.n&&d.side?' ×'+d.n:'')+(d.side?(d.n?' + ':' · ')+'Side ×'+d.side:''),use=c.decks.slice(0,2).map(d=>`<span>${useOne(d)}</span>`).join('')+(c.decks.length>2?`<span>+${c.decks.length-2} more deck${c.decks.length>3?'s':''}</span>`:''),useAll=c.decks.map(d=>d.name+(d.n>1?' x'+d.n:'')+(d.side?' (Side x'+d.side+')':'')).join(', ');
+ return `<button type="button" class="dv-card cb-card" data-card="${esc(c.code)}" data-frame="${frameOf(c)}" aria-label="${esc(name)}. Show card text"><span class="dv-art${c.art?'':' dv-noart'}" data-initial="${esc((name.match(/[A-Z0-9]/g)||['?']).slice(0,2).join(''))}">${c.art?`<img src="${esc(c.art)}" alt="" loading="lazy" decoding="async">`:''}</span><span class="dv-name">${esc(name)}</span><small class="dv-stats">${esc(statLine(c))}</small>${use?`<small class="cb-use" title="${esc(useAll)}">${use}</small>`:''}</button>`}
 
 export function installCardBinder({fetchJson=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),loadLibrary=()=>readCompressed('cards.json.gz')}={}){
  if(document.getElementById('card-binder'))return null;
  if(!document.querySelector('link[href$="card-binder.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='./card-binder.css';document.head.append(l)}
  const dlg=document.createElement('dialog');dlg.id='card-binder';dlg.className='deck-viewer card-binder';dlg.setAttribute('aria-labelledby','cb-title');
- dlg.innerHTML=`<header class="dv-head"><div><p class="eyebrow">CARD BINDER</p><h2 id="cb-title">Every card, one place</h2><p class="muted" id="cb-sub">Loading cards…</p></div><button type="button" class="dv-close" id="cb-close" aria-label="Close card binder">×</button></header>
+ dlg.innerHTML=`<header class="dv-head"><div><p class="eyebrow">CARD BINDER</p><h2 id="cb-title">Every card, one place</h2><p class="muted" id="cb-sub">Loading cards…</p></div><button type="button" class="dv-close" id="cb-close" aria-label="Back to the duel room"><span aria-hidden="true">←</span> Back</button></header>
 <div class="cb-tools"><label class="cb-search"><span class="sr-only">Search cards</span><input id="cb-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search a card name or card text…"></label>
 <div class="cb-row"><div class="cb-seg" role="group" aria-label="Which cards"><button type="button" data-scope="mine" aria-pressed="true">My decks</button><button type="button" data-scope="all" aria-pressed="false">All cards</button></div>
 <label class="cb-deck"><span class="sr-only">Deck</span><select id="cb-deck"><option value="">All my decks</option></select></label>

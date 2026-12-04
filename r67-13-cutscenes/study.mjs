@@ -43,7 +43,7 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
  if(document.getElementById('branded-study'))return null;
  if(!document.querySelector('link[href$="study.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='./study.css';document.head.append(l)}
  const dlg=document.createElement('dialog');dlg.id='branded-study';dlg.className='deck-viewer study';dlg.setAttribute('aria-labelledby','st-title');
- dlg.innerHTML=`<header class="st-head"><div class="st-hero" aria-hidden="true"></div><div class="st-headtext"><p class="eyebrow">BRANDED STUDY</p><h2 id="st-title">Your Branded deck, card by card</h2><p class="muted" id="st-sub">Loading…</p></div><button type="button" class="dv-close" id="st-close" aria-label="Close Branded Study">×</button></header>
+ dlg.innerHTML=`<header class="st-head"><div class="st-hero" aria-hidden="true"></div><div class="st-headtext"><p class="eyebrow">BRANDED STUDY</p><h2 id="st-title">Your Branded deck, card by card</h2><p class="muted" id="st-sub">Loading…</p></div><button type="button" class="dv-close" id="st-close" aria-label="Back to the duel room"><span aria-hidden="true">←</span> Back</button></header>
 <nav class="st-tabs" role="tablist">${TABS.map(([k,l],i)=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${i===0}">${l}</button>`).join('')}</nav>
 <div class="st-body" id="st-body"><p class="muted">Loading…</p></div>
 <aside class="st-sheet" id="st-sheet" hidden aria-modal="false" aria-label="Card notes"></aside>`;

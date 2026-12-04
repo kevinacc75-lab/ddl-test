@@ -37,3 +37,14 @@ body.in-theatre #quick-pace,body.in-theatre #duel-quickbar,body.in-theatre .fiel
 #theatre-bar[data-mode=finishing] .tb-controls .tb-main{background:#16224a;color:#F2D48A;opacity:.85}
 #theatre-bar .tb-pace{font-size:14px}
 @media (max-width:900px) and (orientation:portrait){#theatre-bar{padding:8px 12px;width:calc(100vw - 150px)}.tb-text{font-size:15.5px;margin:4px 0 2px}.tb-next{font-size:13px;margin:0 0 4px}.tb-controls{gap:6px;margin-top:4px}.tb-controls button{min-height:44px;padding:0 12px;font-size:14px}#theatre-bar .tb-controls .tb-main{min-width:120px}}
+
+/* 4 Dec: one line under each deck heading in the Combos page */
+.th-dnote{margin:-4px 0 10px;font-size:14px;color:var(--muted,#9fb0d0)}
+.th-deck{margin-bottom:22px}
+
+/* 4 Dec 15:15 (Seto playtest batch 2): opponent LP shown on the bar (the bar covers the LP badge in portrait);
+   lab notices (not errors) stay out of the way while a combo plays. */
+#theatre-bar .tb-opp{display:none;font-size:12.5px;font-weight:700;color:#ffd0d0;padding:2px 8px;border-radius:999px;border:1px solid #ff9a9a55;background:#ff6b6b14}
+#theatre-bar .tb-opp[hidden]{display:none!important}
+@media (max-width:900px) and (orientation:portrait){#theatre-bar .tb-opp{display:inline-block;margin-left:auto}#theatre-bar .tb-opp+.tb-step{margin-left:8px}}
+body.in-theatre #notice:not(.error){display:none!important}

@@ -65,11 +65,17 @@ function fallback(d,m,mine){
 function describe(d,m){const t=Object.keys(M).find(k=>M[k]===m.type);const c=d.choices(m).map(o=>o.label);const cards=cardList(m).map(x=>d.name(x.code)+'@'+x.location);
  return t+(d.hint?' hint '+d.hint:'')+(m.code?' ['+d.name(m.code)+']':'')+(c.length?' choices: '+c.join(' | '):'')+(cards.length?' cards: '+cards.join(', '):'')}
 
+// 4 Dec (Kevy/dot RELAY-479-482): a route may side cards in for its own playthrough: side:{in:[Side names],out:[Main names]}.
+// Returns a copy of the deck; the saved deck list (decks.json / the player's deck) is never changed.
+export function sidedDeck(deck,side,db){if(!side)return deck;const d=structuredClone(deck);const ins=side.in||[],outs=side.out||[];if(ins.length!==outs.length)throw Error('Route side swap: in and out must be the same size');
+ for(const n of outs){const i=d.main.findIndex(c=>db[c]?.name===n);if(i<0)throw Error('Route side swap: '+n+' is not in the Main Deck');d.main.splice(i,1)}
+ for(const n of ins){const i=(d.side||[]).findIndex(c=>db[c]?.name===n);if(i<0)throw Error('Route side swap: '+n+' is not in the Side Deck');d.main.push(d.side.splice(i,1)[0])}
+ return d}
 export function expectMisses(expect,field){const out=[];if(!expect)return out;const names=v=>(v||[]).filter(Boolean).map(x=>typeof x==='string'?x.replace(/^\(set\) /,''):x.name);
  for(const [zone,want] of Object.entries(expect)){const have=names(field[zone]);for(const n of want){const i=have.indexOf(n);if(i<0)out.push(zone+' lacks '+n);else have.splice(i,1)}}return out}
 // Run a route. Returns {ok, frames:[{step, caption, field, log}], error}. frames[0] is the opening (step -1).
 export async function playRoute(route,{db,scripts,decks,deck=null,opp=null,duel=null,opponent='sky',seed=1,maxPrompts=400}={}){
- deck??=decks.find(x=>x.id===route.deck);opp??=decks.find(x=>x.id===(route.opponent||opponent));if(!deck||!opp)throw Error('Route deck missing');
+ deck??=decks.find(x=>x.id===route.deck);opp??=decks.find(x=>x.id===(route.opponent||opponent));if(!deck||!opp)throw Error('Route deck missing');deck=sidedDeck(deck,route.side,db);
  const seat=route.first===false?1:0,first=0;/* engine seat 0 always goes first; the route's deck sits in the seat that matches */
  const decksBySeat=seat===0?[deck,opp]:[opp,deck];
  const orders=[null,null];orders[seat]={main:stackedOrder(deck,route.hand,db,seed),extra:[...deck.extra]};orders[1-seat]={main:stackedOrder(opp,route.oppHand||[],db,seed+7),extra:[...opp.extra]};

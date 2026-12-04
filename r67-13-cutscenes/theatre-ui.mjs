@@ -3,7 +3,14 @@
 // and pauses after each step; this file is only the picker and the caption bar. It drives the app's own buttons (#start,
 // #pause, #new) and the journal rewind, so app.mjs keeps its own duel logic.
 import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
-export const THEATRE_DECKS=[{deck:'branded',name:"Kevy's Branded Deck",short:'Branded',routes:BRANDED_ROUTES,pending:2,pendingText:'2 more Branded combos are written but not shown yet: Aluber + Cartesia (being re-sequenced so Cartesia comes after the Chain) and Ghost Mourner + Albaz (written for the old list; Ghost Mourner is now in your Side Deck).'}];
+import OTHER_ROUTES from './theatre/routes-other.mjs';import INT_ROUTES from './theatre/routes-branded-int.mjs';import SECOND_ROUTES from './theatre/routes-branded-second.mjs';/* 4 Dec: dot's RELAY-482, re-run by Claude */
+/* dot's `skipped` fields are test notes for Claude, not setup lines for the player, so the Combos page doesn't show them (kept as devNote). */
+const quiet=list=>list.map(r=>({...r,skipped:null,devNote:r.skipped||null}));
+const OPP_NAME={toon:'Ink Riot',toonfriend:'Toons (2026)',blueeyes:'Azure Sovereign',kashtira:'Sealed Horizon',mikanko:'Borrowed Bosses',sky:'Zero Protocol',luna:'Moonlit Hunt',hero:'HERO',dtw:'Time Typhoon'};
+export const THEATRE_DECKS=[{deck:'branded',name:"Kevy's Branded Deck",short:'Branded',routes:BRANDED_ROUTES,pending:2,pendingText:'2 more Branded combos are written but not shown yet: Aluber + Cartesia (being re-sequenced so Cartesia comes after the Chain) and Ghost Mourner + Albaz (written for the old list; Ghost Mourner is now in your Side Deck).'},
+ {deck:'branded',name:'Branded: face the interruption',short:'Branded vs hand traps',routes:quiet(INT_ROUTES),note:'The opponent uses a hand trap at the worst moment. Watch the best way through.'},
+ {deck:'branded',name:'Branded: going second',short:'Branded going second',routes:quiet(SECOND_ROUTES),note:'Their turn-1 board is already up. Watch the line through it.'},
+ ...[['toon','Ink Riot'],['toonfriend','Toons (2026)'],['blueeyes','Azure Sovereign'],['kashtira','Sealed Horizon'],['mikanko','Borrowed Bosses'],['sky','Zero Protocol'],['luna','Moonlit Hunt'],['hero','HERO — Mask & Vision'],['dtw','Time Typhoon']].map(([deck,name])=>({deck,name,short:name,routes:quiet(OTHER_ROUTES.filter(r=>r.deck===deck)),note:"How this deck plays. Your Branded deck stands across from it and doesn't interrupt."})).filter(d=>d.routes.length)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Which caption to show for a theatre state (pure; tested in Node).
@@ -20,8 +27,8 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
  const $=s=>document.querySelector(s);
  // Picker
  const dlg=document.createElement('dialog');dlg.id='theatre-picker';dlg.className='deck-viewer theatre-picker';dlg.setAttribute('aria-labelledby','th-title');
- dlg.innerHTML=`<header class="dv-head"><div><p class="eyebrow">COMBO THEATRE</p><h2 id="th-title">Watch a combo, step by step</h2><p class="muted">Each combo plays on the real duel field. It stops after every step so you can read what happened.</p></div><button type="button" class="dv-close" id="th-close" aria-label="Close Combo Theatre">×</button></header>
-<div class="dv-body">${THEATRE_DECKS.map(d=>`<section class="th-deck"><h3>${esc(d.name)}</h3><div class="th-list">${d.routes.filter(r=>r.group!=='enc').map(r=>`<button type="button" class="th-route" data-route="${esc(r.id)}" data-deck="${esc(d.deck)}"><b>${esc(r.title)}</b><span>${r.steps.length} steps · ${r.first===false?'going second':'going first'} · hand: ${esc(r.hand[0])}</span>${r.skipped?`<span class="th-note">${esc(r.skipped)}</span>`:''}</button>`).join('')}</div>${d.routes.some(r=>r.group==='enc')?`<h4 class="th-sub">More lines from the Combo Encyclopedia</h4><div class="th-list">${d.routes.filter(r=>r.group==='enc').map(r=>`<button type="button" class="th-route" data-route="${esc(r.id)}" data-deck="${esc(d.deck)}"><b>${esc(r.title)}</b><span>${r.steps.length} steps · ${r.first===false?'going second':'going first'} · hand: ${esc(r.hand[0])}</span>${r.skipped?`<span class="th-note">${esc(r.skipped)}</span>`:''}</button>`).join('')}</div>`:''}${d.pending?`<p class="muted small">${esc(d.pendingText||d.pending+' more '+(d.short||'')+' combos are written and will appear here once each one has been played through on the rules engine.')}</p>`:''}</section>`).join('')}</div>`;
+ dlg.innerHTML=`<header class="dv-head"><div><p class="eyebrow">COMBO THEATRE</p><h2 id="th-title">Watch a combo, step by step</h2><p class="muted">Each combo plays on the real duel field. It stops after every step so you can read what happened.</p></div><button type="button" class="dv-close" id="th-close" aria-label="Back to the duel room"><span aria-hidden="true">←</span> Back</button></header>
+<div class="dv-body">${THEATRE_DECKS.map(d=>`<section class="th-deck"><h3>${esc(d.name)}</h3>${d.note?`<p class="th-dnote">${esc(d.note)}</p>`:''}<div class="th-list">${d.routes.filter(r=>r.group!=='enc').map(r=>`<button type="button" class="th-route" data-route="${esc(r.id)}" data-deck="${esc(d.deck)}"><b>${esc(r.title)}</b><span>${r.steps.length} steps · ${r.first===false?'going second':'going first'}${r.opponent&&r.opponent!=='branded'&&r.deck==='branded'?' vs '+esc(OPP_NAME[r.opponent]||r.opponent):''}${r.side?' · after siding':''} · hand: ${esc(r.hand[0])}</span>${r.skipped?`<span class="th-note">${esc(r.skipped)}</span>`:''}</button>`).join('')}</div>${d.routes.some(r=>r.group==='enc')?`<h4 class="th-sub">More lines from the Combo Encyclopedia</h4><div class="th-list">${d.routes.filter(r=>r.group==='enc').map(r=>`<button type="button" class="th-route" data-route="${esc(r.id)}" data-deck="${esc(d.deck)}"><b>${esc(r.title)}</b><span>${r.steps.length} steps · ${r.first===false?'going second':'going first'}${r.opponent&&r.opponent!=='branded'&&r.deck==='branded'?' vs '+esc(OPP_NAME[r.opponent]||r.opponent):''}${r.side?' · after siding':''} · hand: ${esc(r.hand[0])}</span>${r.skipped?`<span class="th-note">${esc(r.skipped)}</span>`:''}</button>`).join('')}</div>`:''}${d.pending?`<p class="muted small">${esc(d.pendingText||d.pending+' more '+(d.short||'')+' combos are written and will appear here once each one has been played through on the rules engine.')}</p>`:''}</section>`).join('')}</div>`;
  document.body.append(dlg);
  const close=()=>{try{dlg.close()}catch{dlg.removeAttribute('open')}};$('#th-close').onclick=close;dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
  const open=()=>{try{dlg.showModal()}catch{dlg.setAttribute('open','')}};
@@ -33,7 +40,7 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
  const applyPace=()=>{if(!preferences)return;const P=PACES[pace];preferences.preset=P.preset;const sp=$('#speed');if(sp)sp.value=P.speed;applyPreferences()};
  let seatBefore=null;/* the player's own seat choice, restored too */
  const restore=()=>{if(seatBefore!=null){const v=$('#seat');if(v)v.value=seatBefore;seatBefore=null}if(!saved||!preferences)return;preferences.preset=saved.preset;const sp=$('#speed');if(sp)sp.value=saved.speed;saved=null;applyPreferences()};
- function launch(deckId,routeId){const deck=THEATRE_DECKS.find(d=>d.deck===deckId),route=deck?.routes.find(r=>r.id===routeId);if(!route)return;
+ function launch(deckId,routeId){const route=THEATRE_DECKS.flatMap(d=>d.routes).find(r=>r.id===routeId&&(!deckId||r.deck===deckId));if(!route)return;
   const a=$('#deck-a'),b=$('#deck-b'),mode=$('#mode'),first=$('#first'),start=$('#start');
   if(!a||!start||start.disabled){notify('The card library is still loading. Try again in a moment.');return}
   if(![...a.options].some(o=>o.value===route.deck)){notify('This deck is not loaded on this device.',true);return}
@@ -44,11 +51,11 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
   mode.value='watch';mode.dispatchEvent(new Event('change'));if(first)first.value='0';const view=$('#seat');if(view){seatBefore??=view.value;view.value=second?'1':'0';view.dispatchEvent(new Event('change'))}const seed=$('#game-seed');if(seed)seed.value='';
   // Learning pace for the Theatre (route lines, longer holds); the player's own pace comes back afterwards.
   if(preferences){saved??={preset:preferences.preset,speed:$('#speed')?.value};applyPace()}
-  globalThis.__ddlTheatre=route;close();start.click()}
+  globalThis.__ddlTheatre=route;document.body.classList.add('in-theatre');/* 4 Dec 15:15 (Seto): set before the opening events so their banners stay quiet */close();start.click()}
  dlg.addEventListener('click',e=>{const r=e.target.closest?.('[data-route]');if(r)launch(r.dataset.deck,r.dataset.route)});
  // Caption bar (only while a Theatre route is loaded)
  const bar=document.createElement('section');bar.id='theatre-bar';bar.hidden=true;bar.setAttribute('aria-live','polite');
- bar.innerHTML=`<div class="tb-head"><span class="tb-eyebrow">COMBO THEATRE</span><b class="tb-title"></b><span class="tb-step"></span></div><p class="tb-text"></p><p class="tb-next"></p><div class="tb-why" hidden></div>
+ bar.innerHTML=`<div class="tb-head"><span class="tb-eyebrow">COMBO THEATRE</span><b class="tb-title"></b><span class="tb-opp" hidden></span><span class="tb-step"></span></div><p class="tb-text"></p><p class="tb-next"></p><div class="tb-why" hidden></div>
 <div class="tb-controls"><button type="button" data-th="back">⏮ Back</button><button type="button" class="tb-whybtn" data-th="why" aria-pressed="false" hidden>💡 Why?</button><button type="button" class="tb-main" data-th="main">▶</button><button type="button" data-th="replay">↺ Replay</button><button type="button" class="tb-pace" data-th="pace"></button><button type="button" data-th="exit">✕ Exit</button></div>`;
  document.body.append(bar);
  let last=null,lastX=null,whyOn=false,WHY=null,busy=false,busyTimer=0;
@@ -63,10 +70,13 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
   if(b.dataset.th==='replay'){rewind(0);return}
   if(b.dataset.th==='back'){const done=t.bounds.filter(x=>x<=t.at).length,onEdge=t.at===0||t.bounds.includes(t.at);const target=onEdge?(done>=2?t.bounds[done-2]:0):(done>=1?t.bounds[done-1]:0);rewind(target);return}
   if(b.dataset.th==='exit'){bar.hidden=true;last=null;lastX=null;document.body.classList.remove('in-theatre');restore();($('#new')||$('#controls-new'))?.click()}});
+ /* 4 Dec 15:15 (Seto playtest): the bar covers the opponent's LP badge in portrait, so the bar shows it too */
+ const oppLp=()=>{const o=bar.querySelector('.tb-opp'),v=$('#opp-lp .lp-value')?.textContent?.trim();o.hidden=!v;o.textContent=v?'Opponent '+v+' LP':''};
+ {const n=$('#opp-lp');if(n&&window.MutationObserver)new MutationObserver(()=>{if(!bar.hidden)oppLp()}).observe(n,{subtree:true,childList:true,characterData:true})}
  function state(x){if(!x||x.type!=='state')return;lastX=x;const t=x.theatre;
   if(!t){if(last||saved){bar.hidden=true;last=null;document.body.classList.remove('in-theatre');restore()}return}
   last={theatre:t,paused:!!x.paused};let v=theatreView(t,!!x.paused);if(busy&&(v.mode==='done'||v.mode==='end'))v={...v,mode:'finishing',next:null,label:'… Finishing step '+v.step};bar.hidden=false;document.body.classList.add('in-theatre');
-  bar.dataset.mode=v.mode;bar.querySelector('.tb-title').textContent=t.title;bar.querySelector('.tb-step').textContent=v.step?`Step ${v.step} of ${v.of}`+(v.mode==='done'||v.mode==='end'?' ✓':''):'Ready';
+  bar.dataset.mode=v.mode;bar.querySelector('.tb-title').textContent=t.title;oppLp();bar.querySelector('.tb-step').textContent=v.step?`Step ${v.step} of ${v.of}`+(v.mode==='done'||v.mode==='end'?' ✓':''):'Ready';
   bar.querySelector('.tb-text').textContent=v.text;const nx=bar.querySelector('.tb-next');nx.hidden=!v.next;nx.textContent=v.next?'Next: '+v.next:'';
   bar.querySelector('.tb-main').textContent=v.label;const pb=bar.querySelector('.tb-pace');pb.textContent=pace==='brisk'?'🐢 Slower':'⚡ Faster';pb.title=pace==='brisk'?'Play steps at the slower Learning pace, with route arrows':'Play steps at the brisk pace';bar.querySelector('[data-th=back]').disabled=t.at===0;
   const notes=WHY?.[t.id],w=notes&&v.step>0?notes[v.step-1]:null,wb=bar.querySelector('.tb-whybtn'),wd=bar.querySelector('.tb-why');

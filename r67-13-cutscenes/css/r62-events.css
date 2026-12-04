@@ -140,3 +140,8 @@ body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(
 body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row>.chain-yes>.chain-yes-label{grid-column:1/-1!important}
 body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(#_):not(#_):not(#_):not(#_) #duel:not([data-screen=field]) .decision-column:has(#choices[data-binary="1"]) .chain-prompt>.chain-yes-row>.chain-yes{padding-top:4px!important;padding-bottom:4px!important;row-gap:0!important}
 }
+
+/* 4 Dec 15:15 (Seto playtest batch 2): the victory deck name fell back to Georgia / plain serif (no Georgia on Android
+   tablets) and the motto / final-LP lines to monospace. Use the lab's own bundled fonts. */
+#victory-scene #victory-deck{font-family:'Cinzel',var(--font-display,'Orbitron'),Inter,sans-serif!important;font-weight:700!important;letter-spacing:.03em}
+#victory-scene #victory-motto,#victory-scene #victory-result{font-family:Inter,system-ui,sans-serif!important}

@@ -187,7 +187,9 @@ export function createPresentation({db,decks,view,isComputer=()=>false,duelists=
   for(const [n,c] of chainVisual){if(c.status==='resolved')continue;const node=point(c.source)||document.querySelector(`[data-seat="${c.player}"][data-card="${c.code}"]`);if(!node)continue;node.classList.add('chain-aura');node.style.setProperty('--chain-color',`var(--type-${cardType(c.code)})`);const badge=document.createElement('span');badge.dataset.chainBadge=String(n);badge.className='field-chain-coin';badge.textContent='CL '+n;node.append(badge)}
  }
  function shatter(e,color){if(reduced)return;const node=point(e.from);if(!node)return;const rect=node.getBoundingClientRect();if(!rect.width)return;const shards=document.createElement('div');shards.className='card-shatter';shards.style.setProperty('--shatter-color',color);Object.assign(shards.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});shards.innerHTML=Array.from({length:8},(_,i)=>`<i style="--shard-x:${(i%4-1.5)*35}px;--shard-y:${(i<4?-1:1)*75}px;--shard-turn:${i*41}deg"></i>`).join('');layer.append(shards);shards.addEventListener('animationend',()=>shards.remove(),{once:true})}
+ const theatreQuiet=k=>document.body.classList.contains('in-theatre')&&['phase','turn','draw'].includes(k);
  function callout({title,line='',kicker='',color='var(--palette-437)',kind='',code=0}){
+  if(theatreQuiet(kind)){stage.hidden=true;return}/* 4 Dec 15:15 (Seto playtest): no phase / turn / draw banners over the board in Combo Theatre; the phase tracker still moves */
   stage.dataset.kind=kind;stage.style.setProperty('--event-color',color);
   $('#event-kicker').textContent=kicker;$('#event-title').textContent=title;$('#event-line').textContent=line;
   const card=db()[code],art=$('#event-art');art.hidden=!card?.art;if(card?.art){art.src=card.art;art.alt=card.name}
@@ -297,6 +299,7 @@ export function createPresentation({db,decks,view,isComputer=()=>false,duelists=
   if(batch.events[0].type==='fusionMaterials'&&!materialsVisual())batch.duration=0;
   if(batch.events[0].type==='coinToss')batch.duration=coinVisual()?(COIN_MS[preset]??COIN_MS.learning):0;
   if(batch.events[0].type==='turn'&&TURN_MS[preset]&&enabled)batch.duration=TURN_MS[preset];
+  if(batch.events.every(e=>theatreQuiet(e.type)))batch.duration=Math.min(batch.duration,120);
   // Seto: only the existing 900 ms AI direct-attack hold in Learning/Duel changes.
   const attack=batch.events[0];
   if(batch.duration===900&&['learning','duel'].includes(preset)&&attack.type==='attack'&&!attack.to&&isComputer(attack.from?.controller))batch.duration=500;
