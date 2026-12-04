@@ -125,7 +125,7 @@ export class ClipDirector{
    if(e.type==='negate'){const o=e.chain!=null&&this.open.get(e.chain);if(o){this.open.delete(e.chain);const i=hits.indexOf(o);if(i>=0)hits.splice(i,1);this.played.delete(o.hit.code)}continue}
    if(e.type==='activate'&&e.chain!=null)this.open.delete(e.chain);
    if(!on)continue;
-   const hit=clipFor(e,db,this.registry);if(!hit||this.played.has(hit.code))continue;this.played.add(hit.code);const h={e,hit};hits.push(h);if(e.type==='activate'&&e.chain!=null)this.open.set(e.chain,h);
+   const hit=clipFor(e,db,this.registry);if(!hit||this.played.has(hit.code))continue;{const pol=globalThis.__ddlClipPolicy;if(pol){if((pol.used||0)>=(pol.max||0)||!pol.allow?.has(hit.code))continue;pol.used=(pol.used||0)+1}}/* 4 Dec (dot RELAY-504): Matchup Room Watch plays one signature clip per duel; Quick / Results none */this.played.add(hit.code);const h={e,hit};hits.push(h);if(e.type==='activate'&&e.chain!=null)this.open.set(e.chain,h);
   }
   if(!on||!hits.length)return batches;
   const step=({e,hit})=>{const src=e.source,at=e.type==='summon'?{controller:e.player,location:4,sequence:e.sequence}:src&&src.location!=null&&src.sequence!=null?{controller:src.controller??e.player,location:src.location,sequence:src.sequence}:(e.location!=null&&e.sequence!=null?{controller:e.player,location:e.location,sequence:e.sequence}:null);

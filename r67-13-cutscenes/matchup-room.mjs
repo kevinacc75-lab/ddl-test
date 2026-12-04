@@ -142,7 +142,7 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
   if(!$('#duel').hidden)($('#new')||$('#controls-new'))?.click();
   try{const v=$('#victory-scene');if(v?.open)v.close()}catch{}
   a.value=M.a;a.dispatchEvent(new Event('change'));b.value=M.b;b.dispatchEvent(new Event('change'));mode.value='watch';mode.dispatchEvent(new Event('change'));if(first)first.value=String(nx.first);if(seat){seat.value='0';seat.dispatchEvent(new Event('change'))}if(seed)seed.value='';
-  setPace(M.pace);{const lh=$('#learn-hold');if(lh?.checked){lh.checked=false;lh.dispatchEvent(new Event('change'))}}/* dot's triage: Learn hold pauses Watch after every play */globalThis.__ddlTheatre=null;globalThis.__ddlMatchup={sides};document.body.classList.add('in-matchup');bar.hidden=false;head();say(opening);
+  setPace(M.pace);{const lh=$('#learn-hold');if(lh?.checked){lh.checked=false;lh.dispatchEvent(new Event('change'))}}/* dot's triage: Learn hold pauses Watch after every play */globalThis.__ddlTheatre=null;globalThis.__ddlMatchup={sides};globalThis.__ddlClipPolicy=M.pace==='watch'?{max:1,used:0,allow:new Set(ids.map(id=>DECKS.find(d=>d.id===id)?.boss).filter(Boolean))}:{max:0,used:0,allow:new Set()};/* one signature clip (each deck's boss) per duel at Watch; none at Quick / Results */document.body.classList.add('in-matchup');bar.hidden=false;head();say(opening);
   $('#start').click()}
 
  function finish(){panel.onpointerdown=null;panel.onscroll=null;const s=summarize(M,names());try{panel.close()}catch{}
@@ -165,7 +165,7 @@ ${momentList(M.a,M.b)}`;
   const hold=()=>{if(held)return;held=true;if(c)c.textContent='(when you are ready)'};panel.onpointerdown=e=>{if(!e.target.closest?.('[data-mr]'))hold()};panel.onscroll=hold;
   const t=setInterval(()=>{if(!panel.open||M?.cur!==g){clearInterval(t);return}if(held)return;left--;if(c)c.textContent='('+left+')';if(left<=0){clearInterval(t);panel.close();launch()}},1000);if(c)c.textContent='('+left+')'}
 
- function endMatch(){M=null;queue=[];bar.hidden=true;document.body.classList.remove('in-matchup');globalThis.__ddlMatchup=null;restore();try{panel.close()}catch{}}
+ function endMatch(){M=null;queue=[];bar.hidden=true;document.body.classList.remove('in-matchup');globalThis.__ddlMatchup=null;globalThis.__ddlClipPolicy=null;restore();try{panel.close()}catch{}}
  panel.addEventListener('click',e=>{const km=e.target.closest('[data-mr-moment]');if(km){watchMoment(km.dataset.mrMoment);return}const b=e.target.closest('[data-mr]');if(!b)return;const k=b.dataset.mr;
   if(k==='next'){panel.close();launch()}
   else if(k==='again'){const keep={a:M.a,b:M.b,bestOf:M.bestOf,pace:M.pace,side:M.side,talk:M.talk};panel.close();M={...keep,score:[0,0],games:[],cur:null};launch()}
@@ -173,7 +173,7 @@ ${momentList(M.a,M.b)}`;
   else if(k==='end'||k==='leave'){endMatch();($('#new')||$('#controls-new'))?.click()}});
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(!b||!M)return;
   if(b.dataset.mr==='end'){endMatch();($('#new')||$('#controls-new'))?.click();return}
-  if(b.dataset.mr==='pace'){M.pace=M.pace==='watch'?'quick':M.pace==='quick'?'results':'watch';setPace(M.pace);head()}});
+  if(b.dataset.mr==='pace'){M.pace=M.pace==='watch'?'quick':M.pace==='quick'?'results':'watch';setPace(M.pace);if(M.pace!=='watch'&&globalThis.__ddlClipPolicy)globalThis.__ddlClipPolicy.max=0;head()}});
  // Leaving the duel any other way (New matchup, Combos) ends the match quietly.
  document.addEventListener('click',e=>{if(!M)return;const t=e.target.closest?.('#new,#controls-new,#theatre-open');if(t&&e.isTrusted)endMatch()},true);
 
