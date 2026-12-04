@@ -1,0 +1,877 @@
+{
+  "authoredBy": "Authored by ChatGPT - pending Seto/team fact check",
+  "overview": {
+    "title": "Learn Branded, one duel at a time",
+    "for": "For new Yu-Gi-Oh! players and returning duelists who want to learn Branded without memorizing long combos first.",
+    "howToUse": "Watch the short example, make the choices in a Guided Duel, then try the Practice question without looking at the answer.",
+    "timeNote": "These are suggested times, not limits; take one or two lessons at a time.",
+    "stages": [
+      {
+        "id": "beginner",
+        "title": "Find your way around a duel",
+        "lessons": "1–10",
+        "minutes": "60–90 min",
+        "summary": "Read the field and turn, start a Chain, and make your first Branded board."
+      },
+      {
+        "id": "intermediate",
+        "title": "Read the next action",
+        "lessons": "11–20",
+        "minutes": "75–105 min",
+        "summary": "Spot costs and timing, choose removal that works, and interrupt the play that matters."
+      },
+      {
+        "id": "advanced",
+        "title": "Make a plan for the matchup",
+        "lessons": "21–30",
+        "minutes": "90–120 min",
+        "summary": "Keep your next starter, use your Side answers and finish a real board break."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "number": 1,
+      "stage": "beginner",
+      "title": "Find your way around the field",
+      "intro": "Start with the places cards can go. A card in your hand, Graveyard or Extra Deck gives you different choices.",
+      "recap": [
+        "Find the Main Monster Zones and Spell & Trap Zones.",
+        "Keep the Main Deck, Extra Deck, Graveyard and banishment separate.",
+        "Notice which cards are face-down and which you can read."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can point to each place without tapping a card.",
+      "watchFirst": [
+        "dojo-beginner-01"
+      ],
+      "guidedDuels": [
+        "guided-01"
+      ],
+      "practice": [
+        {
+          "section": "hands",
+          "id": "h32"
+        }
+      ]
+    },
+    {
+      "id": "lesson-02",
+      "number": 2,
+      "stage": "beginner",
+      "title": "Know what you can do this phase",
+      "intro": "A turn is easier to follow once you know what each phase is for. In this lesson you draw, start a play, attack and then Set a card for later.",
+      "recap": [
+        "Going first skips the first normal draw and Battle Phase.",
+        "Main Phase 1 comes before battle; Main Phase 2 follows a Battle Phase.",
+        "The End Phase can still have useful effects."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can name the phase where you would make a summon, attack or collect a delayed card.",
+      "watchFirst": [
+        "dojo-beginner-02"
+      ],
+      "guidedDuels": [
+        "guided-01",
+        "guided-08"
+      ],
+      "practice": [
+        {
+          "section": "mistakes",
+          "id": "m13"
+        }
+      ]
+    },
+    {
+      "id": "lesson-03",
+      "number": 3,
+      "stage": "beginner",
+      "title": "Normal and Special Summons",
+      "intro": "You normally get one Normal Summon or Set each turn. A legal Special Summon can put more monsters on the field without spending that usual summon.",
+      "recap": [
+        "Choose what your Normal Summon needs to accomplish.",
+        "Special Summon Fallen of the White Dragon before using your Normal Summon if the line calls for it.",
+        "After a summon, check whether that monster starts a new effect."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can explain why two Special Summons still leave the usual Normal Summon available.",
+      "watchFirst": [
+        "dojo-beginner-03"
+      ],
+      "guidedDuels": [
+        "guided-02",
+        "guided-03"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p12"
+        }
+      ]
+    },
+    {
+      "id": "lesson-04",
+      "number": 4,
+      "stage": "beginner",
+      "title": "Play the right Spell or Trap",
+      "intro": "A Normal Spell and a Quick-Play Spell do not open the same windows. Learn when to use a card from hand and when to Set it so it is ready on a later turn.",
+      "recap": [
+        "Play a Normal Spell in your open Main Phase.",
+        "Use a Quick-Play from hand on your turn when legal, or Set it to use on a later turn.",
+        "A Trap usually starts Set; Infinite Impermanence has a hand option when you control no cards."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can say which turn a Quick-Play Spell you Set this turn becomes usable.",
+      "watchFirst": [
+        "dojo-beginner-04"
+      ],
+      "guidedDuels": [
+        "guided-07"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p02"
+        },
+        {
+          "section": "mistakes",
+          "id": "n471-m13"
+        }
+      ]
+    },
+    {
+      "id": "lesson-05",
+      "number": 5,
+      "stage": "beginner",
+      "title": "Tell three kinds of monster effect apart",
+      "intro": "Read what starts the effect before deciding when to press it. An Ignition Effect, a Trigger Effect and a Quick Effect can all be on monsters, but they start in different windows.",
+      "recap": [
+        "Start an Ignition Effect in an open Main Phase on your turn.",
+        "Watch for the event that gives a Trigger Effect its window.",
+        "Check the printed condition and phase for a Quick Effect."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can identify the hand summon and the separate on-summon trigger on Fallen of the White Dragon.",
+      "watchFirst": [
+        "dojo-beginner-05"
+      ],
+      "guidedDuels": [
+        "guided-03",
+        "guided-05"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p18"
+        }
+      ]
+    },
+    {
+      "id": "lesson-06",
+      "number": 6,
+      "stage": "beginner",
+      "title": "Build a Chain, then read it backwards",
+      "intro": "Cards join a Chain in one order and resolve in the opposite order. Start by saying which effect is Chain Link 1 and which response was added last.",
+      "recap": [
+        "Number the activations in the order they happen.",
+        "Resolve the highest Chain Link first.",
+        "Wait until the Chain and any new response windows are finished before starting a slower action."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can tell which effect resolves first when Ash Blossom & Joyous Spring is chained to Branded Fusion.",
+      "watchFirst": [
+        "dojo-beginner-reverse-chain"
+      ],
+      "guidedDuels": [
+        "guided-05"
+      ],
+      "practice": [
+        {
+          "section": "mistakes",
+          "id": "m02"
+        }
+      ]
+    },
+    {
+      "id": "lesson-07",
+      "number": 7,
+      "stage": "beginner",
+      "title": "Make your first Branded Fusion line",
+      "intro": "A Fusion recipe asks for specific materials, not simply any two monsters. Follow Branded Fusion into Lubellion the Searing Dragon, then make Mirrorjade the Iceblade Dragon.",
+      "recap": [
+        "Read the recipe before choosing the materials.",
+        "Pay Lubellion the Searing Dragon’s discard when you activate it.",
+        "Keep track of what the Fusion-only rule allows for the rest of the turn."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can name the materials you used and the card you paid for Lubellion the Searing Dragon.",
+      "watchFirst": [
+        "dojo-beginner-first-fusion"
+      ],
+      "guidedDuels": [
+        "guided-04"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p11"
+        }
+      ]
+    },
+    {
+      "id": "lesson-08",
+      "number": 8,
+      "stage": "beginner",
+      "title": "Spend a hand trap where it matters",
+      "intro": "Do not stop the first effect just because a response is available. Look for the play that supplies something the opponent is missing.",
+      "recap": [
+        "Name the resource the opponent is trying to reach.",
+        "Match the hand trap to the actual effect on the Chain.",
+        "Check what the opponent can still do after you stop it."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can explain why you held Ash Blossom & Joyous Spring for a Deck summon instead of spending it automatically on the first search.",
+      "watchFirst": [
+        "dojo-beginner-hold-ash"
+      ],
+      "guidedDuels": [
+        "guided-06"
+      ],
+      "practice": [
+        {
+          "section": "mistakes",
+          "id": "m30"
+        },
+        {
+          "section": "choke",
+          "id": "c-toon-01"
+        }
+      ]
+    },
+    {
+      "id": "lesson-09",
+      "number": 9,
+      "stage": "beginner",
+      "title": "Read the matchup before you side",
+      "intro": "Side changes belong between games, not in the middle of a duel. Pick cards for the threats you expect and bring in only as many cards as you take out.",
+      "recap": [
+        "Ask whether you are going first or second.",
+        "Choose answers that suit that turn and the actual matchup.",
+        "Keep a working Branded starter after your swaps."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can say one card you would bring in, one you would take out and why.",
+      "watchFirst": [
+        "dojo-beginner-read-and-side"
+      ],
+      "guidedDuels": [
+        "guided-09",
+        "guided-20"
+      ],
+      "practice": [
+        {
+          "section": "siderow",
+          "id": "n471-side01"
+        }
+      ]
+    },
+    {
+      "id": "lesson-10",
+      "number": 10,
+      "stage": "beginner",
+      "title": "Play both sides of the first-turn decision",
+      "intro": "Going first, build a threat and keep a response. Going second, read what is already on the field before you spend your starter.",
+      "recap": [
+        "Going first, keep one answer ready for the opponent.",
+        "Going second, remove or work around the card stopping your plan.",
+        "Finish the turn with a next play in mind."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can explain what you held going first and what you answered first going second.",
+      "watchFirst": [
+        "dojo-beginner-capstone-first",
+        "dojo-beginner-capstone-second"
+      ],
+      "guidedDuels": [
+        "guided-10"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "p38"
+        },
+        {
+          "section": "puzzles",
+          "id": "n471-p16"
+        }
+      ]
+    },
+    {
+      "id": "lesson-11",
+      "number": 11,
+      "stage": "intermediate",
+      "title": "Separate costs from effects",
+      "intro": "A cost is paid when you activate the effect; it does not wait for resolution. Compare the discard on Fallen of Albaz with the discard inside Branded Opening.",
+      "recap": [
+        "Read the actions before the semicolon as actions at activation.",
+        "A negate does not refund a paid discard.",
+        "If Branded Opening is stopped, its discard on resolution does not happen."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can say whether a discard has happened before the opponent responds.",
+      "watchFirst": [
+        "dojo-int-11"
+      ],
+      "guidedDuels": [
+        "guided-13"
+      ],
+      "practice": [
+        {
+          "section": "mistakes",
+          "id": "m02"
+        },
+        {
+          "section": "mistakes",
+          "id": "m05"
+        }
+      ]
+    },
+    {
+      "id": "lesson-12",
+      "number": 12,
+      "stage": "intermediate",
+      "title": "Track once-per-turn limits",
+      "intro": "Another copy is not always another use. Read the name and the exact line that limits when an effect can be used.",
+      "recap": [
+        "Keep track of which named effect you already used.",
+        "Check whether the card gives each effect its own limit.",
+        "Declining an optional effect is not using that effect."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can explain whether a second Fallen of the White Dragon can use its summon trigger after you declined the first copy’s trigger.",
+      "watchFirst": [
+        "dojo-int-12"
+      ],
+      "guidedDuels": [
+        "guided-03"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p13"
+        }
+      ]
+    },
+    {
+      "id": "lesson-13",
+      "number": 13,
+      "stage": "intermediate",
+      "title": "Choose how to remove a card",
+      "intro": "A target is chosen when an effect activates; not all removal targets. Look at what the card is protected from before choosing destruction, banishment or Fusion Material.",
+      "recap": [
+        "Read whether the effect says to target.",
+        "Check whether the card can replace destruction.",
+        "Choose a different kind of removal when the first one will fail."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can explain why Mirrorjade the Iceblade Dragon can be the better answer to a protected monster.",
+      "watchFirst": [
+        "dojo-int-13"
+      ],
+      "guidedDuels": [
+        "guided-11"
+      ],
+      "practice": [
+        {
+          "section": "mistakes",
+          "id": "m20"
+        },
+        {
+          "section": "puzzles",
+          "id": "n471-p01"
+        }
+      ]
+    },
+    {
+      "id": "lesson-14",
+      "number": 14,
+      "stage": "intermediate",
+      "title": "Find the next Chain",
+      "intro": "A monster can arrive while a Chain is still resolving, but its summon effect does not interrupt that resolution. Finish the whole Chain before checking which new effects can start.",
+      "recap": [
+        "Name the event that happened during the first Chain.",
+        "Finish resolving all the Chain Links before adding any new trigger.",
+        "Read the printed timing rather than assuming every effect waits in the same way."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can say when Fallen of Albaz starts its own Fusion effect after being summoned in the middle of a Chain.",
+      "watchFirst": [
+        "dojo-int-14"
+      ],
+      "guidedDuels": [
+        "guided-05"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p09"
+        }
+      ]
+    },
+    {
+      "id": "lesson-15",
+      "number": 15,
+      "stage": "intermediate",
+      "title": "Read the Damage Step window",
+      "intro": "Declaring an attack and calculating battle damage are different moments. Learn to check what the game is asking you to respond to before assuming an effect can activate.",
+      "recap": [
+        "Read the attack-declaration window before damage.",
+        "A change in the defending monsters can cause a replay before the Damage Step.",
+        "Respect text such as “except during the Damage Step.”"
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can tell the difference between choosing an attack again and activating an effect in the Damage Step.",
+      "watchFirst": [
+        "dojo-int-15"
+      ],
+      "guidedDuels": [
+        "guided-08"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "p12"
+        }
+      ]
+    },
+    {
+      "id": "lesson-16",
+      "number": 16,
+      "stage": "intermediate",
+      "title": "Use the right Monster Zone",
+      "intro": "Not every monster coming from the Extra Deck needs the same zone. Watch an actual Link Summon, then see where a later Synchro Summon can go.",
+      "recap": [
+        "A Link Monster from the Extra Deck needs an eligible Extra Monster Zone or linked Main Monster Zone.",
+        "Fusion, Synchro and Xyz Monsters can normally be summoned directly to a free Main Monster Zone.",
+        "A zone must still be open and legal when the monster is placed."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can point to a legal zone for a Link Summon and a legal zone for a Synchro Summon.",
+      "watchFirst": [
+        "dojo-int-16"
+      ],
+      "guidedDuels": [
+        "guided-04"
+      ],
+      "practice": [
+        {
+          "section": "mistakes",
+          "id": "n471-m09"
+        }
+      ]
+    },
+    {
+      "id": "lesson-17",
+      "number": 17,
+      "stage": "intermediate",
+      "title": "Compare Fusion effects and Contact Fusion",
+      "intro": "Sometimes original Fallen of Albaz uses an activated Fusion effect; other times Alba-Lenatus the Abyss Dragon can use its own summon procedure. The materials and the response windows are not the same.",
+      "recap": [
+        "Read the exact recipe and check which monsters qualify.",
+        "Alba-Lenatus the Abyss Dragon has a separate procedure that needs no Albaz discard.",
+        "Do not try to use another monster you control with original Fallen of Albaz’s activated effect."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can say whether your planned summon needs Albaz’s effect or the separate Alba-Lenatus procedure.",
+      "watchFirst": [
+        "dojo-int-17"
+      ],
+      "guidedDuels": [
+        "guided-18"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p16"
+        },
+        {
+          "section": "mistakes",
+          "id": "m24"
+        }
+      ]
+    },
+    {
+      "id": "lesson-18",
+      "number": 18,
+      "stage": "intermediate",
+      "title": "Answer the Graveyard effect, not the setup",
+      "intro": "Putting a card in the Graveyard is not always the effect you need to stop. Wait for the revival or other qualifying effect before deciding whether Ghost Belle & Haunted Mansion can answer.",
+      "recap": [
+        "Name the effect on the Chain, not just the card.",
+        "Ghost Belle & Haunted Mansion can contest a qualifying Graveyard effect.",
+        "A pending effect can fail if a card it still needs is moved."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can pick out the Graveyard effect you would answer and explain why the earlier action is different.",
+      "watchFirst": [
+        "dojo-int-18"
+      ],
+      "guidedDuels": [
+        "guided-05"
+      ],
+      "practice": [
+        {
+          "section": "choke",
+          "id": "n471-choke-11"
+        },
+        {
+          "section": "puzzles",
+          "id": "n471-p03"
+        }
+      ]
+    },
+    {
+      "id": "lesson-19",
+      "number": 19,
+      "stage": "intermediate",
+      "title": "Remove the rule-changing card first",
+      "intro": "Some face-up Spells and Traps change what your cards are allowed to do. Clear the effect that stops your play before attempting a cost you cannot pay.",
+      "recap": [
+        "Read the face-up card that changes the rules.",
+        "Macro Cosmos prevents a payment that must send a card to the Graveyard.",
+        "Cosmic Cyclone pays Life Points instead, so it can remove Macro Cosmos first."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can say why The Fallen & The Virtuous must wait while Macro Cosmos is active.",
+      "watchFirst": [
+        "dojo-int-19"
+      ],
+      "guidedDuels": [
+        "guided-17"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p15"
+        },
+        {
+          "section": "mistakes",
+          "id": "m36"
+        }
+      ]
+    },
+    {
+      "id": "lesson-20",
+      "number": 20,
+      "stage": "intermediate",
+      "title": "Read their turn and choose one interruption",
+      "intro": "Wait for the opponent to show which card turns their hand into a board. Stop that play if you can and still plan for the card they might use next.",
+      "recap": [
+        "Watch what the opponent has already committed.",
+        "Wait for a real target or a matching effect to answer.",
+        "Keep your follow-up even if their first line comes back."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can name the threat you stopped, what stayed live and what you saved.",
+      "watchFirst": [
+        "dojo-int-20"
+      ],
+      "guidedDuels": [
+        "guided-06",
+        "guided-20"
+      ],
+      "practice": [
+        {
+          "section": "choke",
+          "id": "n471-choke-16"
+        },
+        {
+          "section": "puzzles",
+          "id": "p35"
+        }
+      ]
+    },
+    {
+      "id": "lesson-21",
+      "number": 21,
+      "stage": "advanced",
+      "title": "Keep the original Fallen of Albaz for later",
+      "intro": "Fallen of the White Dragon shares the Fallen of Albaz name, but the two cards do different jobs. Use one to fill the recipe and keep the original when its opposing-material effect is more useful later.",
+      "recap": [
+        "Check which physical card your Fusion will use.",
+        "Fallen of the White Dragon can fill the named Albaz slot.",
+        "Original Fallen of Albaz has the discard-and-Fusion effect that can use an opposing monster."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can say exactly which Albaz-name card went into the Fusion and which stayed available.",
+      "watchFirst": [
+        "dojo-adv-21"
+      ],
+      "guidedDuels": [
+        "guided-21",
+        "guided-04",
+        "guided-18"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p11"
+        },
+        {
+          "section": "puzzles",
+          "id": "n471-p14"
+        }
+      ]
+    },
+    {
+      "id": "lesson-22",
+      "number": 22,
+      "stage": "advanced",
+      "title": "Draw out Ash without spending your Normal Summon",
+      "intro": "Two starters do not always need to be played in the same order. Use the one you can afford to lose first, then use the action you saved.",
+      "recap": [
+        "Pick a real threat the opponent might want to stop.",
+        "Branded Opening can draw out Ash Blossom & Joyous Spring before you spend your Normal Summon.",
+        "If Opening’s effect is negated, keep the card you would have discarded."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can say which starter you offered, which one you saved and why.",
+      "watchFirst": [
+        "dojo-adv-22"
+      ],
+      "guidedDuels": [
+        "guided-22",
+        "guided-12",
+        "guided-13"
+      ],
+      "practice": [
+        {
+          "section": "mistakes",
+          "id": "m02"
+        },
+        {
+          "section": "mistakes",
+          "id": "m21"
+        }
+      ]
+    },
+    {
+      "id": "lesson-23",
+      "number": 23,
+      "stage": "advanced",
+      "title": "Count five, then rebuild with the cards you saved",
+      "intro": "Count completed Normal and Special Summons, not the number of monsters still on the board. After Nibiru, the Primal Being, check what each player can still use.",
+      "recap": [
+        "Count actual monsters summoned, not searches or Level changes.",
+        "Use Nibiru, the Primal Being only after the fifth summon in a legal Main Phase window.",
+        "Save a starter to answer the Token or a surviving card."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can count the fifth monster aloud and name one way each player can rebuild.",
+      "watchFirst": [
+        "dojo-adv-23"
+      ],
+      "guidedDuels": [
+        "guided-23",
+        "guided-15"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p20"
+        },
+        {
+          "section": "choke",
+          "id": "n471-choke-14"
+        }
+      ]
+    },
+    {
+      "id": "lesson-24",
+      "number": 24,
+      "stage": "advanced",
+      "title": "Mute Fenrir, remove Unicorn, then fuse",
+      "intro": "Fenrir threatens your face-up cards, while Unicorn pressures your Extra Deck. The answer you choose first changes which parts of your Branded turn stay safe.",
+      "recap": [
+        "Use Infinite Impermanence from hand before putting cards on your field when that option is legal.",
+        "Remove the visible Unicorn before exposing more monster effects when you can.",
+        "Check the Extra Deck before choosing a Fusion."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can name which Kashtira threat you answer first and why.",
+      "watchFirst": [
+        "dojo-adv-24"
+      ],
+      "guidedDuels": [
+        "guided-24",
+        "guided-17"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p02"
+        },
+        {
+          "section": "puzzles",
+          "id": "p16"
+        }
+      ]
+    },
+    {
+      "id": "lesson-25",
+      "number": 25,
+      "stage": "advanced",
+      "title": "Wait for the committed Spirit Dragon",
+      "intro": "Azure can change which Dragon is on the field while your effect is waiting. Save your Albaz line until you know what the opponent has committed, then read the field again at resolution.",
+      "recap": [
+        "Keep a legal way to reach the original Fallen of Albaz.",
+        "Expect Blue-Eyes Spirit Dragon may bring a different Dragon onto the field.",
+        "Choose legal materials from the field that actually exists when the effect resolves."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can explain why you waited and name the Dragon you could actually use.",
+      "watchFirst": [
+        "dojo-adv-25"
+      ],
+      "guidedDuels": [
+        "guided-25",
+        "guided-18"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "p22"
+        },
+        {
+          "section": "choke",
+          "id": "n471-choke-11"
+        }
+      ]
+    },
+    {
+      "id": "lesson-26",
+      "number": 26,
+      "stage": "advanced",
+      "title": "Banish Toon Kingdom through Bookmark",
+      "intro": "Some effects save a card from destruction, not from every form of removal. Read the verb on your answer before you spend it.",
+      "recap": [
+        "Check whether Toon Bookmark is in the Graveyard.",
+        "Cosmic Cyclone banishes, so destruction replacement does not stop it.",
+        "Spend your answer on a real public threat rather than assuming every Set card is known."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can say why banishing Toon Kingdom gets around Bookmark’s destruction replacement.",
+      "watchFirst": [
+        "dojo-adv-26"
+      ],
+      "guidedDuels": [
+        "guided-26",
+        "guided-16"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p01"
+        },
+        {
+          "section": "mistakes",
+          "id": "m28"
+        }
+      ]
+    },
+    {
+      "id": "lesson-27",
+      "number": 27,
+      "stage": "advanced",
+      "title": "Use your going-second Side answer against Macro Cosmos",
+      "intro": "Going second, do not let an active Trap make all of your planned Graveyard payments illegal. Keep the sided answer for the moment it fixes that problem.",
+      "recap": [
+        "Wait for Macro Cosmos to be revealed.",
+        "Use Cosmic Cyclone before attempting a required Graveyard send.",
+        "Start the Branded play once you confirm the cost is legal."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can point to the exact window where your sided card opens the rest of your turn.",
+      "watchFirst": [
+        "dojo-adv-27"
+      ],
+      "guidedDuels": [
+        "guided-27",
+        "guided-17",
+        "guided-20"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "n471-p15"
+        },
+        {
+          "section": "choke",
+          "id": "n471-choke-20"
+        }
+      ]
+    },
+    {
+      "id": "lesson-28",
+      "number": 28,
+      "stage": "advanced",
+      "title": "Stop after a board that can do its job",
+      "intro": "More summons are not always better. If your board already has a monster effect, a Set answer and cards for later, compare that with the risk of continuing.",
+      "recap": [
+        "Count the monsters you actually summoned this turn.",
+        "Build a live Mirrorjade the Iceblade Dragon and keep a different kind of response.",
+        "End the turn while you still have an answer for the next exchange."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can explain what an extra summon would buy and what you would risk by making it.",
+      "watchFirst": [
+        "dojo-adv-28"
+      ],
+      "guidedDuels": [
+        "guided-28",
+        "guided-09",
+        "guided-15"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "p38"
+        },
+        {
+          "section": "mistakes",
+          "id": "m16"
+        }
+      ]
+    },
+    {
+      "id": "lesson-29",
+      "number": 29,
+      "stage": "advanced",
+      "title": "Shrink the HERO revival pool",
+      "intro": "A monster leaving the field does not mean the opponent is out of follow-up. Against HERO, check which monsters can still return before choosing what to remove from the Graveyard.",
+      "recap": [
+        "Notice when Destiny HERO - Destroyer Phoenix Enforcer schedules a return.",
+        "Identify which HERO cards still make that return or the next play useful.",
+        "Move the most valuable Graveyard cards without assuming every remaining option is gone."
+      ],
+      "readyWhen": "You’re ready for the next lesson when you can name the cards you would move and the card the opponent still has left to use.",
+      "watchFirst": [
+        "dojo-adv-29"
+      ],
+      "guidedDuels": [
+        "guided-29",
+        "guided-11"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "p08"
+        }
+      ]
+    },
+    {
+      "id": "lesson-30",
+      "number": 30,
+      "stage": "advanced",
+      "title": "Put the whole turn together against Azure",
+      "intro": "Read the board, remove the support card that matters, and draw out the right interruption before committing your strongest line. Finish by checking the attacks and Life Points rather than assuming the board is lethal.",
+      "recap": [
+        "Name the first problem on the field and the answer you can afford to spend.",
+        "Use the original Fallen of Albaz or a second Fusion route when the first play is stopped.",
+        "Count legal attack damage before entering battle."
+      ],
+      "readyWhen": "You’re ready for your next duel when you can explain your order from the first removal to the final attack and take the same plan into a fresh duel.",
+      "watchFirst": [
+        "dojo-adv-30"
+      ],
+      "guidedDuels": [
+        "guided-30",
+        "guided-18",
+        "guided-20"
+      ],
+      "practice": [
+        {
+          "section": "puzzles",
+          "id": "p10"
+        },
+        {
+          "section": "puzzles",
+          "id": "p13"
+        }
+      ]
+    }
+  ]
+}

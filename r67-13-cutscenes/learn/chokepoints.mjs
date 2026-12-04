@@ -31,9 +31,9 @@ export const CHOKEPOINTS=[
   beats:[
    {say:'This lesson reveals the opponent’s starting hand: Lode and Sage. We’ll test one response to that exact line.',mood:'neutral',sfx:'paw',tags:['SCRIPTED · HAND REVEALED'],
     board:{opp:[LODE,SAGE],oppLabel:REVEAL,hand:[ASH]}},
-   {say:'Lode’s search is Chain Link 1. Ash is offered here. Try it, or pass to watch the control.',mood:'pointing',sfx:'tick',tags:['CHOKE POINT C1','CHAIN LINK 1'],
+   {say:'Lode’s search is Chain Link 1. You can use Ash here, or pass and compare what happens.',mood:'pointing',sfx:'tick',tags:['CHOKE POINT C1','CHAIN LINK 1'],
     board:{opp:[SAGE],oppLabel:REVEAL,oppSt:[LODE],hand:[ASH],chain:[{code:LODE,who:'opp'}]},text:{code:LODE,hl:'When this card is activated: Add 1 "Primite" card from your Deck to your hand, except "Primite Lordly Lode".'},
-    choice:{prompt:'Your response window (C1)',options:[{branch:'F1',label:'Chain Ash Blossom',code:ASH},{branch:'F0',label:'Pass'}]}},
+    choice:{prompt:'Do you use Ash Blossom here?',options:[{branch:'F1',label:'Chain Ash Blossom',code:ASH},{branch:'F0',label:'Pass'}]}},
    {branch:'F1',say:'Ash is discarded before its effect resolves. It’s now Chain Link 2.',mood:'thinking',sfx:'slide',tags:['COST','CHAIN LINK 2'],
     board:{opp:[SAGE],oppLabel:REVEAL,oppSt:[LODE],gy:[ASH],chain:[{code:LODE,who:'opp'},{code:ASH,who:'you'}]},chips:[{kind:'cost',text:'Ash discarded · this turn’s named effect used'}],text:{code:ASH,hl:'You can discard this card; negate that effect.'}},
    {branch:'F1',say:'Ash resolves first. Lode’s search effect is negated, so Beryl isn’t added.',mood:'neutral',sfx:'thud',tags:['EFFECT NEGATED'],
@@ -55,7 +55,7 @@ export const CHOKEPOINTS=[
    {branch:'F1',say:'We stopped a search, but this hand still has its main route. One negated effect isn’t the same as stopping a deck.',mood:'thinking',sfx:'paper',tags:['CATCH'],
     board:{opp:[MAIDEN],oppLabel:REVEAL,oppSt:[LODE],oppMmz:[null,null,SPIRIT,null,null],gy:[ASH]},catch:'We stopped Lode’s search, not its separate summon effect. Sage was already in the revealed hand, so this line can still reach Spirit Dragon.'}
   ],
-  question:{ask:'Replay and try the other choice at C1. What changes: the search result, the final summon, or both?',answer:'The search result changes: with Ash, no Beryl is added. The final summon stays: Spirit Dragon is reached either way in this exact replay. In the Pass branch, Ash stayed live at Lode’s declaration and Sage’s search; this replay passed both. A separate F2 branch using Ash on the declaration has not been reviewed.'}/* r1.1 RELAY-207 */,
+  question:{ask:'Replay and try the other choice at C1. What changes: the search result, the final summon, or both?',answer:'Ash stops the search, so they do not add Beryl. Sage was already in hand, so Spirit Dragon is still summoned in both replays. The Pass replay also holds Ash through two later chances: Lode’s summon and Sage’s search.'}/* r1.1 RELAY-207 */,
   ruling:'Ash negates Lode’s search effect, not its card activation. Lode stays face-up and its separate summon effect remains available. With Sage already held, this fixed hand can still assemble Spirit Dragon’s materials. This does not establish the best response against other hands. The Pass branch also passes the later Ash windows at Lode’s declaration and Sage’s search. Reaching Spirit Dragon here does not mean those later windows are unavailable.'/* r1.1 RELAY-207 */,
   provenance:'Neuron EN / Rulebook v10',
   sources:[{label:'Primite Lordly Lode (cid 20534)',url:cid(20534)},{label:'Sage with Eyes of Blue (cid 12292)',url:cid(12292)},{label:'Blue-Eyes Spirit Dragon (cid 12324)',url:cid(12324)},{label:'Ash Blossom & Joyous Spring (cid 12950)',url:cid(12950)},

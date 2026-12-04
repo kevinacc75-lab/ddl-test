@@ -17,6 +17,7 @@ export function installShell({preferences,applyPreferences,sound,presentation,ge
  try{installCardBinder()}catch(e){console.warn('card binder',e)}
  // M2 (Kevy 2 Dec 2026): Combo Theatre, a recorded combo on the real field, one captioned step at a time.
  let theatre={state(){}};try{theatre=installTheatre({preferences,applyPreferences,notify,rewind:i=>rewind(i)})}catch(e){console.warn('combo theatre',e)}
+ document.addEventListener('ddl-dojo-watch',e=>{if(e.detail?.id)theatre.launch?.(null,e.detail.id)});
  // M3 (Kevy 3 Dec 2026): Branded Study, one place to study his Branded deck; its combos link into the Theatre.
  try{installStudy({theatre})}catch(e){console.warn('branded study',e)}
  // M4 (Kevy 2 Dec 2026): Matchup Room, deck vs deck best of 3 with commentary, Side swaps and a match summary.

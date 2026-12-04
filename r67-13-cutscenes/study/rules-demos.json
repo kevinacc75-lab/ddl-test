@@ -1,0 +1,205 @@
+{
+  "source": "Authored by ChatGPT - pending Seto/team fact check",
+  "routes": [
+    {
+      "id": "rule-ash-fusion",
+      "title": "Ash can stop Branded Fusion even before it picks materials",
+      "lesson": "Branded Fusion includes using monsters from the Deck. Ash can respond before the material choice, so the Fusion Spell never puts a monster on your field."
+    },
+    {
+      "id": "rule-impermanence-hand",
+      "title": "Imperm from an empty field",
+      "lesson": "The other player controls no cards, so they can use Imperm from hand to target Aluber. Your separate White Dragon still works."
+    },
+    {
+      "id": "rule-droll-first-add",
+      "title": "Droll does not take back the first add",
+      "lesson": "Use Droll after the first Deck-to-hand add. White Dragon stays in hand and can still Special Summon from the Deck through its separate effect."
+    },
+    {
+      "id": "rule-ogre-ongoing-trap",
+      "title": "Ogre can remove a face-up True Light",
+      "lesson": "Ogre answers an effect from the already-face-up True Light. Destroying that Continuous Trap makes its pending effect fail."
+    },
+    {
+      "id": "rule-belle-activation",
+      "title": "Belle stops the Graveyard revival activation",
+      "lesson": "Ghost Belle negates the Rindbrumm activation. Neither card is moved by that negated effect, and Sage still searches."
+    },
+    {
+      "id": "rule-nibiru-five",
+      "title": "Nibiru counts Normal and Special Summons",
+      "lesson": "Sage is number one; the Synchro is number five. Activate Nibiru in their Main Phase, then account for the Token and their remaining support."
+    },
+    {
+      "id": "rule-mourner-burn",
+      "title": "Mourner can still deal damage when the monster becomes material",
+      "lesson": "Mourner marks a monster Special Summoned face-up. Its damage can apply when the marked monster is used as material and leaves the field that turn."
+    },
+    {
+      "id": "rule-fuwalos-sources",
+      "title": "Fuwalos counts where the monster came from",
+      "lesson": "The two Extra Deck summons each give a draw. Blue-Eyes from hand and Maiden from the Graveyard do not."
+    },
+    {
+      "id": "rule-white-cost-trigger",
+      "title": "White Dragon has a cost and a separate trigger",
+      "lesson": "Sending Titaniklad pays the hand effect. Ash can stop the later Deck summon without undoing that cost or White Dragon’s earlier arrival."
+    },
+    {
+      "id": "rule-albaz-leaves",
+      "title": "Albaz must still be usable when its Fusion effect resolves",
+      "lesson": "Original Albaz must be part of its own Fusion. When Ogre destroys it first, having another monster on the field does not save that effect."
+    },
+    {
+      "id": "rule-cartesia-hand",
+      "title": "Cartesia can summon herself from hand with Albaz in the Graveyard",
+      "lesson": "With original Albaz in the Graveyard, use Cartesia’s hand Ignition Effect in an open Main Phase. It does not spend your Normal Summon."
+    },
+    {
+      "id": "rule-incredible-quick",
+      "title": "Ecclesia can bring Albaz out on their turn",
+      "lesson": "In either Main Phase, Tribute Incredible Ecclesia to summon original Albaz. His own optional summon effect is a separate choice."
+    },
+    {
+      "id": "rule-dogmatika-search",
+      "title": "Dogmatika Ecclesia can search F&V",
+      "lesson": "The Fallen & The Virtuous counts as a Dogmatika card even though its printed name does not say Dogmatika."
+    },
+    {
+      "id": "rule-quem-trigger",
+      "title": "Quem gets a new Chain after being summoned",
+      "lesson": "Dark Dragon brings Quem out in a resolving Chain. Quem waits for a new Chain before sending White Dragon from the Deck."
+    },
+    {
+      "id": "rule-kitt-bottom",
+      "title": "Kitt adds, then puts a card on the bottom",
+      "lesson": "Kitt can find Branded Fusion, but the search also requires putting one card from hand on the bottom of the Deck. Use the spare Fuwalos."
+    },
+    {
+      "id": "rule-lubellion-discard",
+      "title": "Lubellion discards before it fuses",
+      "lesson": "The discard happens when you activate Lubellion. The return of the used Fusion Materials happens later, when its effect resolves."
+    },
+    {
+      "id": "rule-mirrorjade-no-target",
+      "title": "Mirrorjade gets past Leo Dancer’s protection",
+      "lesson": "Leo Dancer resists targeting and destruction. Mirrorjade does neither: it chooses a monster to banish at resolution."
+    },
+    {
+      "id": "rule-granguignol-ash",
+      "title": "Ash stops Granguignol’s send, not its summon",
+      "lesson": "Granguignol is already on the field when its send effect activates. Ash can stop that effect because it includes sending from the Main Deck."
+    },
+    {
+      "id": "rule-rindbrumm-target",
+      "title": "Rindbrumm targets now and moves cards later",
+      "lesson": "Rindbrumm targets original Albaz in the Graveyard as Chain Link 2. It does not banish either card as an activation cost."
+    },
+    {
+      "id": "rule-titaniklad-end",
+      "title": "Titaniklad can add original Albaz in the End Phase",
+      "lesson": "Titaniklad sent from the Extra Deck can use its End Phase effect without being Fusion Summoned first. Here, add original Albaz instead of summoning it."
+    },
+    {
+      "id": "rule-dark-dragon-returns",
+      "title": "Dark Dragon returns after its temporary banish",
+      "lesson": "Dark Dragon can respond to the opponent by banishing itself and bringing back an eligible monster. It returns in the End Phase."
+    },
+    {
+      "id": "rule-alba-set-material",
+      "title": "Alba-Lenatus can use your own Set Albaz",
+      "lesson": "The printed alternate summon uses your Set Albaz and both of their face-up Dragons without activating Albaz’s effect."
+    },
+    {
+      "id": "rule-champions-search",
+      "title": "Three Champions can find Cartesia",
+      "lesson": "After the Level 8 Synchro Summon, use its separate effect to add Cartesia. The search is not part of the summon itself."
+    },
+    {
+      "id": "rule-fv-macro-cost",
+      "title": "Remove Macro before paying a send-to-Graveyard cost",
+      "lesson": "While Macro Cosmos applies, you cannot pay the destruction mode’s send-to-Graveyard cost. Banish Macro first, then send Titaniklad."
+    },
+    {
+      "id": "rule-fusion-white",
+      "title": "White Dragon meets Branded Fusion’s named material",
+      "lesson": "White Dragon counts as Fallen of Albaz in the Deck. Choose it for the named material and use a second DARK monster for Lubellion."
+    },
+    {
+      "id": "rule-super-poly-after",
+      "title": "Super Polymerization does not block a later summon response",
+      "lesson": "Nothing can respond to the Spell’s activation. Toon Briefcase can still start a new Chain after Alba-Lenatus is summoned."
+    },
+    {
+      "id": "rule-opening-retains-cost",
+      "title": "Opening’s discard is on resolution",
+      "lesson": "Opening does not discard as a cost. Because Ash stops its effect, the discarded-card choice never happens and the planned card stays available."
+    },
+    {
+      "id": "rule-nadir-lock",
+      "title": "Ash on Nadir leaves your Extra Deck available",
+      "lesson": "Nadir’s restriction applies after the effect resolves. When Ash negates that effect, you can still use Branded Fusion in this turn."
+    },
+    {
+      "id": "rule-cyclone-banish",
+      "title": "Cosmic banishes through Bookmark",
+      "lesson": "Pay 1,000 LP to banish Toon Kingdom rather than destroy it. Bookmark’s replacement applies to destruction, not banishment."
+    },
+    {
+      "id": "rule-toon-kingdom",
+      "title": "Kingdom does not stop a non-targeting banish",
+      "lesson": "Toon Kingdom protects its Toon from targeting and destruction. Mirrorjade chooses at resolution and banishes, so Kingdom does not stop it."
+    },
+    {
+      "id": "rule-perfect-world-dodge",
+      "title": "Perfect World can hide a Toon before the effect resolves",
+      "lesson": "The Toon temporarily leaves as the effect is about to resolve. It comes straight back afterward; the dodge is not a new Chain Link."
+    },
+    {
+      "id": "rule-toon-terror",
+      "title": "Terror can stop a monster’s activated search",
+      "lesson": "A Toon and Toon World make Terror live. It negates Aluber’s activation, so the Fusion Spell you already hold is the backup."
+    },
+    {
+      "id": "rule-toon-briefcase",
+      "title": "Briefcase follows the monster that was summoned",
+      "lesson": "Briefcase answers Albaz’s Normal Summon. Super Polymerization uses that Albaz before it resolves, and the new Titaniklad is not the original summon."
+    },
+    {
+      "id": "rule-unicorn-facedown",
+      "title": "Unicorn has a separate Extra Deck banish",
+      "lesson": "After you use Ash, Unicorn can use its own trigger on a new Chain to banish an Extra Deck monster face-down."
+    },
+    {
+      "id": "rule-big-bang-material",
+      "title": "Banished Big Bang can free Xyz material",
+      "lesson": "Riseheart banishes Big Bang, which takes an attached Fenrir from Shangri-Ira and Special Summons it after returning it to hand."
+    },
+    {
+      "id": "rule-fenrir-resolves",
+      "title": "Removing Fenrir does not negate its search",
+      "lesson": "Mirrorjade removes Fenrir before the search resolves. Fenrir’s already-activated search still applies, but the monster is no longer there."
+    },
+    {
+      "id": "rule-shangri-unlock",
+      "title": "Use a freed zone after Shangri-Ira leaves",
+      "lesson": "Shangri-Ira locks M3 while it stays face-up. Use it as Mirrorjade material, then summon White Dragon into that same zone."
+    },
+    {
+      "id": "rule-true-light-wipe",
+      "title": "Destroying True Light can clear its own board",
+      "lesson": "Once face-up True Light reaches the Graveyard from the Spell & Trap Zone, its effect destroys its controller’s monsters."
+    },
+    {
+      "id": "rule-sage-backup",
+      "title": "Stopping Sage’s search does not remove the starter",
+      "lesson": "Ash stops Sage from adding Maiden, but Sage can still become a Link Material and a separate Tuner can carry the Synchro line."
+    },
+    {
+      "id": "rule-lordly-lode-droll",
+      "title": "Droll does not stop face-up Lode’s separate summon",
+      "lesson": "Droll applies after Lode’s search. The already-face-up Spell can still Special Summon a Normal Monster separately."
+    }
+  ]
+}

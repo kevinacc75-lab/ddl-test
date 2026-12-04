@@ -147,7 +147,7 @@ export const BRANDED_ROUTES=[
     picks:[{act:/Fallen of Albaz/},{cards:['Ghost Ogre & Snow Rabbit']},{cards:['Albion the Sanctifire Dragon']},{cards:['Sage with Eyes of Blue']},{settle:true}]}
   ],
   expect:{monsters:['Albion the Sanctifire Dragon'],grave:['Incredible Ecclesia, the Virtuous','Fallen of Albaz','Ghost Ogre & Snow Rabbit']}},
- {id:'albaz-eats',deck:'branded',first:false,opponent:'blueeyes',title:'Going second: Albaz eats',
+ {id:'albaz-eats',deck:'branded',first:false,opponent:'blueeyes',title:'Going second: use their monster as Fusion Material',
   hand:['Fallen of Albaz','Branded in White','Ghost Ogre & Snow Rabbit','Ash Blossom & Joyous Spring','Droll & Lock Bird','Ghost Ogre & Snow Rabbit'],
   oppHand:['Primite Dragon Ether Beryl','Effect Veiler','Primite Lordly Lode','Dominus Purge','Maiden of White'],
   skipped:'Setup: the opponent goes first and Normal Summons Primite Dragon Ether Beryl (a Dragon), so Albaz makes Alba-Lenatus here.',

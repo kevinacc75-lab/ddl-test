@@ -1,0 +1,1221 @@
+{
+  "author": "Authored by ChatGPT - pending Seto/team fact check",
+  "kit": "r4 9f3a796",
+  "sampleDefinition": "You start with five cards either way. The six-card going-second result includes your first Draw Phase. Only the first five can supply hand traps before their opening turn. After siding, each matchup shows the Side plan for the turn order where you go first or second as listed.",
+  "method": "100,000 independently sampled hands without replacement per row; seeded random sampling for reproducibility, not a simulator duel or a fixed duel shuffle. Exact hand-trap probabilities independently checked.",
+  "starterDefinition": {
+    "Aluber the Jester of Despia": "Normal Summon to search Branded Fusion.",
+    "Fallen of the White Dragon": "Send Titaniklad to summon White, then bring out an Ecclesia to start the Dark Dragon line.",
+    "Branded Fusion": "Enables an Albaz-name Fusion using materials from the Deck.",
+    "Branded Opening": "Discard from a five- or six-card hand to bring out Aluber.",
+    "Springans Kitt": "Normal Summon, find a Branded Spell/Trap, then return a card from hand to the bottom of the Deck.",
+    "Gold Sarcophagus": "Banish Tri-Brigade Mercourier from the Deck to find White Dragon or original Albaz; if Mercourier is already in hand, this route needs another card."
+  },
+  "setupOnly": {
+    "Nadir Servant": "Counts as engine setup rather than a core starter; after it resolves you cannot Special Summon from the Extra Deck that turn."
+  },
+  "brickDefinition": "“No main combo start” means no core starter, Nadir Servant, or the listed High Spirits + original Albaz pair. It is a cautious count, not a fully dead hand: some of these hands still have an unusual line. The second, narrower no-interaction count still does not claim no legal play.",
+  "handTraps": [
+    "Ash Blossom & Joyous Spring",
+    "Ghost Ogre & Snow Rabbit",
+    "Droll & Lock Bird",
+    "Mulcharmy Fuwalos",
+    "Infinite Impermanence",
+    "Ghost Mourner & Moonlit Chill",
+    "Nibiru, the Primal Being",
+    "Ghost Belle & Haunted Mansion"
+  ],
+  "conditionalAnswers": [
+    "Super Polymerization",
+    "The Fallen & The Virtuous",
+    "Cosmic Cyclone",
+    "Infinite Impermanence"
+  ],
+  "combos": [
+    {
+      "cards": [
+        "Fallen of the White Dragon",
+        "Incredible Ecclesia, the Virtuous"
+      ],
+      "meaning": "both names present; legal play depends on timing, field, materials, and sequencing, not a guaranteed combo"
+    },
+    {
+      "cards": [
+        "Fallen of the White Dragon",
+        "Blazing Cartesia, the Virtuous"
+      ],
+      "meaning": "both names present; legal play depends on timing, field, materials, and sequencing, not a guaranteed combo"
+    },
+    {
+      "cards": [
+        "Fallen of the White Dragon",
+        "The Fallen & The Virtuous"
+      ],
+      "meaning": "both names present; legal play depends on timing, field, materials, and sequencing, not a guaranteed combo"
+    },
+    {
+      "cards": [
+        "Branded Opening",
+        "Guiding Quem, the Virtuous"
+      ],
+      "meaning": "both names present; legal play depends on timing, field, materials, and sequencing, not a guaranteed combo"
+    },
+    {
+      "cards": [
+        "Aluber the Jester of Despia",
+        "Blazing Cartesia, the Virtuous"
+      ],
+      "meaning": "both names present; legal play depends on timing, field, materials, and sequencing, not a guaranteed combo"
+    },
+    {
+      "cards": [
+        "Aluber the Jester of Despia",
+        "Nadir Servant"
+      ],
+      "meaning": "both names present; legal play depends on timing, field, materials, and sequencing, not a guaranteed combo"
+    },
+    {
+      "cards": [
+        "Branded Fusion",
+        "The Fallen & The Virtuous"
+      ],
+      "meaning": "both names present; legal play depends on timing, field, materials, and sequencing, not a guaranteed combo"
+    },
+    {
+      "cards": [
+        "Branded in High Spirits",
+        "Fallen of Albaz"
+      ],
+      "meaning": "both names present; legal play depends on timing, field, materials, and sequencing, not a guaranteed combo"
+    }
+  ],
+  "takeaways": [
+    "Before the first draw, 73.3% of five-card hands have a modeled core starter; after drawing the sixth card this is 80.2%.",
+    "15.2% of five-card hands have no main combo start, but many of those hands still have an interruption or a conditional out. Do not confuse no starter with no play.",
+    "Against a real opening turn, check the five-card hand-trap number. Do not count your sixth card as a hand trap you could already have used.",
+    "When the opening has no clear starter, hold your relevant interruption and check a reactive option before spending it or setting a card. Normal Yu-Gi-Oh! play has no mulligan."
+  ],
+  "rows": [
+    {
+      "list": "game1",
+      "vs": null,
+      "planTurn": null,
+      "handCards": 5,
+      "mode": "firstOpening",
+      "matchesPlanDirection": true,
+      "sideIn": [],
+      "sideOut": [],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 73285,
+        "engineOrSetup": 84768,
+        "engineLineBrick": 15232,
+        "handTrap": 78458,
+        "starterAndHandTrap": 54992,
+        "noModeledEngineOrInteraction": 25,
+        "conditionalAnswerWithoutEngine": 15207,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4642,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4749,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6923,
+          "Branded Opening + Guiding Quem, the Virtuous": 1294,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6710,
+          "Aluber the Jester of Despia + Nadir Servant": 9708,
+          "Branded Fusion + The Fallen & The Virtuous": 3505,
+          "Branded in High Spirits + Fallen of Albaz": 1267
+        }
+      },
+      "percent": {
+        "coreStarter": 73.28,
+        "engineOrSetup": 84.77,
+        "engineLineBrick": 15.23,
+        "handTrap": 78.46,
+        "starterAndHandTrap": 54.99,
+        "noModeledEngineOrInteraction": 0.03,
+        "conditionalAnswerWithoutEngine": 15.21,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4.64,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4.75,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6.92,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.29,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6.71,
+          "Aluber the Jester of Despia + Nadir Servant": 9.71,
+          "Branded Fusion + The Fallen & The Virtuous": 3.5,
+          "Branded in High Spirits + Fallen of Albaz": 1.27
+        }
+      },
+      "handTrapExactPercent": 78.3428
+    },
+    {
+      "list": "game1",
+      "vs": null,
+      "planTurn": null,
+      "handCards": 6,
+      "mode": "secondAfterDraw",
+      "matchesPlanDirection": true,
+      "sideIn": [],
+      "sideOut": [],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 80209,
+        "engineOrSetup": 90277,
+        "engineLineBrick": 9723,
+        "handTrap": 84445,
+        "starterAndHandTrap": 66193,
+        "noModeledEngineOrInteraction": 3,
+        "conditionalAnswerWithoutEngine": 9720,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6976,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6778,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9737,
+          "Branded Opening + Guiding Quem, the Virtuous": 1983,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9755,
+          "Aluber the Jester of Despia + Nadir Servant": 13845,
+          "Branded Fusion + The Fallen & The Virtuous": 5196,
+          "Branded in High Spirits + Fallen of Albaz": 2016
+        }
+      },
+      "percent": {
+        "coreStarter": 80.21,
+        "engineOrSetup": 90.28,
+        "engineLineBrick": 9.72,
+        "handTrap": 84.44,
+        "starterAndHandTrap": 66.19,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 9.72,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6.98,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6.78,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9.74,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.98,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9.76,
+          "Aluber the Jester of Despia + Nadir Servant": 13.85,
+          "Branded Fusion + The Fallen & The Virtuous": 5.2,
+          "Branded in High Spirits + Fallen of Albaz": 2.02
+        }
+      },
+      "handTrapExactPercent": 84.5306
+    },
+    {
+      "list": "postSide",
+      "vs": "toon",
+      "planTurn": "first",
+      "handCards": 5,
+      "mode": "firstOpening",
+      "matchesPlanDirection": true,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 73557,
+        "engineOrSetup": 85128,
+        "engineLineBrick": 14872,
+        "handTrap": 64039,
+        "starterAndHandTrap": 44301,
+        "noModeledEngineOrInteraction": 16,
+        "conditionalAnswerWithoutEngine": 14856,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4617,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4685,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6895,
+          "Branded Opening + Guiding Quem, the Virtuous": 1247,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6647,
+          "Aluber the Jester of Despia + Nadir Servant": 9746,
+          "Branded Fusion + The Fallen & The Virtuous": 3593,
+          "Branded in High Spirits + Fallen of Albaz": 1268
+        }
+      },
+      "percent": {
+        "coreStarter": 73.56,
+        "engineOrSetup": 85.13,
+        "engineLineBrick": 14.87,
+        "handTrap": 64.04,
+        "starterAndHandTrap": 44.3,
+        "noModeledEngineOrInteraction": 0.02,
+        "conditionalAnswerWithoutEngine": 14.86,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4.62,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4.68,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6.89,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.25,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6.65,
+          "Aluber the Jester of Despia + Nadir Servant": 9.75,
+          "Branded Fusion + The Fallen & The Virtuous": 3.59,
+          "Branded in High Spirits + Fallen of Albaz": 1.27
+        }
+      },
+      "handTrapExactPercent": 63.9311
+    },
+    {
+      "list": "postSide",
+      "vs": "toon",
+      "planTurn": "first",
+      "handCards": 6,
+      "mode": "secondAfterDraw",
+      "matchesPlanDirection": false,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 80276,
+        "engineOrSetup": 90213,
+        "engineLineBrick": 9787,
+        "handTrap": 70858,
+        "starterAndHandTrap": 54888,
+        "noModeledEngineOrInteraction": 2,
+        "conditionalAnswerWithoutEngine": 9785,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6825,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 7060,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9831,
+          "Branded Opening + Guiding Quem, the Virtuous": 1942,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9866,
+          "Aluber the Jester of Despia + Nadir Servant": 13924,
+          "Branded Fusion + The Fallen & The Virtuous": 5161,
+          "Branded in High Spirits + Fallen of Albaz": 1875
+        }
+      },
+      "percent": {
+        "coreStarter": 80.28,
+        "engineOrSetup": 90.21,
+        "engineLineBrick": 9.79,
+        "handTrap": 70.86,
+        "starterAndHandTrap": 54.89,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 9.79,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6.83,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 7.06,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9.83,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.94,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9.87,
+          "Aluber the Jester of Despia + Nadir Servant": 13.92,
+          "Branded Fusion + The Fallen & The Virtuous": 5.16,
+          "Branded in High Spirits + Fallen of Albaz": 1.88
+        }
+      },
+      "handTrapExactPercent": 71.1449
+    },
+    {
+      "list": "postSide",
+      "vs": "toon",
+      "planTurn": "second",
+      "handCards": 5,
+      "mode": "firstOpening",
+      "matchesPlanDirection": false,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Droll & Lock Bird"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 73795,
+        "engineOrSetup": 85129,
+        "engineLineBrick": 14871,
+        "handTrap": 63924,
+        "starterAndHandTrap": 44377,
+        "noModeledEngineOrInteraction": 19,
+        "conditionalAnswerWithoutEngine": 14852,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4652,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4796,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6854,
+          "Branded Opening + Guiding Quem, the Virtuous": 1251,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 7046,
+          "Aluber the Jester of Despia + Nadir Servant": 9625,
+          "Branded Fusion + The Fallen & The Virtuous": 3542,
+          "Branded in High Spirits + Fallen of Albaz": 1259
+        }
+      },
+      "percent": {
+        "coreStarter": 73.8,
+        "engineOrSetup": 85.13,
+        "engineLineBrick": 14.87,
+        "handTrap": 63.92,
+        "starterAndHandTrap": 44.38,
+        "noModeledEngineOrInteraction": 0.02,
+        "conditionalAnswerWithoutEngine": 14.85,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4.65,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4.8,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6.85,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.25,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 7.05,
+          "Aluber the Jester of Despia + Nadir Servant": 9.63,
+          "Branded Fusion + The Fallen & The Virtuous": 3.54,
+          "Branded in High Spirits + Fallen of Albaz": 1.26
+        }
+      },
+      "handTrapExactPercent": 63.9311
+    },
+    {
+      "list": "postSide",
+      "vs": "toon",
+      "planTurn": "second",
+      "handCards": 6,
+      "mode": "secondAfterDraw",
+      "matchesPlanDirection": true,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Droll & Lock Bird"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 79914,
+        "engineOrSetup": 90041,
+        "engineLineBrick": 9959,
+        "handTrap": 71378,
+        "starterAndHandTrap": 55014,
+        "noModeledEngineOrInteraction": 4,
+        "conditionalAnswerWithoutEngine": 9955,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6808,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6831,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9817,
+          "Branded Opening + Guiding Quem, the Virtuous": 1932,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9936,
+          "Aluber the Jester of Despia + Nadir Servant": 13964,
+          "Branded Fusion + The Fallen & The Virtuous": 5093,
+          "Branded in High Spirits + Fallen of Albaz": 1863
+        }
+      },
+      "percent": {
+        "coreStarter": 79.91,
+        "engineOrSetup": 90.04,
+        "engineLineBrick": 9.96,
+        "handTrap": 71.38,
+        "starterAndHandTrap": 55.01,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 9.96,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6.81,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6.83,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9.82,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.93,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9.94,
+          "Aluber the Jester of Despia + Nadir Servant": 13.96,
+          "Branded Fusion + The Fallen & The Virtuous": 5.09,
+          "Branded in High Spirits + Fallen of Albaz": 1.86
+        }
+      },
+      "handTrapExactPercent": 71.1449
+    },
+    {
+      "list": "postSide",
+      "vs": "toonfriend",
+      "planTurn": "first",
+      "handCards": 5,
+      "mode": "firstOpening",
+      "matchesPlanDirection": true,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 73728,
+        "engineOrSetup": 85219,
+        "engineLineBrick": 14781,
+        "handTrap": 64056,
+        "starterAndHandTrap": 44447,
+        "noModeledEngineOrInteraction": 15,
+        "conditionalAnswerWithoutEngine": 14766,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4721,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4724,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6886,
+          "Branded Opening + Guiding Quem, the Virtuous": 1271,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6747,
+          "Aluber the Jester of Despia + Nadir Servant": 9762,
+          "Branded Fusion + The Fallen & The Virtuous": 3647,
+          "Branded in High Spirits + Fallen of Albaz": 1247
+        }
+      },
+      "percent": {
+        "coreStarter": 73.73,
+        "engineOrSetup": 85.22,
+        "engineLineBrick": 14.78,
+        "handTrap": 64.06,
+        "starterAndHandTrap": 44.45,
+        "noModeledEngineOrInteraction": 0.01,
+        "conditionalAnswerWithoutEngine": 14.77,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4.72,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4.72,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6.89,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.27,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6.75,
+          "Aluber the Jester of Despia + Nadir Servant": 9.76,
+          "Branded Fusion + The Fallen & The Virtuous": 3.65,
+          "Branded in High Spirits + Fallen of Albaz": 1.25
+        }
+      },
+      "handTrapExactPercent": 63.9311
+    },
+    {
+      "list": "postSide",
+      "vs": "toonfriend",
+      "planTurn": "first",
+      "handCards": 6,
+      "mode": "secondAfterDraw",
+      "matchesPlanDirection": false,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 80050,
+        "engineOrSetup": 90039,
+        "engineLineBrick": 9961,
+        "handTrap": 71204,
+        "starterAndHandTrap": 54977,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 9961,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6906,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6852,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9821,
+          "Branded Opening + Guiding Quem, the Virtuous": 1922,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9905,
+          "Aluber the Jester of Despia + Nadir Servant": 13880,
+          "Branded Fusion + The Fallen & The Virtuous": 5055,
+          "Branded in High Spirits + Fallen of Albaz": 1879
+        }
+      },
+      "percent": {
+        "coreStarter": 80.05,
+        "engineOrSetup": 90.04,
+        "engineLineBrick": 9.96,
+        "handTrap": 71.2,
+        "starterAndHandTrap": 54.98,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 9.96,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6.91,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6.85,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9.82,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.92,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9.9,
+          "Aluber the Jester of Despia + Nadir Servant": 13.88,
+          "Branded Fusion + The Fallen & The Virtuous": 5.05,
+          "Branded in High Spirits + Fallen of Albaz": 1.88
+        }
+      },
+      "handTrapExactPercent": 71.1449
+    },
+    {
+      "list": "postSide",
+      "vs": "toonfriend",
+      "planTurn": "second",
+      "handCards": 5,
+      "mode": "firstOpening",
+      "matchesPlanDirection": false,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Droll & Lock Bird"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 73578,
+        "engineOrSetup": 85032,
+        "engineLineBrick": 14968,
+        "handTrap": 63986,
+        "starterAndHandTrap": 44332,
+        "noModeledEngineOrInteraction": 22,
+        "conditionalAnswerWithoutEngine": 14946,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4822,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4734,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6743,
+          "Branded Opening + Guiding Quem, the Virtuous": 1252,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6719,
+          "Aluber the Jester of Despia + Nadir Servant": 9865,
+          "Branded Fusion + The Fallen & The Virtuous": 3513,
+          "Branded in High Spirits + Fallen of Albaz": 1309
+        }
+      },
+      "percent": {
+        "coreStarter": 73.58,
+        "engineOrSetup": 85.03,
+        "engineLineBrick": 14.97,
+        "handTrap": 63.99,
+        "starterAndHandTrap": 44.33,
+        "noModeledEngineOrInteraction": 0.02,
+        "conditionalAnswerWithoutEngine": 14.95,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4.82,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4.73,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6.74,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.25,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6.72,
+          "Aluber the Jester of Despia + Nadir Servant": 9.87,
+          "Branded Fusion + The Fallen & The Virtuous": 3.51,
+          "Branded in High Spirits + Fallen of Albaz": 1.31
+        }
+      },
+      "handTrapExactPercent": 63.9311
+    },
+    {
+      "list": "postSide",
+      "vs": "toonfriend",
+      "planTurn": "second",
+      "handCards": 6,
+      "mode": "secondAfterDraw",
+      "matchesPlanDirection": true,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Droll & Lock Bird"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 80242,
+        "engineOrSetup": 90165,
+        "engineLineBrick": 9835,
+        "handTrap": 71180,
+        "starterAndHandTrap": 55155,
+        "noModeledEngineOrInteraction": 1,
+        "conditionalAnswerWithoutEngine": 9834,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6812,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6833,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9688,
+          "Branded Opening + Guiding Quem, the Virtuous": 2001,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9778,
+          "Aluber the Jester of Despia + Nadir Servant": 13843,
+          "Branded Fusion + The Fallen & The Virtuous": 5304,
+          "Branded in High Spirits + Fallen of Albaz": 1863
+        }
+      },
+      "percent": {
+        "coreStarter": 80.24,
+        "engineOrSetup": 90.17,
+        "engineLineBrick": 9.84,
+        "handTrap": 71.18,
+        "starterAndHandTrap": 55.16,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 9.83,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6.81,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6.83,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9.69,
+          "Branded Opening + Guiding Quem, the Virtuous": 2,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9.78,
+          "Aluber the Jester of Despia + Nadir Servant": 13.84,
+          "Branded Fusion + The Fallen & The Virtuous": 5.3,
+          "Branded in High Spirits + Fallen of Albaz": 1.86
+        }
+      },
+      "handTrapExactPercent": 71.1449
+    },
+    {
+      "list": "postSide",
+      "vs": "blueeyes",
+      "planTurn": "first",
+      "handCards": 5,
+      "mode": "firstOpening",
+      "matchesPlanDirection": true,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Ghost Belle & Haunted Mansion",
+        "Ghost Belle & Haunted Mansion"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Droll & Lock Bird"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 73647,
+        "engineOrSetup": 84974,
+        "engineLineBrick": 15026,
+        "handTrap": 69390,
+        "starterAndHandTrap": 48384,
+        "noModeledEngineOrInteraction": 4,
+        "conditionalAnswerWithoutEngine": 15022,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4735,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4761,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6824,
+          "Branded Opening + Guiding Quem, the Virtuous": 1323,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6748,
+          "Aluber the Jester of Despia + Nadir Servant": 9706,
+          "Branded Fusion + The Fallen & The Virtuous": 3627,
+          "Branded in High Spirits + Fallen of Albaz": 1267
+        }
+      },
+      "percent": {
+        "coreStarter": 73.65,
+        "engineOrSetup": 84.97,
+        "engineLineBrick": 15.03,
+        "handTrap": 69.39,
+        "starterAndHandTrap": 48.38,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 15.02,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4.74,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4.76,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6.82,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.32,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6.75,
+          "Aluber the Jester of Despia + Nadir Servant": 9.71,
+          "Branded Fusion + The Fallen & The Virtuous": 3.63,
+          "Branded in High Spirits + Fallen of Albaz": 1.27
+        }
+      },
+      "handTrapExactPercent": 69.3961
+    },
+    {
+      "list": "postSide",
+      "vs": "blueeyes",
+      "planTurn": "first",
+      "handCards": 6,
+      "mode": "secondAfterDraw",
+      "matchesPlanDirection": false,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Ghost Belle & Haunted Mansion",
+        "Ghost Belle & Haunted Mansion"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Droll & Lock Bird"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 79865,
+        "engineOrSetup": 89998,
+        "engineLineBrick": 10002,
+        "handTrap": 76334,
+        "starterAndHandTrap": 59115,
+        "noModeledEngineOrInteraction": 2,
+        "conditionalAnswerWithoutEngine": 10000,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6855,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6874,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9755,
+          "Branded Opening + Guiding Quem, the Virtuous": 1893,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9729,
+          "Aluber the Jester of Despia + Nadir Servant": 13847,
+          "Branded Fusion + The Fallen & The Virtuous": 5162,
+          "Branded in High Spirits + Fallen of Albaz": 1978
+        }
+      },
+      "percent": {
+        "coreStarter": 79.86,
+        "engineOrSetup": 90,
+        "engineLineBrick": 10,
+        "handTrap": 76.33,
+        "starterAndHandTrap": 59.12,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 10,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6.86,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6.87,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9.76,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.89,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9.73,
+          "Aluber the Jester of Despia + Nadir Servant": 13.85,
+          "Branded Fusion + The Fallen & The Virtuous": 5.16,
+          "Branded in High Spirits + Fallen of Albaz": 1.98
+        }
+      },
+      "handTrapExactPercent": 76.3913
+    },
+    {
+      "list": "postSide",
+      "vs": "blueeyes",
+      "planTurn": "second",
+      "handCards": 5,
+      "mode": "firstOpening",
+      "matchesPlanDirection": false,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Ghost Belle & Haunted Mansion",
+        "Ghost Belle & Haunted Mansion"
+      ],
+      "sideOut": [
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Nadir Servant",
+        "Nadir Servant",
+        "Droll & Lock Bird"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 73280,
+        "engineOrSetup": 78119,
+        "engineLineBrick": 21881,
+        "handTrap": 74324,
+        "starterAndHandTrap": 51806,
+        "noModeledEngineOrInteraction": 22,
+        "conditionalAnswerWithoutEngine": 21859,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4766,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4792,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6809,
+          "Branded Opening + Guiding Quem, the Virtuous": 1308,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6683,
+          "Aluber the Jester of Despia + Nadir Servant": 3502,
+          "Branded Fusion + The Fallen & The Virtuous": 3626,
+          "Branded in High Spirits + Fallen of Albaz": 1272
+        }
+      },
+      "percent": {
+        "coreStarter": 73.28,
+        "engineOrSetup": 78.12,
+        "engineLineBrick": 21.88,
+        "handTrap": 74.32,
+        "starterAndHandTrap": 51.81,
+        "noModeledEngineOrInteraction": 0.02,
+        "conditionalAnswerWithoutEngine": 21.86,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4.77,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4.79,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6.81,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.31,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6.68,
+          "Aluber the Jester of Despia + Nadir Servant": 3.5,
+          "Branded Fusion + The Fallen & The Virtuous": 3.63,
+          "Branded in High Spirits + Fallen of Albaz": 1.27
+        }
+      },
+      "handTrapExactPercent": 74.178
+    },
+    {
+      "list": "postSide",
+      "vs": "blueeyes",
+      "planTurn": "second",
+      "handCards": 6,
+      "mode": "secondAfterDraw",
+      "matchesPlanDirection": true,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Ghost Belle & Haunted Mansion",
+        "Ghost Belle & Haunted Mansion"
+      ],
+      "sideOut": [
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Ghost Ogre & Snow Rabbit",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Nadir Servant",
+        "Nadir Servant",
+        "Droll & Lock Bird"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 80073,
+        "engineOrSetup": 84394,
+        "engineLineBrick": 15606,
+        "handTrap": 80961,
+        "starterAndHandTrap": 63154,
+        "noModeledEngineOrInteraction": 3,
+        "conditionalAnswerWithoutEngine": 15603,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6730,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6844,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9792,
+          "Branded Opening + Guiding Quem, the Virtuous": 1842,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9707,
+          "Aluber the Jester of Despia + Nadir Servant": 5107,
+          "Branded Fusion + The Fallen & The Virtuous": 5357,
+          "Branded in High Spirits + Fallen of Albaz": 1986
+        }
+      },
+      "percent": {
+        "coreStarter": 80.07,
+        "engineOrSetup": 84.39,
+        "engineLineBrick": 15.61,
+        "handTrap": 80.96,
+        "starterAndHandTrap": 63.15,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 15.6,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6.73,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6.84,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9.79,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.84,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9.71,
+          "Aluber the Jester of Despia + Nadir Servant": 5.11,
+          "Branded Fusion + The Fallen & The Virtuous": 5.36,
+          "Branded in High Spirits + Fallen of Albaz": 1.99
+        }
+      },
+      "handTrapExactPercent": 80.8179
+    },
+    {
+      "list": "postSide",
+      "vs": "kashtira",
+      "planTurn": "first",
+      "handCards": 5,
+      "mode": "firstOpening",
+      "matchesPlanDirection": true,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Droll & Lock Bird",
+        "Ghost Ogre & Snow Rabbit"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 73484,
+        "engineOrSetup": 84870,
+        "engineLineBrick": 15130,
+        "handTrap": 63866,
+        "starterAndHandTrap": 44213,
+        "noModeledEngineOrInteraction": 19,
+        "conditionalAnswerWithoutEngine": 15111,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4863,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4742,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6766,
+          "Branded Opening + Guiding Quem, the Virtuous": 1263,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6760,
+          "Aluber the Jester of Despia + Nadir Servant": 9887,
+          "Branded Fusion + The Fallen & The Virtuous": 3587,
+          "Branded in High Spirits + Fallen of Albaz": 1340
+        }
+      },
+      "percent": {
+        "coreStarter": 73.48,
+        "engineOrSetup": 84.87,
+        "engineLineBrick": 15.13,
+        "handTrap": 63.87,
+        "starterAndHandTrap": 44.21,
+        "noModeledEngineOrInteraction": 0.02,
+        "conditionalAnswerWithoutEngine": 15.11,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4.86,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4.74,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6.77,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.26,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6.76,
+          "Aluber the Jester of Despia + Nadir Servant": 9.89,
+          "Branded Fusion + The Fallen & The Virtuous": 3.59,
+          "Branded in High Spirits + Fallen of Albaz": 1.34
+        }
+      },
+      "handTrapExactPercent": 63.9311
+    },
+    {
+      "list": "postSide",
+      "vs": "kashtira",
+      "planTurn": "first",
+      "handCards": 6,
+      "mode": "secondAfterDraw",
+      "matchesPlanDirection": false,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Droll & Lock Bird",
+        "Ghost Ogre & Snow Rabbit"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 80218,
+        "engineOrSetup": 90229,
+        "engineLineBrick": 9771,
+        "handTrap": 71043,
+        "starterAndHandTrap": 55011,
+        "noModeledEngineOrInteraction": 3,
+        "conditionalAnswerWithoutEngine": 9768,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6848,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6734,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9783,
+          "Branded Opening + Guiding Quem, the Virtuous": 1908,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9726,
+          "Aluber the Jester of Despia + Nadir Servant": 14077,
+          "Branded Fusion + The Fallen & The Virtuous": 5191,
+          "Branded in High Spirits + Fallen of Albaz": 1858
+        }
+      },
+      "percent": {
+        "coreStarter": 80.22,
+        "engineOrSetup": 90.23,
+        "engineLineBrick": 9.77,
+        "handTrap": 71.04,
+        "starterAndHandTrap": 55.01,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 9.77,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6.85,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6.73,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9.78,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.91,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9.73,
+          "Aluber the Jester of Despia + Nadir Servant": 14.08,
+          "Branded Fusion + The Fallen & The Virtuous": 5.19,
+          "Branded in High Spirits + Fallen of Albaz": 1.86
+        }
+      },
+      "handTrapExactPercent": 71.1449
+    },
+    {
+      "list": "postSide",
+      "vs": "kashtira",
+      "planTurn": "second",
+      "handCards": 5,
+      "mode": "firstOpening",
+      "matchesPlanDirection": false,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Nadir Servant",
+        "Nadir Servant",
+        "Droll & Lock Bird",
+        "Ghost Ogre & Snow Rabbit"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 73256,
+        "engineOrSetup": 78014,
+        "engineLineBrick": 21986,
+        "handTrap": 74119,
+        "starterAndHandTrap": 51667,
+        "noModeledEngineOrInteraction": 15,
+        "conditionalAnswerWithoutEngine": 21971,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4746,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4652,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6832,
+          "Branded Opening + Guiding Quem, the Virtuous": 1309,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6907,
+          "Aluber the Jester of Despia + Nadir Servant": 3580,
+          "Branded Fusion + The Fallen & The Virtuous": 3450,
+          "Branded in High Spirits + Fallen of Albaz": 1259
+        }
+      },
+      "percent": {
+        "coreStarter": 73.26,
+        "engineOrSetup": 78.01,
+        "engineLineBrick": 21.99,
+        "handTrap": 74.12,
+        "starterAndHandTrap": 51.67,
+        "noModeledEngineOrInteraction": 0.01,
+        "conditionalAnswerWithoutEngine": 21.97,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 4.75,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 4.65,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 6.83,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.31,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 6.91,
+          "Aluber the Jester of Despia + Nadir Servant": 3.58,
+          "Branded Fusion + The Fallen & The Virtuous": 3.45,
+          "Branded in High Spirits + Fallen of Albaz": 1.26
+        }
+      },
+      "handTrapExactPercent": 74.178
+    },
+    {
+      "list": "postSide",
+      "vs": "kashtira",
+      "planTurn": "second",
+      "handCards": 6,
+      "mode": "secondAfterDraw",
+      "matchesPlanDirection": true,
+      "sideIn": [
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Cosmic Cyclone",
+        "Infinite Impermanence",
+        "Infinite Impermanence",
+        "Infinite Impermanence"
+      ],
+      "sideOut": [
+        "Mulcharmy Fuwalos",
+        "Mulcharmy Fuwalos",
+        "Nadir Servant",
+        "Nadir Servant",
+        "Droll & Lock Bird",
+        "Ghost Ogre & Snow Rabbit"
+      ],
+      "trials": 100000,
+      "raw": {
+        "coreStarter": 80172,
+        "engineOrSetup": 84453,
+        "engineLineBrick": 15547,
+        "handTrap": 80887,
+        "starterAndHandTrap": 63027,
+        "noModeledEngineOrInteraction": 2,
+        "conditionalAnswerWithoutEngine": 15545,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6907,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6955,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9964,
+          "Branded Opening + Guiding Quem, the Virtuous": 1947,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9647,
+          "Aluber the Jester of Despia + Nadir Servant": 5162,
+          "Branded Fusion + The Fallen & The Virtuous": 5155,
+          "Branded in High Spirits + Fallen of Albaz": 1857
+        }
+      },
+      "percent": {
+        "coreStarter": 80.17,
+        "engineOrSetup": 84.45,
+        "engineLineBrick": 15.55,
+        "handTrap": 80.89,
+        "starterAndHandTrap": 63.03,
+        "noModeledEngineOrInteraction": 0,
+        "conditionalAnswerWithoutEngine": 15.54,
+        "combos": {
+          "Fallen of the White Dragon + Incredible Ecclesia, the Virtuous": 6.91,
+          "Fallen of the White Dragon + Blazing Cartesia, the Virtuous": 6.96,
+          "Fallen of the White Dragon + The Fallen & The Virtuous": 9.96,
+          "Branded Opening + Guiding Quem, the Virtuous": 1.95,
+          "Aluber the Jester of Despia + Blazing Cartesia, the Virtuous": 9.65,
+          "Aluber the Jester of Despia + Nadir Servant": 5.16,
+          "Branded Fusion + The Fallen & The Virtuous": 5.16,
+          "Branded in High Spirits + Fallen of Albaz": 1.86
+        }
+      },
+      "handTrapExactPercent": 80.8179
+    }
+  ],
+  "base": "803914c"
+}

@@ -50,10 +50,10 @@ export const LESSONS=[
    {say:'Ghost Belle isn’t negating Engage. Engage was never activated: its condition just isn’t met.',mood:'neutral',sfx:'paw',verdict:'condition_not_met',tags:['NO NEGATION'],
     board:{mmz:[null,null,GB,null,null],hand:[ENGAGE],off:[ENGAGE]}},
    {say:'Good play: activate Engage before you Normal Summon. Keep Ghost Belle in hand for your opponent’s turn.',mood:'proud',sfx:'chime',verdict:'observation',tags:['TAKEAWAY'],
-    strategy:{note:'good_play',reason:'Engage first; the hand trap stays in hand.',reviewer:'Akiza (Seto team, RELAY-180)'},
+    strategy:{note:'good_play',reason:'Engage first; the hand trap stays in hand.',reviewer:'Akiza (Seto team)'},
     board:{mmz:E(),hand:[GB,ENGAGE],good:[ENGAGE]}},
    {say:'Zone demo: a Link in the Extra Monster Zone doesn’t fill a Main Monster Zone, so Engage is offered again.',mood:'legal',sfx:'chime',verdict:'legal_action',tags:['EXTRA MONSTER ZONE','ZONE DEMO'],
-    caption:'This is a zone demonstration, not the usual opening. In real play Raye normally Tributes itself with its own Quick Effect to put a Sky Striker Ace in the Extra Monster Zone, often on the opponent’s turn. Either way, a Link only in the Extra Monster Zone leaves your Main zones empty.',
+    caption:'This example just shows the zones. A Link Monster in an Extra Monster Zone does not fill a Main Monster Zone, so Engage! is still available if its other conditions are met.',
     board:{mmz:E(),emz:KAGARI,hand:[ENGAGE],good:[ENGAGE]}}
   ],
   ruling:'A monster in your Main Monster Zone stops Engage’s activation condition from being met. Normal Summoning Ghost Belle is legal here, but costly. A monster only in an Extra Monster Zone does not occupy a Main Monster Zone.',
@@ -129,8 +129,8 @@ export const LESSONS=[
     board:{mmz:E(),hand:[FD],gy:[HARE,FD],good:[FD],stamp:{text:'STILL OFFERED',kind:'good'}}},
    {say:'Reset: let the first Fire Dance resolve. Now the limit is used, so the second copy can’t be activated this turn.',mood:'thinking',sfx:'paper',verdict:'condition_not_met',tags:['CONTROL','LIMIT USED'],
     board:{mmz:[null,null,HARE,null,null],st:[FD],hand:[FD],gy:[HULI],handOff:[FD]/* only the hand copy is greyed; the equipped one is not */,stamp:{text:'LIMIT USED',kind:'bad'}},caption:'A separate replay: Ha-Re revived and equipped; Hu-Li is still a valid GY monster.'},
-   {say:'If only Fire Dance’s effect were negated, the activation would still count: no second copy that turn.',mood:'neutral',sfx:'paper',verdict:'observation',tags:['SOURCE-LED'],
-    board:{mmz:E(),hand:[FD],off:[FD]},caption:'From the sources only: this build has no engine replay of an effect-only negation.'}
+   {say:'If only Fire Dance’s effect were negated, the activation would still count: no second copy that turn.',mood:'neutral',sfx:'paper',verdict:'observation',tags:['CARD TEXT'],
+    board:{mmz:E(),hand:[FD],off:[FD]},caption:'The card text explains this case. The lesson does not replay it.'}
   ],
   ruling:'Fire Dance limits activations, not uses. If its card activation is negated, it doesn’t count, so another Fire Dance can be activated that turn. If the activation resolves, even with its effect negated, the limit is used.',
   sources:[{label:'Mikanko Fire Dance (cid 18020)',url:cid(18020)},{label:'Ha-Re the Sword Mikanko (cid 18015)',url:cid(18015)},{label:'Hu-Li the Jewel Mikanko (cid 18482)',url:cid(18482)},{label:'Ghost Belle & Haunted Mansion (cid 13587)',url:cid(13587)},

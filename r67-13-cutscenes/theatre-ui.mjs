@@ -5,16 +5,18 @@
 import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
 import OTHER_ROUTES from './theatre/routes-other.mjs';import OTHER_T1 from './theatre/routes-other-t1.mjs';/* 4 Dec 19:50: dot's RELAY-497 Part 5 */import INT_ROUTES from './theatre/routes-branded-int.mjs';import SECOND_ROUTES from './theatre/routes-branded-second.mjs';/* 4 Dec: dot's RELAY-482, re-run by Claude */
 /* dot's `skipped` fields are test notes for Claude, not setup lines for the player, so the Combos page doesn't show them (kept as devNote). */
-import SETUP from './theatre/setup-dot.mjs';import PRACTICE_ROUTES from './theatre/routes-practice.mjs';import DOJO_MORE from './theatre/routes-dojo-more.mjs';import X477_ROUTES from './theatre/routes-x477.mjs';/* 4 Dec 16:50: dot's RELAY-486 (re-run 395/395; only routes with an end-board check) */import DOJO_ROUTES from './theatre/routes-dojo-beginner.mjs';/* 4 Dec: dot's RELAY-485 */
+import BASE_SETUP from './theatre/setup-dot.mjs';import RULE_SETUP from './theatre/setup-rules.mjs';import RULE_ROUTES from './theatre/routes-rules.mjs';import PRACTICE_ROUTES from './theatre/routes-practice.mjs';import DOJO_MORE from './theatre/routes-dojo-more.mjs';import X477_ROUTES from './theatre/routes-x477.mjs';/* 4 Dec 16:50: dot's RELAY-486 (re-run 395/395; only routes with an end-board check) */import DOJO_ROUTES from './theatre/routes-dojo-beginner.mjs';/* 4 Dec: dot's RELAY-485 */
 import {PRACTICE_489,DOJO_489,OPP_T1 as OPP_T1_A} from './theatre/routes-d489.mjs';import {PRACTICE_49X,OPP_T1_49X} from './theatre/routes-d49x.mjs';/* 4 Dec 18:30: RELAY-491 A + RELAY-493 B (re-run by Claude) */
 const t1key=r=>{const m=r.id.match(/-t1-(\d+)(-break)?$/);return m?Number(m[1])*2+(m[2]?1:0):0};const OPP_T1=[...OPP_T1_A,...OPP_T1_49X].sort((x,y)=>x.id.split('-t1-')[0].localeCompare(y.id.split('-t1-')[0])||t1key(x)-t1key(y));/* 4 Dec 17:15: dot's RELAY-489 (re-run by Claude; only routes that pass with an end-board check) */
 /* 4 Dec 15:40: the player sees dot's setup line instead (RELAY-485). */
+const SETUP={...BASE_SETUP,...RULE_SETUP};
 const quiet=list=>list.map(r=>({...r,skipped:SETUP[r.id]||null,devNote:r.skipped||null}));
 const lessonTitle=r=>{const n=(r.id.match(/-(\d+)$/)||[])[1];const t=r.title.replace(/^(?:Dojo|Lesson)\s*\d+:\s*/,'');return {...r,title:/^dojo-(int|adv)-/.test(r.id)&&n?'Lesson '+Number(n)+': '+t:r.title.replace(/^(?:Dojo|Lesson)\s*(\d+):\s*/,'Lesson $1: ')}};
 const OPP_NAME={toon:'Ink Riot',toonfriend:'Toons (2026)',blueeyes:'Azure Sovereign',kashtira:'Sealed Horizon',mikanko:'Borrowed Bosses',sky:'Zero Protocol',luna:'Moonlit Hunt',hero:'HERO',dtw:'Time Typhoon'};
 export const THEATRE_DECKS=[{deck:'branded',name:"Kevy's Branded Deck",short:'Branded',routes:BRANDED_ROUTES,pending:2,pendingText:'2 more Branded combos are written but not shown yet: Aluber + Cartesia (being re-sequenced so Cartesia comes after the Chain) and Ghost Mourner + Albaz (written for the old list; Ghost Mourner is now in your Side Deck).'},
  {deck:'branded',name:'Dojo: beginner lessons (watch first)',short:'Dojo beginner',routes:quiet(DOJO_ROUTES).map(lessonTitle),note:'Lessons 1-10 of the beginner course, played on the real field. Watch one before you try the lesson.'},
  {deck:'branded',name:'Dojo: intermediate and advanced (watch first)',short:'Dojo 11-30',routes:quiet([...DOJO_MORE,...DOJO_489].sort((x,y)=>Number(x.id.match(/(\d+)$/)?.[1]||0)-Number(y.id.match(/(\d+)$/)?.[1]||0))).map(lessonTitle),note:'Lessons 11-30, played on the real field.'},
+ {deck:'branded',name:'Rules on the field',short:'Rules demos',routes:quiet(RULE_ROUTES),note:'Watch how a rule changes the next play.'},
  {deck:'branded',name:'Practice answers',short:'Practice',hidden:true,routes:quiet(PRACTICE_ROUTES)},
  {deck:'branded',name:'Practice drills',short:'Drills',hidden:true,routes:quiet(X477_ROUTES)},
  {deck:'branded',name:'Practice answers 2',short:'Practice 2',hidden:true,routes:quiet([...PRACTICE_489,...PRACTICE_49X])},
@@ -77,7 +79,7 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
  document.addEventListener('ddl-fx-busy',e=>{const v=!!e.detail;clearTimeout(busyTimer);if(v){if(!busy){busy=true;if(last&&lastX)state(lastX)}}else busyTimer=setTimeout(()=>{busy=false;if(last&&lastX)state(lastX)},350)});
  /* 3 Dec 19:00: "Why?" notes per step (ChatGPT dot, RELAY-466 Part C), all 10 routes (4 Dec: white-dragon = dot's White Dragon Why r2, RELAY-471). */
  /* 4 Dec 15:40: plus dot's Why notes for the 58 RELAY-482 routes (why-dot.json, same shape) */
- Promise.all(['./theatre/why-branded.json','./theatre/why-dot.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(js=>{WHY=Object.assign({},...js.map(j=>j?.routes||{}));if(lastX)state(lastX)}).catch(()=>{});
+ Promise.all(['./theatre/why-branded.json','./theatre/why-dot.json','./theatre/why-rules.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(js=>{WHY=Object.assign({},...js.map(j=>j?.routes||{}));if(lastX)state(lastX)}).catch(()=>{});
  bar.addEventListener('click',e=>{const b=e.target.closest?.('[data-th]');if(!b||!last)return;const t=last.theatre,v=theatreView(t,last.paused);
   if(b.dataset.th==='main'){if(busy&&(v.mode==='done'||v.mode==='end'))return;if(v.mode==='end'){rewind(0);return}$('#pause')?.click();return}
   if(b.dataset.th==='why'){whyOn=!whyOn;state(lastX);return}

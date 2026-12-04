@@ -1,0 +1,922 @@
+{
+  "source": "Authored by ChatGPT - pending Seto/team fact check",
+  "routes": {
+    "rule-ash-fusion": [
+      {
+        "why": "Aluber is your single Normal Summon here because it can find the Spell you need next."
+      },
+      {
+        "why": "The search is its own effect after Aluber’s successful summon."
+      },
+      {
+        "why": "Branded Fusion uses the named Albaz material and a separate DARK monster to make Lubellion."
+      },
+      {
+        "why": "Branded Fusion includes using monsters from the Deck. Ash can respond before the material choice, so the Fusion Spell never puts a monster on your field."
+      },
+      {
+        "why": "Nadir is an independent way to put a relevant Extra Deck monster in the Graveyard."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      },
+      {
+        "why": "This is the follow-up for sending Titaniklad earlier, not part of the effect that sent it."
+      },
+      {
+        "why": "Quem’s effect starts after the earlier action and sends its own card from the Deck."
+      }
+    ],
+    "rule-impermanence-hand": [
+      {
+        "why": "Aluber is your single Normal Summon here because it can find the Spell you need next."
+      },
+      {
+        "why": "The search is its own effect after Aluber’s successful summon."
+      },
+      {
+        "why": "The other player controls no cards, so they can use Imperm from hand to target Aluber. Your separate White Dragon still works."
+      },
+      {
+        "why": "White Dragon pays its hand effect by sending an Extra Deck monster to the Graveyard."
+      },
+      {
+        "why": "The summon trigger is separate and can supply the Tuner without using your Normal Summon."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      },
+      {
+        "why": "This is the follow-up for sending Titaniklad earlier, not part of the effect that sent it."
+      }
+    ],
+    "rule-droll-first-add": [
+      {
+        "why": "Banishing Mercourier here makes its own search available on a new Chain."
+      },
+      {
+        "why": "The first add happens before the next response window, so Droll cannot take that card back."
+      },
+      {
+        "why": "Use Droll after the first Deck-to-hand add. White Dragon stays in hand and can still Special Summon from the Deck through its separate effect."
+      },
+      {
+        "why": "White Dragon pays its hand effect by sending an Extra Deck monster to the Graveyard."
+      },
+      {
+        "why": "Use Droll after the first Deck-to-hand add. White Dragon stays in hand and can still Special Summon from the Deck through its separate effect."
+      },
+      {
+        "why": "Use the two Level 4 monsters, one a Tuner, for the Level 8 Synchro Summon."
+      },
+      {
+        "why": "This is the follow-up for sending Titaniklad earlier, not part of the effect that sent it."
+      },
+      {
+        "why": "Quem’s effect starts after the earlier action and sends its own card from the Deck."
+      }
+    ],
+    "rule-ogre-ongoing-trap": [
+      {
+        "why": "Maiden puts the Trap face-up and prepares its own revival from the Graveyard."
+      },
+      {
+        "why": "Ogre answers an effect from the already-face-up True Light. Destroying that Continuous Trap makes its pending effect fail."
+      },
+      {
+        "why": "Ogre answers an effect from the already-face-up True Light. Destroying that Continuous Trap makes its pending effect fail."
+      },
+      {
+        "why": "Veiler gives the opponent another way to produce a Dragon, so the Ogre hit was not a full turn stop."
+      },
+      {
+        "why": "Spirit with Eyes of Blue is a new Extra Deck summon and a bridge to the Dragon."
+      },
+      {
+        "why": "The Link leaves as part of its own effect so it can bring out Blue-Eyes."
+      },
+      {
+        "why": "The fallback Blue-Eyes summon still gives Maiden a legal Graveyard trigger."
+      },
+      {
+        "why": "The Tuner and Level 8 Dragon give the opponent an Extra Deck monster."
+      },
+      {
+        "why": "Their Set card remains a separate threat; clearing the monster does not clear the back row."
+      }
+    ],
+    "rule-belle-activation": [
+      {
+        "why": "Opening’s discard happens as it resolves, not when you activate it."
+      },
+      {
+        "why": "Load Rindbrumm in the Graveyard while putting White Dragon on the field."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "Ghost Belle negates the Rindbrumm activation. Neither card is moved by that negated effect, and Sage still searches."
+      }
+    ],
+    "rule-nibiru-five": [
+      {
+        "why": "The Normal Summon supplies a Tuner and counts if a later effect tracks summons."
+      },
+      {
+        "why": "Maiden puts the Trap face-up and prepares its own revival from the Graveyard."
+      },
+      {
+        "why": "Spirit with Eyes of Blue is a new Extra Deck summon and a bridge to the Dragon."
+      },
+      {
+        "why": "Mausoleum supplies a Blue-Eyes in the Graveyard for the Link to bring back."
+      },
+      {
+        "why": "Sage is number one; the Synchro is number five. Activate Nibiru in their Main Phase, then account for the Token and their remaining support."
+      },
+      {
+        "why": "This is Maiden’s own Graveyard effect after Blue-Eyes appears, not part of the Dragon’s summon."
+      },
+      {
+        "why": "Sage is number one; the Synchro is number five. Activate Nibiru in their Main Phase, then account for the Token and their remaining support."
+      },
+      {
+        "why": "True Light can Special Summon Blue-Eyes from the available place without a Normal Summon."
+      },
+      {
+        "why": "Aluber is your single Normal Summon here because it can find the Spell you need next."
+      },
+      {
+        "why": "Branded Fusion uses the named Albaz material and a separate DARK monster to make Lubellion."
+      },
+      {
+        "why": "Discard Branded in White to turn the unspent starter into Mirrorjade."
+      },
+      {
+        "why": "A large Token is still a monster you can banish instead of trying to beat in battle."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      }
+    ],
+    "rule-mourner-burn": [
+      {
+        "why": "Load Rindbrumm in the Graveyard while putting White Dragon on the field."
+      },
+      {
+        "why": "The summon trigger is separate and can supply the Tuner without using your Normal Summon."
+      },
+      {
+        "why": "Once Super Polymerization resolves, the earlier cards have to resolve with the board that remains."
+      },
+      {
+        "why": "Wait for the opponent’s face-up Special Summon to offer Mourner’s own trigger."
+      },
+      {
+        "why": "Tributing Ecclesia pays her Quick Effect’s cost to put original Albaz on the field."
+      },
+      {
+        "why": "Pay the discard to start Albaz’s effect; that card is already spent if Albaz is removed."
+      },
+      {
+        "why": "Their Ogre would remove Albaz first, so you need a faster way to use the marked monster."
+      },
+      {
+        "why": "Mourner marks a monster Special Summoned face-up. Its damage can apply when the marked monster is used as material and leaves the field that turn."
+      }
+    ],
+    "rule-fuwalos-sources": [
+      {
+        "why": "Normal Summoning Sage does not give Fuwalos a draw."
+      },
+      {
+        "why": "Use Fuwalos while your field is empty, before the first Extra Deck summon."
+      },
+      {
+        "why": "Spirit with Eyes of Blue is a new Extra Deck summon and a bridge to the Dragon."
+      },
+      {
+        "why": "Maiden puts the Trap face-up and prepares its own revival from the Graveyard."
+      },
+      {
+        "why": "Activating the Field Spell is not a summon and pays no draw."
+      },
+      {
+        "why": "The Link leaves as part of its own effect so it can bring out Blue-Eyes."
+      },
+      {
+        "why": "The two Extra Deck summons each give a draw. Blue-Eyes from hand and Maiden from the Graveyard do not."
+      },
+      {
+        "why": "The two Extra Deck summons each give a draw. Blue-Eyes from hand and Maiden from the Graveyard do not."
+      }
+    ],
+    "rule-white-cost-trigger": [
+      {
+        "why": "White Dragon pays its hand effect by sending an Extra Deck monster to the Graveyard."
+      },
+      {
+        "why": "The summon trigger is separate and can supply the Tuner without using your Normal Summon."
+      },
+      {
+        "why": "Sending Titaniklad pays the hand effect. Ash can stop the later Deck summon without undoing that cost or White Dragon’s earlier arrival."
+      },
+      {
+        "why": "Your drawn Ecclesia is still available even though the earlier Deck summon was stopped."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      },
+      {
+        "why": "This is the follow-up for sending Titaniklad earlier, not part of the effect that sent it."
+      }
+    ],
+    "rule-albaz-leaves": [
+      {
+        "why": "Incredible Ecclesia gives you access to a different summon option later in a Main Phase."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      },
+      {
+        "why": "Tributing Ecclesia pays her Quick Effect’s cost to put original Albaz on the field."
+      },
+      {
+        "why": "The discard is paid as Albaz’s effect is activated, before the opponent can respond."
+      },
+      {
+        "why": "Original Albaz must be part of its own Fusion. When Ogre destroys it first, having another monster on the field does not save that effect."
+      },
+      {
+        "why": "After losing Albaz, turn the Set Spell into useful removal and an End Phase follow-up."
+      },
+      {
+        "why": "An End Phase effect gives back a follow-up without spending another card from hand."
+      }
+    ],
+    "rule-cartesia-hand": [
+      {
+        "why": "Keep original Albaz in the Graveyard so Cartesia’s hand effect becomes available."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      },
+      {
+        "why": "With original Albaz in the Graveyard, use Cartesia’s hand Ignition Effect in an open Main Phase. It does not spend your Normal Summon."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      }
+    ],
+    "rule-incredible-quick": [
+      {
+        "why": "White Dragon puts its own body on the field while sending a relevant Extra Deck card as cost."
+      },
+      {
+        "why": "The follow-up trigger brings out Ecclesia for the opponent’s Main Phase."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "In either Main Phase, Tribute Incredible Ecclesia to summon original Albaz. His own optional summon effect is a separate choice."
+      }
+    ],
+    "rule-dogmatika-search": [
+      {
+        "why": "Normal Summoning Dogmatika Ecclesia opens her optional Dogmatika search."
+      },
+      {
+        "why": "The Fallen & The Virtuous counts as a Dogmatika card even though its printed name does not say Dogmatika."
+      },
+      {
+        "why": "The Fallen & The Virtuous counts as a Dogmatika card even though its printed name does not say Dogmatika."
+      }
+    ],
+    "rule-quem-trigger": [
+      {
+        "why": "White Dragon pays its hand effect by sending an Extra Deck monster to the Graveyard."
+      },
+      {
+        "why": "The summon trigger is separate and can supply the Tuner without using your Normal Summon."
+      },
+      {
+        "why": "Use the two Level 4 monsters, one a Tuner, for the Level 8 Synchro Summon."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      },
+      {
+        "why": "Titaniklad puts Dogmatika Ecclesia in hand for later without spending a summon now."
+      },
+      {
+        "why": "The earlier Fusion reaching the Graveyard makes this separate End Phase option useful."
+      },
+      {
+        "why": "Let the opponent show the effect or body that your answer actually needs to address."
+      },
+      {
+        "why": "Dark Dragon brings Quem out in a resolving Chain. Quem waits for a new Chain before sending White Dragon from the Deck."
+      },
+      {
+        "why": "This is a separate removal window; Quem has already resolved its send."
+      },
+      {
+        "why": "Dogma was sent earlier as a cost and now supplies a fresh Set answer."
+      }
+    ],
+    "rule-kitt-bottom": [
+      {
+        "why": "Kitt uses its summon effect to access your Fusion line."
+      },
+      {
+        "why": "Kitt can find Branded Fusion, but the search also requires putting one card from hand on the bottom of the Deck. Use the spare Fuwalos."
+      },
+      {
+        "why": "Branded Fusion uses the named Albaz material and a separate DARK monster to make Lubellion."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      }
+    ],
+    "rule-lubellion-discard": [
+      {
+        "why": "Branded Fusion uses the named Albaz material and a separate DARK monster to make Lubellion."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      },
+      {
+        "why": "The discard happens when you activate Lubellion. The return of the used Fusion Materials happens later, when its effect resolves."
+      }
+    ],
+    "rule-mirrorjade-no-target": [
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "Incredible Ecclesia gives you access to a different summon option later in a Main Phase."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "This builds the opposing board with the named materials so you can answer the correct monster."
+      },
+      {
+        "why": "This builds the opposing board with the named materials so you can answer the correct monster."
+      },
+      {
+        "why": "This builds the opposing board with the named materials so you can answer the correct monster."
+      },
+      {
+        "why": "This builds the opposing board with the named materials so you can answer the correct monster."
+      },
+      {
+        "why": "Aluber is your single Normal Summon here because it can find the Spell you need next."
+      },
+      {
+        "why": "Read the zone for this effect: Cartesia can use its own effect from hand when Albaz is available."
+      },
+      {
+        "why": "Send White Dragon and a different Aluber to develop the removal monster."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      },
+      {
+        "why": "Dogma can be targeted, but its protection with Ecclesia in the Graveyard makes the destruction fail."
+      },
+      {
+        "why": "Leo Dancer resists targeting and destruction. Mirrorjade does neither: it chooses a monster to banish at resolution."
+      },
+      {
+        "why": "With the Monster Zones clear, the remaining attackers can deal damage directly."
+      }
+    ],
+    "rule-granguignol-ash": [
+      {
+        "why": "White Dragon pays its hand effect by sending an Extra Deck monster to the Graveyard."
+      },
+      {
+        "why": "The summon trigger is separate and can supply the Tuner without using your Normal Summon."
+      },
+      {
+        "why": "Use the two Level 4 monsters, one a Tuner, for the Level 8 Synchro Summon."
+      },
+      {
+        "why": "After the Synchro Summon, its separate search can add the eligible Cartesia."
+      },
+      {
+        "why": "Read the zone for this effect: Cartesia can use its own effect from hand when Albaz is available."
+      },
+      {
+        "why": "Read the zone for this effect: Cartesia can use its own effect from hand when Albaz is available."
+      },
+      {
+        "why": "Granguignol is already on the field when its send effect activates. Ash can stop that effect because it includes sending from the Main Deck."
+      },
+      {
+        "why": "Granguignol is already on the field when its send effect activates. Ash can stop that effect because it includes sending from the Main Deck."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      },
+      {
+        "why": "This is the follow-up for sending Titaniklad earlier, not part of the effect that sent it."
+      },
+      {
+        "why": "Quem’s effect starts after the earlier action and sends its own card from the Deck."
+      },
+      {
+        "why": "The earlier Fusion reaching the Graveyard makes this separate End Phase option useful."
+      }
+    ],
+    "rule-rindbrumm-target": [
+      {
+        "why": "Opening’s discard happens as it resolves, not when you activate it."
+      },
+      {
+        "why": "Load Rindbrumm in the Graveyard while putting White Dragon on the field."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "Rindbrumm targets original Albaz in the Graveyard as Chain Link 2. It does not banish either card as an activation cost."
+      }
+    ],
+    "rule-titaniklad-end": [
+      {
+        "why": "White Dragon pays its hand effect by sending an Extra Deck monster to the Graveyard."
+      },
+      {
+        "why": "The summon trigger is separate and can supply the Tuner without using your Normal Summon."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      },
+      {
+        "why": "Titaniklad sent from the Extra Deck can use its End Phase effect without being Fusion Summoned first. Here, add original Albaz instead of summoning it."
+      }
+    ],
+    "rule-dark-dragon-returns": [
+      {
+        "why": "White Dragon pays its hand effect by sending an Extra Deck monster to the Graveyard."
+      },
+      {
+        "why": "The summon trigger is separate and can supply the Tuner without using your Normal Summon."
+      },
+      {
+        "why": "Use the two Level 4 monsters, one a Tuner, for the Level 8 Synchro Summon."
+      },
+      {
+        "why": "Adding the other White Dragon leaves the original copy available to Dark Dragon."
+      },
+      {
+        "why": "The earlier Fusion reaching the Graveyard makes this separate End Phase option useful."
+      },
+      {
+        "why": "Dark Dragon can respond to the opponent by banishing itself and bringing back an eligible monster. It returns in the End Phase."
+      },
+      {
+        "why": "The discard is paid as Albaz’s effect is activated, before the opponent can respond."
+      },
+      {
+        "why": "Sage is a LIGHT Spellcaster, so original Albaz can use it to make Sanctifire."
+      },
+      {
+        "why": "Dark Dragon can respond to the opponent by banishing itself and bringing back an eligible monster. It returns in the End Phase."
+      }
+    ],
+    "rule-alba-set-material": [
+      {
+        "why": "The first effect of the Continuous Spell is its add, not the later monster summon."
+      },
+      {
+        "why": "Maiden puts the Trap face-up and prepares its own revival from the Graveyard."
+      },
+      {
+        "why": "The already-face-up Spell has a separate effect to put a Normal Monster on the field."
+      },
+      {
+        "why": "This is Maiden’s own Graveyard effect after Blue-Eyes appears, not part of the Dragon’s summon."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "The Normal Set allows the separate summon procedure without starting Albaz’s own trigger."
+      },
+      {
+        "why": "The printed alternate summon uses your Set Albaz and both of their face-up Dragons without activating Albaz’s effect."
+      }
+    ],
+    "rule-champions-search": [
+      {
+        "why": "White Dragon pays its hand effect by sending an Extra Deck monster to the Graveyard."
+      },
+      {
+        "why": "The summon trigger is separate and can supply the Tuner without using your Normal Summon."
+      },
+      {
+        "why": "Use the two Level 4 monsters, one a Tuner, for the Level 8 Synchro Summon."
+      },
+      {
+        "why": "After the Level 8 Synchro Summon, use its separate effect to add Cartesia. The search is not part of the summon itself."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      }
+    ],
+    "rule-fv-macro-cost": [
+      {
+        "why": "Birth is the face-up follow-up you want to remove once your Graveyard cost is legal."
+      },
+      {
+        "why": "Their Set card remains a separate threat; clearing the monster does not clear the back row."
+      },
+      {
+        "why": "Let the replacement effect apply so you can see why a Graveyard cost is blocked."
+      },
+      {
+        "why": "Cosmic Cyclone pays Life Points to banish the support rather than destroy it."
+      },
+      {
+        "why": "While Macro Cosmos applies, you cannot pay the destruction mode’s send-to-Graveyard cost. Banish Macro first, then send Titaniklad."
+      }
+    ],
+    "rule-fusion-white": [
+      {
+        "why": "White Dragon counts as Fallen of Albaz in the Deck. Choose it for the named material and use a second DARK monster for Lubellion."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      }
+    ],
+    "rule-super-poly-after": [
+      {
+        "why": "The Field Spell is the relevant support to read before choosing a monster answer."
+      },
+      {
+        "why": "This Normal Summon establishes a bridge to a Toon monster or its support."
+      },
+      {
+        "why": "Black Stone pays its Tribute before it Special Summons the Dragon from Deck."
+      },
+      {
+        "why": "Dark Magician remains a Toon after Red-Eyes is used, so Briefcase can still respond to the later summon."
+      },
+      {
+        "why": "Track which trap is Set and what condition makes that particular response available."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "The original Albaz is the printed material and has a separate optional summon effect."
+      },
+      {
+        "why": "Once Super Polymerization resolves, the earlier cards have to resolve with the board that remains."
+      },
+      {
+        "why": "Nothing can respond to the Spell’s activation. Toon Briefcase can still start a new Chain after Alba-Lenatus is summoned."
+      }
+    ],
+    "rule-opening-retains-cost": [
+      {
+        "why": "Opening can give you access to a starter without spending the Normal Summon."
+      },
+      {
+        "why": "Opening does not discard as a cost. Because Ash stops its effect, the discarded-card choice never happens and the planned card stays available."
+      },
+      {
+        "why": "Aluber is your single Normal Summon here because it can find the Spell you need next."
+      },
+      {
+        "why": "The search is its own effect after Aluber’s successful summon."
+      },
+      {
+        "why": "Branded Fusion uses the named Albaz material and a separate DARK monster to make Lubellion."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      }
+    ],
+    "rule-nadir-lock": [
+      {
+        "why": "Nadir is an independent way to put a relevant Extra Deck monster in the Graveyard."
+      },
+      {
+        "why": "Nadir’s restriction applies after the effect resolves. When Ash negates that effect, you can still use Branded Fusion in this turn."
+      },
+      {
+        "why": "Aluber is your single Normal Summon here because it can find the Spell you need next."
+      },
+      {
+        "why": "The search is its own effect after Aluber’s successful summon."
+      },
+      {
+        "why": "Nadir’s restriction applies after the effect resolves. When Ash negates that effect, you can still use Branded Fusion in this turn."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      },
+      {
+        "why": "A Set Quick-Play is ready to answer a play on a later turn."
+      }
+    ],
+    "rule-cyclone-banish": [
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "Pay 1,000 LP to banish Toon Kingdom rather than destroy it. Bookmark’s replacement applies to destruction, not banishment."
+      }
+    ],
+    "rule-toon-kingdom": [
+      {
+        "why": "The Field Spell is the relevant support to read before choosing a monster answer."
+      },
+      {
+        "why": "Branded Fusion uses the named Albaz material and a separate DARK monster to make Lubellion."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      },
+      {
+        "why": "Toon Kingdom protects its Toon from targeting and destruction. Mirrorjade chooses at resolution and banishes, so Kingdom does not stop it."
+      }
+    ],
+    "rule-perfect-world-dodge": [
+      {
+        "why": "The Field Spell is the relevant support to read before choosing a monster answer."
+      },
+      {
+        "why": "This Normal Summon establishes a bridge to a Toon monster or its support."
+      },
+      {
+        "why": "Black Stone pays its Tribute before it Special Summons the Dragon from Deck."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "The Toon temporarily leaves as the effect is about to resolve. It comes straight back afterward; the dodge is not a new Chain Link."
+      },
+      {
+        "why": "The Toon temporarily leaves as the effect is about to resolve. It comes straight back afterward; the dodge is not a new Chain Link."
+      }
+    ],
+    "rule-toon-terror": [
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "The Field Spell is the relevant support to read before choosing a monster answer."
+      },
+      {
+        "why": "This Normal Summon establishes a bridge to a Toon monster or its support."
+      },
+      {
+        "why": "Track which trap is Set and what condition makes that particular response available."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "A Toon and Toon World make Terror live. It negates Aluber’s activation, so the Fusion Spell you already hold is the backup."
+      },
+      {
+        "why": "Branded Fusion uses the named Albaz material and a separate DARK monster to make Lubellion."
+      },
+      {
+        "why": "Keep the Fusion payoff even though Terror removed the starter that tried to search."
+      }
+    ],
+    "rule-toon-briefcase": [
+      {
+        "why": "The Field Spell is the relevant support to read before choosing a monster answer."
+      },
+      {
+        "why": "Let the opponent show the effect or body that your answer actually needs to address."
+      },
+      {
+        "why": "Soldier is a Warrior with 3,000 ATK, so it can be used for Titaniklad later."
+      },
+      {
+        "why": "Track which trap is Set and what condition makes that particular response available."
+      },
+      {
+        "why": "Track which trap is Set and what condition makes that particular response available."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "The first Cyclone gives Terror a real threat to negate; its Life Point cost stays paid."
+      },
+      {
+        "why": "The second Cyclone removes World now that Terror is spent."
+      },
+      {
+        "why": "The original Albaz is the printed material and has a separate optional summon effect."
+      },
+      {
+        "why": "Briefcase answers Albaz’s Normal Summon. Super Polymerization uses that Albaz before it resolves, and the new Titaniklad is not the original summon."
+      }
+    ],
+    "rule-unicorn-facedown": [
+      {
+        "why": "Unicorn can Special Summon itself because its controller has no monsters."
+      },
+      {
+        "why": "The first search is separate from Unicorn’s face-down Extra Deck banish."
+      },
+      {
+        "why": "After you use Ash, Unicorn can use its own trigger on a new Chain to banish an Extra Deck monster face-down."
+      },
+      {
+        "why": "After you use Ash, Unicorn can use its own trigger on a new Chain to banish an Extra Deck monster face-down."
+      },
+      {
+        "why": "Riseheart enters the field before using its separate effect that pays a banish cost."
+      },
+      {
+        "why": "Riseheart has its own banish action, distinct from Unicorn taking a card from the Extra Deck."
+      },
+      {
+        "why": "The two Level 7 monsters become materials under the Xyz Monster instead of going straight to the Graveyard."
+      },
+      {
+        "why": "Their Set card remains a separate threat; clearing the monster does not clear the back row."
+      },
+      {
+        "why": "Their Set card remains a separate threat; clearing the monster does not clear the back row."
+      }
+    ],
+    "rule-big-bang-material": [
+      {
+        "why": "Unicorn can Special Summon itself because its controller has no monsters."
+      },
+      {
+        "why": "The first search is separate from Unicorn’s face-down Extra Deck banish."
+      },
+      {
+        "why": "Theosis commits to a face-up Kashtira before the new monster arrives from Deck."
+      },
+      {
+        "why": "Fenrir can find the follow-up before it is used as Xyz Material."
+      },
+      {
+        "why": "The two Level 7 monsters become materials under the Xyz Monster instead of going straight to the Graveyard."
+      },
+      {
+        "why": "Riseheart enters the field before using its separate effect that pays a banish cost."
+      },
+      {
+        "why": "Pay Riseheart’s cost first; the banished Big Bang gets its own opportunity on the next Chain."
+      },
+      {
+        "why": "Riseheart banishes Big Bang, which takes an attached Fenrir from Shangri-Ira and Special Summons it after returning it to hand."
+      },
+      {
+        "why": "Fenrir is now a separate monster on the field, not a card attached to Shangri-Ira."
+      }
+    ],
+    "rule-fenrir-resolves": [
+      {
+        "why": "Aluber is your single Normal Summon here because it can find the Spell you need next."
+      },
+      {
+        "why": "Branded Fusion uses the named Albaz material and a separate DARK monster to make Lubellion."
+      },
+      {
+        "why": "The discard pays Lubellion’s cost; recycling the materials later makes Mirrorjade."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "Mirrorjade removes Fenrir before the search resolves. Fenrir’s already-activated search still applies, but the monster is no longer there."
+      }
+    ],
+    "rule-shangri-unlock": [
+      {
+        "why": "Unicorn can Special Summon itself because its controller has no monsters."
+      },
+      {
+        "why": "The first search is separate from Unicorn’s face-down Extra Deck banish."
+      },
+      {
+        "why": "Theosis commits to a face-up Kashtira before the new monster arrives from Deck."
+      },
+      {
+        "why": "Fenrir can find the follow-up before it is used as Xyz Material."
+      },
+      {
+        "why": "The two Level 7 monsters become materials under the Xyz Monster instead of going straight to the Graveyard."
+      },
+      {
+        "why": "Riseheart enters the field before using its separate effect that pays a banish cost."
+      },
+      {
+        "why": "Pay Riseheart’s cost first; the banished Big Bang gets its own opportunity on the next Chain."
+      },
+      {
+        "why": "Track the exact zone affected by Shangri-Ira rather than treating the entire field as unusable."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "Stop the Deck summon before it can add another threat."
+      },
+      {
+        "why": "Negating Fenrir first makes it safer to activate another monster’s effect."
+      },
+      {
+        "why": "The original Albaz is the printed material and has a separate optional summon effect."
+      },
+      {
+        "why": "Shangri-Ira locks M3 while it stays face-up. Use it as Mirrorjade material, then summon White Dragon into that same zone."
+      },
+      {
+        "why": "Remove the separate Fenrir threat before using the zone that Shangri-Ira had locked."
+      },
+      {
+        "why": "Shangri-Ira locks M3 while it stays face-up. Use it as Mirrorjade material, then summon White Dragon into that same zone."
+      }
+    ],
+    "rule-true-light-wipe": [
+      {
+        "why": "Maiden places the Trap face-up so it can support Blue-Eyes and later trigger if destroyed."
+      },
+      {
+        "why": "True Light can Special Summon Blue-Eyes from the available place without a Normal Summon."
+      },
+      {
+        "why": "Move into the next window with the cards you deliberately kept available."
+      },
+      {
+        "why": "Once face-up True Light reaches the Graveyard from the Spell & Trap Zone, its effect destroys its controller’s monsters."
+      }
+    ],
+    "rule-sage-backup": [
+      {
+        "why": "The Normal Summon gets Sage onto the field before its optional search is checked."
+      },
+      {
+        "why": "Ash stops Sage from adding Maiden, but Sage can still become a Link Material and a separate Tuner can carry the Synchro line."
+      },
+      {
+        "why": "Ash stops Sage from adding Maiden, but Sage can still become a Link Material and a separate Tuner can carry the Synchro line."
+      },
+      {
+        "why": "Mausoleum gives them access to a replacement Tuner even after the original search failed."
+      },
+      {
+        "why": "The held Veiler fills the Tuner role the rejected search would have supplied."
+      },
+      {
+        "why": "Mausoleum supplies a Blue-Eyes in the Graveyard for the Link to bring back."
+      },
+      {
+        "why": "The Link leaves as part of its own effect so it can bring out Blue-Eyes."
+      },
+      {
+        "why": "The Tuner and Level 8 Dragon give the opponent an Extra Deck monster."
+      },
+      {
+        "why": "Their Set card remains a separate threat; clearing the monster does not clear the back row."
+      }
+    ],
+    "rule-lordly-lode-droll": [
+      {
+        "why": "The first effect of the Continuous Spell is its add, not the later monster summon."
+      },
+      {
+        "why": "Droll applies after Lode’s search. The already-face-up Spell can still Special Summon a Normal Monster separately."
+      },
+      {
+        "why": "Droll applies after Lode’s search. The already-face-up Spell can still Special Summon a Normal Monster separately."
+      },
+      {
+        "why": "Even with searching blocked, Sage can still be Normal Summoned as a Tuner."
+      },
+      {
+        "why": "The Tuner and Level 8 Dragon give the opponent an Extra Deck monster."
+      },
+      {
+        "why": "Setting those cards does not add them to hand and is still legal under Droll."
+      }
+    ]
+  }
+}

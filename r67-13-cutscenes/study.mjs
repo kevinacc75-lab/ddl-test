@@ -9,7 +9,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 // v10 combo scroll > Combo Theatre route (same line, same hand idea). Theatre-only routes are listed after these.
 export const WATCH={'c-aluber':'one-card-aluber','c-opening':'opening-quem','c-white':'white-dragon','c-sarc':'gold-sarc','c-spirits':'high-spirits','c-albaz2':'albaz-eats','c-ecclesia':'ecclesia-albaz'};
 const ROLE_ORDER=['starter','core','extender','fusion','interrupt','engine','removal','handtrap'];
-const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['synergy','Synergy'],['traps','Vs hand traps'],['costs','Discard for costs'],['side','Side & matchups'],['rules','Rules'],['tips','Tips'],['quiz','Quiz'],['play','Play around'],['practice','Practice'],['path','7-day path'],['glossary','Glossary']];/* 4 Dec 18:45: dot's 100-term novice glossary (RELAY-491 E) */
+const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['synergy','Synergy'],['traps','Vs hand traps'],['costs','Discard for costs'],['side','Side & matchups'],['rules','Rules'],['tips','Tips'],['quiz','Quiz'],['odds','Opening odds'],['play','Play around'],['practice','Practice'],['path','7-day path'],['glossary','Glossary']];/* 4 Dec 18:45: dot's 100-term novice glossary (RELAY-491 E) */
 // 3 Dec 19:00: Play around (88), Practice (hand trainer r2 60, puzzles 40, board breakers 18, choke points r3 60, mistakes 40) and the
 // 7-day path = ChatGPT dot's RELAY-464/465/466 files, merged into study/practice.json. Pending Seto/team fact check.
 /* 4 Dec (Seto playtest): the player sees one plain credit line, not the build provenance (that stays in the JSON files). */
@@ -50,12 +50,12 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
 <aside class="st-sheet" id="st-sheet" hidden aria-modal="false" aria-label="Card notes"></aside>`;
  document.body.append(dlg);
  const $=s=>dlg.querySelector(s),body=$('#st-body'),sheet=$('#st-sheet');
- let gloss=null,prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='deck',role='all',mu='toon',turn='first',names={},qi=0,answers=[];
+ let rulesDemos=null,openingOdds=null,gloss=null,prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='deck',role='all',mu='toon',turn='first',names={},qi=0,answers=[];
  const full=c=>data?.img.full[c]||`art/${c}.jpg`,crop=c=>data?.img.art[c]||full(c);const fc=c=>data?.img.art[c]?'':' st-fc';/* no HD crop: show the full card's artwork box */
  const nm=c=>names[c]||String(c);
  async function ensure(){if(loading)return loading;loading=(async()=>{data=await fetchJson('study/branded.json');
    if(!data){body.innerHTML='<p class="st-empty">The study notes did not load. Check the connection and open Study again.</p>';loading=null;return}
-   notes=await fetchJson('study/notes.json');ext=await fetchJson('study/extra.json');prac=await fetchJson('study/practice.json');gloss=await fetchJson('study/glossary.json');
+   notes=await fetchJson('study/notes.json');ext=await fetchJson('study/extra.json');prac=await fetchJson('study/practice.json');gloss=await fetchJson('study/glossary.json');openingOdds=await fetchJson('study/opening-odds.json');rulesDemos=await fetchJson('study/rules-demos.json');
    for(const c of [...data.main,...data.extra])names[c.code]=c.name;
    const lib=await fetchJson('deck-cards.json');const cards=lib?.cards||{};for(const [c,_] of SIDE_CARDS)names[c]=cards[c]?.name||data.sideNotesV10?.[c]?.name||names[c]||String(c);
    for(const [k,v] of Object.entries(cards))names[k]??=v?.name;
@@ -190,7 +190,7 @@ ${CREDIT}`}
  const noNotes='<p class="st-empty">These notes did not load. Check the connection and open Study again.</p>';
  /* notes.json html is pre-escaped at build time (see header note) */
  function notesTab(k,intro){const n=notes?.[k];if(!n)return noNotes;
-  return `<p class="st-lead">${intro}</p><p class="st-scope">${n.lead}</p><div class="st-md">${n.html}</div>${CREDIT}`}
+  return `<p class="st-lead">${intro}</p><p class="st-scope">${n.lead}</p><div class="st-md">${n.html}</div>${k==='rules'&&rulesDemos?.routes?.length?`<section class="st-plan"><h3>Watch a rule on the field</h3><ul>${rulesDemos.routes.map(r=>`<li><button type="button" class="st-link" data-watch="${esc(r.id)}">▶ ${esc(r.title)}</button><p>${esc(r.lesson)}</p></li>`).join('')}</ul></section>`:''}${CREDIT}`}
  function quizTab(){const Q=notes?.quiz;if(!Q?.length)return noNotes;const q=Q[qi],a=answers[qi],sc=quizScore(Q,answers);
   const letter=i=>String.fromCharCode(65+i);
   return `<p class="st-lead">${Q.length} short scenarios from your own deck. Pick the best play; you'll see why each answer is right or wrong.</p>
@@ -201,8 +201,15 @@ ${CREDIT}`}
 ${a!=null?`<p class="st-qres ${a===q.best?'ok':'no'}">${a===q.best?'Right!':'Not quite.'} Best: ${letter(q.best)}. ${esc(q.why)}</p>${q.src?.length?`<p class="muted small">Sources: ${q.src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`).join(' · ')}</p>`:''}`:''}
 <div class="st-qnav"><button type="button" data-qstep="-1" ${qi===0?'disabled':''}>‹ Back</button>${sc.done===Q.length?'<button type="button" data-qreset>Start again</button>':''}<button type="button" class="st-watch" data-qstep="1" ${qi===Q.length-1?'disabled':''}>Next ›</button></div></section>
 ${CREDIT}`}
+ function oddsTab(){const d=openingOdds;if(!d?.rows?.length)return noNotes;
+  const games=d.rows.filter(r=>r.list==='game1');
+  const side=d.rows.filter(r=>r.list==='postSide'&&r.matchesPlanDirection);
+  const pct=(r,k)=>Number(r.percent[k]).toFixed(1)+'%';
+  const row=r=>`<li><b>${esc(r.list==='game1'?'Game 1':OPP[r.vs]+' after siding')} · ${r.handCards===5?'Opening five':'Six cards after first draw'}</b><br>Core starter ${pct(r,'coreStarter')}; no main combo start ${pct(r,'engineLineBrick')}; at least one hand trap ${pct(r,'handTrap')}.</li>`;
+  return `<p class="st-lead">How often Branded opens a starter or an answer.</p><p class="st-scope">${esc(d.sampleDefinition)} Counts describe this list, not guaranteed plays.</p>
+<section class="st-plan"><h3>Game 1</h3><ul>${games.map(row).join('')}</ul><h3>After siding</h3><ul>${side.map(row).join('')}</ul><p><b>What counts:</b> ${esc(d.brickDefinition)}</p><ul>${d.takeaways.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`;}
  function render(){if(!data)return;dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
-  body.innerHTML=tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='glossary'?glossTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():sideTab()}
+  body.innerHTML=tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='glossary'?glossTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():tab==='odds'?oddsTab():sideTab()}
  function openSheet(code){const m=data.main.find(x=>x.code===code),x=data.extra.find(y=>y.code===code),s=data.sideNotesV10?.[code];
   const side=SIDE_CARDS.find(([c])=>c===code);
   let h=`<button type="button" class="st-sclose" data-sheet-close aria-label="Close card notes">×</button><div class="st-sgrid"><img src="${esc(full(code))}" alt="${esc(nm(code))}" loading="lazy"><div>`;

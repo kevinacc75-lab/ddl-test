@@ -1,3 +1,4 @@
+import {THEATRE_DECKS} from '../theatre-ui.mjs';
 // r53 Learning mode v1 (Claude, 13 Nov 2026). Kevy 13 Nov: "I want to invest in this" (13:18), "an original sphinx cat
 // as our mascot" with "a speech bubble" (13:24), "all the visual cues and sound fx ... immersive and vibrant and guided"
 // (13:29), "a fail safe that it will admit it needs to fact check" (13:33), the anime Guide (14:35).
@@ -63,6 +64,7 @@ export function installLearn(root=document){
  const el=document.createElement('section');el.id='learn';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Learn');document.body.append(el);
  const btn=document.createElement('button');btn.id='learn-open';btn.type='button';btn.className='learn-open';btn.innerHTML='<span aria-hidden="true">✦</span> Learn';
  {const anchor=root.querySelector('header.topbar #sound');if(anchor)anchor.before(btn);else document.body.append(btn)}
+ let dojoData=null,dojoWait=null,dojoError=false;
  let view='home',lesson=null,beat=0,branch=null,lastFocus=null,toastT=0,waitingLib=false;
  let textOpen=!(typeof matchMedia==='function'&&matchMedia('(max-width:480px)').matches);/* phone: card text starts folded; the reader's open/close choice is kept */
  const beatsOf=l=>isCP(l)?cpBeats(l,branch):l.beats;
@@ -74,7 +76,7 @@ export function installLearn(root=document){
 <div class="lr-hero" style="--tutor-accent:${T.accent}"><div class="lr-hero-art"><img class="lr-hero-card" src="${esc(T.cardArt)}" alt="" loading="lazy"><div class="lr-guide lr-guide-big">${guideSVG('proud')}</div></div><div><span class="lr-eyebrow">YOUR TUTOR</span><h2>Learn with ${esc(guideName())}</h2><p>Rulings and combos, one step at a time.</p></div></div>
 <div class="lr-sec"><span class="lr-eyebrow">CHOOSE YOUR TUTOR</span><span>Same lessons, your pick</span></div>
 <div class="lr-tutors" role="group" aria-label="Choose your tutor">${TUTORS.map(t=>`<button type="button" data-tutor="${t.id}" aria-pressed="${t.id===T.id}" aria-label="${esc(t.name)}" style="--tutor-accent:${t.accent}"><span class="lr-tcard" style="background-image:url('${esc(t.cardArt)}')"></span><span class="lr-tmini">${guideSVG(t.id===T.id?'legal':'neutral',{tutor:t.id,motion:t.id===T.id})}</span><b>${esc(t.shortName)}</b><small>${esc(t.theme)}</small></button>`).join('')}</div>
-<div class="lr-modes"><button type="button" class="lr-mode gold" data-act="list">Ruling Desk<small>Short, paced lessons</small></button><button type="button" class="lr-mode teal" data-act="guided">Guided Duel<small>${prefs.coach?'Coach on · ':''}Play our AI with ${esc(guideName())} explaining</small></button><button type="button" class="lr-mode rose" data-act="cplist">Choke Point Lab<small>Study a scripted response window. Choose, then compare.</small></button></div>
+<div class="lr-modes"><button type="button" class="lr-mode teal" data-act="dojo">Branded Dojo<small>Follow the 30-lesson course</small></button><button type="button" class="lr-mode gold" data-act="list">Ruling Desk<small>Short, paced lessons</small></button><button type="button" class="lr-mode teal" data-act="guided">Guided Duel<small>${prefs.coach?'Coach on · ':''}Play our AI with ${esc(guideName())} explaining</small></button><button type="button" class="lr-mode rose" data-act="cplist">Choke Point Lab<small>Study a scripted response window. Choose, then compare.</small></button></div>
 <div class="lr-sec"><span class="lr-eyebrow">RULING DESK LESSONS</span><span>${LESSONS.filter(l=>prefs.progress[l.id]?.done).length} of ${LESSONS.length} done</span></div>
 <ol class="lr-list">${LESSONS.map((l,i)=>{const p=prefs.progress[l.id];return `<li><button type="button" data-lesson="${i}" class="${p?.done?'done':''}"><span class="lr-num">${p?.done?'✓':i+1}</span><span><b>${esc(l.title)}</b><small>${esc(l.level)} · ${esc(l.decks)} · ${l.minutes} min · ${p?.done?'done':p?'continue':'new'}</small></span></button></li>`}).join('')}</ol>
 <div class="lr-sec" id="lr-cp"><span class="lr-eyebrow">CHOKE POINT LAB</span><span>${CHOKEPOINTS.filter(l=>prefs.progress[l.id]?.done).length} of ${CHOKEPOINTS.length} done</span></div>
@@ -97,7 +99,7 @@ export function installLearn(root=document){
  function wireJump(){if(jumpWired)return;jumpWired=true;el.addEventListener('scroll',()=>{if(view==='play')requestAnimationFrame(syncJump)},{capture:true,passive:true});addEventListener('resize',()=>{if(view==='play'&&!el.hidden)syncJump()});
   if(typeof ResizeObserver==='function')jumpRO=new ResizeObserver(()=>{if(view==='play'&&!el.hidden)syncJump()})}
  let jumpRO=null;function watchJump(){if(!jumpRO)return;jumpRO.disconnect();jumpRO.observe(el);const w=el.querySelector('.lr-workspace');if(w)jumpRO.observe(w)}
- function player(){const l=ALL[lesson],seq=beatsOf(l),b=seq[beat],choosing=!!(b.choice&&!branch),last=!choosing&&beat===seq.length-1,cp=isCP(l),srcLed=(b.tags||[]).includes('SOURCE-LED');
+ function player(){const l=ALL[lesson],seq=beatsOf(l),b=seq[beat],choosing=!!(b.choice&&!branch),last=!choosing&&beat===seq.length-1,cp=isCP(l),srcLed=(b.tags||[]).some(t=>t==='SOURCE-LED'||t==='CARD TEXT');/* 4 Dec: dot renamed the player tag */
   return `<div class="lr-screen lr-play" data-studio="temple" data-mood="${esc(b.mood)}"><div class="lr-top"><button type="button" class="lr-icon" data-act="home" aria-label="Back to lessons">‹</button><div class="lr-titles"><span class="lr-eyebrow">${cp?'CHOKE POINT LAB':'RULING DESK'} · ${esc(l.id)}${cp&&branch?' · '+esc(branchLabel(l)):''}</span><b>${esc(l.title)}</b></div>${soundBtn()}</div>
 <div class="lr-progress" aria-label="Step ${beat+1} of ${seq.length}${choosing?' so far':''}">${seq.map((_,i)=>`<span class="${i<beat?'past':i===beat?'now':''}"></span>`).join('')}${choosing?'<span class="lr-more" aria-hidden="true"></span>':''}</div>
 <div class="lr-talk"><div class="lr-guide">${guideSVG(b.mood)}</div><div class="lr-bubble" aria-live="polite"><span class="lr-who">${esc(guideName())}</span><p>${esc(b.say)}</p>${b.caption?`<p class="lr-caption">${esc(b.caption)}</p>`:''}</div></div>
@@ -107,7 +109,7 @@ ${textHTML(b.text,textOpen)}
 ${(b.tags||[]).length?`<div class="lr-tags">${b.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
 ${(b.chips||[]).length?`<div class="lr-chips">${b.chips.map(c=>`<span class="lr-chip ${esc(c.kind)}">${esc(c.text)}</span>`).join('')}</div>`:''}
 ${b.catch?`<div class="lr-catch" role="note"><b>THE CATCH</b><p>${esc(b.catch)}</p></div>`:''}</div>
-<div class="lr-footer"><div class="lr-badges">${srcLed?'<span class="lr-badge engnone">Engine: not replayed for this step (source-led)</span>':engineBadge(l)}${rulesBadge(l)}${b.strategy?`<span class="lr-badge strat">Good play · reviewed by ${esc(b.strategy.reviewer)}</span>`:''}${cp?'<span class="lr-badge strat">Candidate window · not a “best play” claim</span>':''}</div>
+<div class="lr-footer"><div class="lr-badges">${srcLed?'<span class="lr-badge engnone">This step explains card text; it is not replayed.</span>':engineBadge(l)}${rulesBadge(l)}${b.strategy?`<span class="lr-badge strat">Good play · reviewed by ${esc(b.strategy.reviewer)}</span>`:''}${cp?'<span class="lr-badge strat">Candidate window · not a “best play” claim</span>':''}</div>
 <button type="button" class="lr-flag" data-act="flag">Something look wrong? Flag this step</button>
 ${choosing?`<div class="lr-controls lr-choice" role="group" aria-labelledby="lr-choice-label"><span class="lr-eyebrow" id="lr-choice-label" tabindex="-1">${esc(b.choice.prompt)} · your choice</span><div><button type="button" data-act="back">Back</button>${b.choice.options.map(o=>`<button type="button" data-branch="${esc(o.branch)}">${esc(o.label)}</button>`).join('')}</div></div>`:`<div class="lr-controls"><button type="button" data-act="back" ${beat===0?'disabled':''}>Back</button><button type="button" class="lr-icon" data-act="replay" aria-label="Replay this step">↺</button><button type="button" class="primary" data-act="${last?'ruling':'next'}">${last?(cp?'Compare and ruling':'The ruling'):'Next'}</button></div>`}</div><div class="lr-toast" role="status" aria-live="polite"></div></div>`}
  function ruling(){const l=ALL[lesson],next=ALL[lesson+1],cp=isCP(l),other=cp&&l.beats.find(x=>x.choice)?.choice.options.find(o=>o.branch!==branch);
@@ -129,7 +131,12 @@ ${cp&&l.question?`<details class="lr-question"><summary><span class="lr-eyebrow"
 <p class="lr-note">Notes are saved on this device until you export them. They include the lesson, step and tutor text; review the export before sharing it.</p>
 <ul class="lr-qlist">${q.slice().reverse().map(e=>`<li><b>${esc(e.lesson)} · step ${e.beat+1}</b><span>${esc(e.said)}</span><small>${esc(e.at.slice(0,16).replace('T',' '))} · ${esc(e.state)}</small></li>`).join('')||'<li class="empty">Nothing saved yet.</li>'}</ul>
 <div class="lr-controls"><button type="button" data-act="export" ${q.length?'':'disabled'}>Export for review</button><button type="button" class="primary" data-act="home">Done</button></div><div class="lr-toast" role="status" aria-live="polite"></div></div>`}
- function draw(focusSel){el.innerHTML=view==='home'?home():view==='play'?player():view==='ruling'?ruling():view==='guided'?guided():queue();el.dataset.view=view;el.dataset.motion=reduced()?'reduced':'full';
+ function dojoHome(){const live=new Set(THEATRE_DECKS.flatMap(g=>g.routes.map(r=>r.id)));
+  const course=dojoData;
+  const main=course?`<h2>${esc(course.overview.title)}</h2><p>${esc(course.overview.for)}</p><p>${esc(course.overview.howToUse)}</p>
+  ${course.overview.stages.map(stage=>`<h3>${esc(stage.title)}</h3><p>${esc(stage.summary)}</p><ol class="lr-list" start="${course.lessons.find(l=>l.stage===stage.id)?.number||1}">${course.lessons.filter(l=>l.stage===stage.id).map(l=>`<li><details><summary>${esc(l.title)}</summary><p>${esc(l.intro)}</p><ul>${l.recap.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p>${esc(l.readyWhen)}</p>${l.watchFirst.filter(id=>live.has(id)).map((id,j)=>`<button type="button" data-act="dojo-watch" data-route="${esc(id)}">▶ Watch example${j>0?' '+(j+1):''}</button>`).join('')}</details></li>`).join('')}</ol>`).join('')}`:`<p>${dojoError?'The course could not load. Go Back and try again.':'Loading the course…'}</p>`;
+  return `<div class="lr-screen lr-home"><div class="lr-top"><button type="button" class="lr-icon" data-act="home" aria-label="Back to Learn">‹</button><span class="lr-eyebrow">BRANDED DOJO</span></div>${main}</div>`;}
+ function draw(focusSel){el.innerHTML=view==='home'?home():view==='play'?player():view==='ruling'?ruling():view==='guided'?guided():view==='dojo'?dojoHome():queue();el.dataset.view=view;el.dataset.motion=reduced()?'reduced':'full';
   const f=focusSel&&el.querySelector(focusSel)||el.querySelector('#lr-choice-label,.primary,[data-act=list],[data-act=close]');f?.focus({preventScroll:true});
   if(view==='play'){const w=el.querySelector('.lr-workspace');if(w)w.scrollTop=0;el.querySelector('.lr-bubble')?.scrollIntoView({block:'nearest',behavior:'auto'});wireJump();watchJump();syncJump();
    el.querySelector('details.lr-text')?.addEventListener('toggle',e=>{textOpen=e.target.open;syncJump()})}}
@@ -161,6 +168,8 @@ ${cp&&l.question?`<details class="lr-question"><summary><span class="lr-eyebrow"
   if(a==='restart'){beat=0;branch=null;return playBeat()}if(a==='nextlesson'){lesson++;beat=0;branch=null;return playBeat()}
   if(t.dataset.tutor){const r=selectTutor(t.dataset.tutor);draw('button[data-tutor="'+t.dataset.tutor+'"]')/* r58 RELAY-199 MED-1: the hero svg also carries data-tutor */;toast(r.tutor.shortName+(r.persisted?' will be your tutor.':' will be your tutor this session.'));cue('chime',prefs.sound);return}
   if(a==='queue')return go('queue');
+  if(a==='dojo'){go('dojo','[data-act=home]');if(!dojoData&&!dojoWait){dojoError=false;dojoWait=fetch('learn/dojo-course.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{dojoData=d}).catch(()=>{dojoError=true}).finally(()=>{dojoWait=null;if(view==='dojo'&&!el.hidden)draw(keepFocus())})}return}
+  if(a==='dojo-watch'){const id=t.dataset.route;if(!THEATRE_DECKS.some(g=>g.routes.some(r=>r.id===id)))return;close();document.dispatchEvent(new CustomEvent('ddl-dojo-watch',{detail:{id}}));return}
   if(a==='guided')return go('guided','[data-act=setup]');
   if(t.dataset.level){prefs.coachLevel=t.dataset.level;save();draw('[data-level='+t.dataset.level+']');cue('paw',prefs.sound);return}
   if(a==='coach'){prefs.coach=!prefs.coach;save();draw('[data-act=coach]');cue('paw',prefs.sound);return}
