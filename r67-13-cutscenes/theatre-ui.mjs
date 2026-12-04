@@ -5,9 +5,13 @@
 import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
 import OTHER_ROUTES from './theatre/routes-other.mjs';import INT_ROUTES from './theatre/routes-branded-int.mjs';import SECOND_ROUTES from './theatre/routes-branded-second.mjs';/* 4 Dec: dot's RELAY-482, re-run by Claude */
 /* dot's `skipped` fields are test notes for Claude, not setup lines for the player, so the Combos page doesn't show them (kept as devNote). */
-const quiet=list=>list.map(r=>({...r,skipped:null,devNote:r.skipped||null}));
+import SETUP from './theatre/setup-dot.mjs';import DOJO_ROUTES from './theatre/routes-dojo-beginner.mjs';/* 4 Dec: dot's RELAY-485 */
+/* 4 Dec 15:40: the player sees dot's setup line instead (RELAY-485). */
+const quiet=list=>list.map(r=>({...r,skipped:SETUP[r.id]||null,devNote:r.skipped||null}));
+const lessonTitle=r=>({...r,title:r.title.replace(/^(?:Dojo|Lesson)\s*(\d+):\s*/,'Lesson $1: ')});
 const OPP_NAME={toon:'Ink Riot',toonfriend:'Toons (2026)',blueeyes:'Azure Sovereign',kashtira:'Sealed Horizon',mikanko:'Borrowed Bosses',sky:'Zero Protocol',luna:'Moonlit Hunt',hero:'HERO',dtw:'Time Typhoon'};
 export const THEATRE_DECKS=[{deck:'branded',name:"Kevy's Branded Deck",short:'Branded',routes:BRANDED_ROUTES,pending:2,pendingText:'2 more Branded combos are written but not shown yet: Aluber + Cartesia (being re-sequenced so Cartesia comes after the Chain) and Ghost Mourner + Albaz (written for the old list; Ghost Mourner is now in your Side Deck).'},
+ {deck:'branded',name:'Dojo: beginner lessons (watch first)',short:'Dojo beginner',routes:quiet(DOJO_ROUTES).map(lessonTitle),note:'Lessons 1-10 of the beginner course, played on the real field. Watch one before you try the lesson.'},
  {deck:'branded',name:'Branded: face the interruption',short:'Branded vs hand traps',routes:quiet(INT_ROUTES),note:'The opponent uses a hand trap at the worst moment. Watch the best way through.'},
  {deck:'branded',name:'Branded: going second',short:'Branded going second',routes:quiet(SECOND_ROUTES),note:'Their turn-1 board is already up. Watch the line through it.'},
  ...[['toon','Ink Riot'],['toonfriend','Toons (2026)'],['blueeyes','Azure Sovereign'],['kashtira','Sealed Horizon'],['mikanko','Borrowed Bosses'],['sky','Zero Protocol'],['luna','Moonlit Hunt'],['hero','HERO — Mask & Vision'],['dtw','Time Typhoon']].map(([deck,name])=>({deck,name,short:name,routes:quiet(OTHER_ROUTES.filter(r=>r.deck===deck)),note:"How this deck plays. Your Branded deck stands across from it and doesn't interrupt."})).filter(d=>d.routes.length)];
@@ -62,7 +66,8 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
  /* 4 Dec (Seto playtest): a step only shows ✓ / Watch again once its scenes have finished (app.mjs sends ddl-fx-busy). */
  document.addEventListener('ddl-fx-busy',e=>{const v=!!e.detail;clearTimeout(busyTimer);if(v){if(!busy){busy=true;if(last&&lastX)state(lastX)}}else busyTimer=setTimeout(()=>{busy=false;if(last&&lastX)state(lastX)},350)});
  /* 3 Dec 19:00: "Why?" notes per step (ChatGPT dot, RELAY-466 Part C), all 10 routes (4 Dec: white-dragon = dot's White Dragon Why r2, RELAY-471). */
- fetch('./theatre/why-branded.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{WHY=j?.routes||null;if(lastX)state(lastX)}).catch(()=>{});
+ /* 4 Dec 15:40: plus dot's Why notes for the 58 RELAY-482 routes (why-dot.json, same shape) */
+ Promise.all(['./theatre/why-branded.json','./theatre/why-dot.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(js=>{WHY=Object.assign({},...js.map(j=>j?.routes||{}));if(lastX)state(lastX)}).catch(()=>{});
  bar.addEventListener('click',e=>{const b=e.target.closest?.('[data-th]');if(!b||!last)return;const t=last.theatre,v=theatreView(t,last.paused);
   if(b.dataset.th==='main'){if(busy&&(v.mode==='done'||v.mode==='end'))return;if(v.mode==='end'){rewind(0);return}$('#pause')?.click();return}
   if(b.dataset.th==='why'){whyOn=!whyOn;state(lastX);return}
@@ -75,7 +80,7 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
  {const n=$('#opp-lp');if(n&&window.MutationObserver)new MutationObserver(()=>{if(!bar.hidden)oppLp()}).observe(n,{subtree:true,childList:true,characterData:true})}
  function state(x){if(!x||x.type!=='state')return;lastX=x;const t=x.theatre;
   if(!t){if(last||saved){bar.hidden=true;last=null;document.body.classList.remove('in-theatre');restore()}return}
-  last={theatre:t,paused:!!x.paused};let v=theatreView(t,!!x.paused);if(busy&&(v.mode==='done'||v.mode==='end'))v={...v,mode:'finishing',next:null,label:'… Finishing step '+v.step};bar.hidden=false;document.body.classList.add('in-theatre');
+  last={theatre:t,paused:!!x.paused};let v=theatreView(t,!!x.paused);if(v.mode==='start'&&SETUP[t.id])v={...v,text:'Before you start: '+SETUP[t.id]};/* 4 Dec: dot's setup line */if(busy&&(v.mode==='done'||v.mode==='end'))v={...v,mode:'finishing',next:null,label:'… Finishing step '+v.step};bar.hidden=false;document.body.classList.add('in-theatre');
   bar.dataset.mode=v.mode;bar.querySelector('.tb-title').textContent=t.title;oppLp();bar.querySelector('.tb-step').textContent=v.step?`Step ${v.step} of ${v.of}`+(v.mode==='done'||v.mode==='end'?' ✓':''):'Ready';
   bar.querySelector('.tb-text').textContent=v.text;const nx=bar.querySelector('.tb-next');nx.hidden=!v.next;nx.textContent=v.next?'Next: '+v.next:'';
   bar.querySelector('.tb-main').textContent=v.label;const pb=bar.querySelector('.tb-pace');pb.textContent=pace==='brisk'?'🐢 Slower':'⚡ Faster';pb.title=pace==='brisk'?'Play steps at the slower Learning pace, with route arrows':'Play steps at the brisk pace';bar.querySelector('[data-th=back]').disabled=t.at===0;
