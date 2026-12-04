@@ -139,7 +139,7 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
   if(!$('#duel').hidden)($('#new')||$('#controls-new'))?.click();
   try{const v=$('#victory-scene');if(v?.open)v.close()}catch{}
   a.value=M.a;a.dispatchEvent(new Event('change'));b.value=M.b;b.dispatchEvent(new Event('change'));mode.value='watch';mode.dispatchEvent(new Event('change'));if(first)first.value=String(nx.first);if(seat){seat.value='0';seat.dispatchEvent(new Event('change'))}if(seed)seed.value='';
-  setPace(M.pace);globalThis.__ddlTheatre=null;globalThis.__ddlMatchup={sides};document.body.classList.add('in-matchup');bar.hidden=false;head();say(opening);
+  setPace(M.pace);{const lh=$('#learn-hold');if(lh?.checked){lh.checked=false;lh.dispatchEvent(new Event('change'))}}/* dot's triage: Learn hold pauses Watch after every play */globalThis.__ddlTheatre=null;globalThis.__ddlMatchup={sides};document.body.classList.add('in-matchup');bar.hidden=false;head();say(opening);
   $('#start').click()}
 
  function finish(){const s=summarize(M,names());try{panel.close()}catch{}

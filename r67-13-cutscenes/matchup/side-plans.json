@@ -1,6 +1,6 @@
 {
 "authoredBy": "Authored by ChatGPT - pending Seto/team fact check",
-"source": "CONTENT - Matchup Room - side plans.json + side plans r2.json (4 Dec 2026) + RELAY-497 Part 2 (4 Dec 2026)",
+"source": "CONTENT - Matchup Room - side plans.json + side plans r2.json (4 Dec 2026) + RELAY-497 Part 2 (4 Dec 2026) + RELAY-502 (4 Dec 2026; default 19 Oct 2026 presets)",
 "plans": [
 {
 "deck": "branded",
@@ -58,9 +58,9 @@
 "Raigeki",
 "Shadow Toon",
 "Mimicat",
-"Triple Tactics Talent"
+"Mulcharmy Fuwalos"
 ],
-"why": "Droll cuts follow-up searches; Belle and Crow pressure the Graveyard without spending your Kingdom starter."
+"why": "Swap a battle payoff and slower reactive cards for Droll after the first search and Belle or Crow when Branded reaches for the Graveyard."
 },
 {
 "deck": "toon",
@@ -76,9 +76,9 @@
 "Raigeki",
 "Shadow Toon",
 "Mimicat",
-"Triple Tactics Talent"
+"Toon Goblin Attack Force"
 ],
-"why": "Droplet can stop a live monster before Toons commit; Evenly helps when multiple cards are in the way."
+"why": "Use Droplet against a face-up monster or Evenly Matched on a wider board, and keep Cyber Dragon as a way to start without spending your Normal Summon."
 },
 {
 "deck": "branded",
@@ -206,15 +206,13 @@
 "turn": "first",
 "in": [
 "Droll & Lock Bird",
-"Droll & Lock Bird",
 "Ghost Belle & Haunted Mansion"
 ],
 "out": [
 "Ghost Mourner & Moonlit Chill",
-"Ghost Mourner & Moonlit Chill",
 "Mulcharmy Fuwalos"
 ],
-"why": "Use Droll after the first add to stop follow-up searches. Belle also covers a live Graveyard Fusion effect."
+"why": "Keep Droll for later searches and use Ghost Belle to stop a Graveyard revival, without cutting any Blue-Eyes starters."
 },
 {
 "deck": "blueeyes",
@@ -363,7 +361,6 @@
 "Ash Blossom & Joyous Spring",
 "Ash Blossom & Joyous Spring",
 "Solemn Judgment",
-"Droll & Lock Bird",
 "Droll & Lock Bird"
 ],
 "out": [
@@ -371,10 +368,9 @@
 "Lava Golem",
 "Lava Golem",
 "Jizukiru, the Star Destroying Kaiju",
-"Thunder King, the Lightningstrike Kaiju",
-"Lightning Storm"
+"Thunder King, the Lightningstrike Kaiju"
 ],
-"why": "Trade most of your tribute removal for Ash Blossom, Droll and Solemn Judgment so you can interrupt the Branded player before a board forms."
+"why": "Going first, trade most of your tribute removal for Ash or Judgment on Branded Fusion and Droll after the first search."
 },
 {
 "deck": "mikanko",
@@ -392,9 +388,9 @@
 "Harpie's Feather Duster",
 "Triple Tactics Thrust",
 "Triple Tactics Thrust",
-"Triple Tactics Talent"
+"Lava Golem"
 ],
-"why": "Keep the Kaijus for isolated bosses and use Evenly Matched on a wider board before committing your Mikanko cards."
+"why": "Keep your Kaijus and two Lava Golems for key monsters, with Evenly Matched for a wide board and Ash for Branded Fusion."
 },
 {
 "deck": "branded",
@@ -461,9 +457,9 @@
 "in": [
 "Mulcharmy Fuwalos",
 "Mulcharmy Fuwalos",
-"Mulcharmy Fuwalos",
 "Evenly Matched",
-"Evenly Matched"
+"Evenly Matched",
+"Cosmic Cyclone"
 ],
 "out": [
 "Upstart Goblin",
@@ -472,7 +468,7 @@
 "Pot of Desires",
 "Pot of Desires"
 ],
-"why": "Use Fuwalos before their Extra Deck summons and save Evenly Matched for a board with several cards worth clearing."
+"why": "Use Fuwalos before Branded's Deck or Extra Deck summons, then save Evenly Matched for a wide board or Cosmic Cyclone for a key Spell or Trap."
 },
 {
 "deck": "branded",
@@ -525,7 +521,7 @@
 "D.D. Crow",
 "D.D. Crow",
 "Droll & Lock Bird",
-"Droll & Lock Bird"
+"Cosmic Cyclone"
 ],
 "out": [
 "Super Duper Polymerization",
@@ -534,7 +530,7 @@
 "Foolish Burial",
 "Infinite Impermanence"
 ],
-"why": "Use Droll after the first search and keep Crow for the Graveyard monster Branded is trying to bring back."
+"why": "Use Droll after the first search, then keep Crow for a Graveyard target or Cosmic Cyclone for a set Branded Spell or Trap."
 },
 {
 "deck": "luna",
