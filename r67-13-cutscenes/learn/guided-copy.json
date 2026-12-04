@@ -2,18 +2,35 @@
  "authorship": "Authored by ChatGPT - pending Seto/team fact check",
  "source": "dot: CONTENT - Guided Duel - screen copy.json (RELAY-505) + Package 3 guided-cues.json (options)",
  "ui": {
-  "title": "Guided Duel", "start": "Start lesson", "hint": "Hint", "tryAgain": "Try again", "showMe": "Show me",
-  "exit": "Exit lesson", "restart": "Restart lesson", "next": "Next lesson", "recap": "Lesson recap",
-  "continueButton": "Continue", "stay": "Keep learning", "complete": "Lesson complete",
-  "loading": "Getting the field ready…", "watch": "Watch this play", "yourMove": "Your move",
-  "choiceCount": "Choice {current} of {total}", "hintHeading": "A hint", "wrongHeading": "Not for this drill",
-  "rightHeading": "That’s it", "demoLabel": "Watching the answer",
+  "title": "Guided Duel",
+  "start": "Start lesson",
+  "hint": "Hint",
+  "tryAgain": "Try again",
+  "showMe": "Show me",
+  "exit": "Exit lesson",
+  "restart": "Restart lesson",
+  "next": "Next lesson",
+  "recap": "Lesson recap",
+  "continueButton": "Continue",
+  "stay": "Keep learning",
+  "complete": "Lesson complete",
+  "loading": "Getting the field ready…",
+  "watch": "Watch this play",
+  "yourMove": "Your move",
+  "choiceCount": "Choice {current} of {total}",
+  "hintHeading": "A hint",
+  "wrongHeading": "Not for this drill",
+  "rightHeading": "That’s it",
+  "demoLabel": "Watching the answer",
   "demoComplete": "You watched the answer. Try the choice yourself to practise it.",
   "fallbackHeading": "This lesson step didn’t load",
   "fallbackBody": "The choices on the field don’t match this lesson step. No choice was made for you. Restart the lesson or exit to the Dojo.",
-  "exitHeading": "Exit this lesson?", "exitBody": "You’ll return to the Dojo. Starting again takes you back to the beginning.",
-  "restartHeading": "Restart this lesson?", "restartBody": "You’ll go back to the start of this lesson.",
-  "nextUnavailable": "The next Guided Duel isn’t available yet.", "back": "Back to the Dojo"
+  "exitHeading": "Exit this lesson?",
+  "exitBody": "You’ll return to the Dojo. Starting again takes you back to the beginning.",
+  "restartHeading": "Restart this lesson?",
+  "restartBody": "You’ll go back to the start of this lesson.",
+  "nextUnavailable": "The next Guided Duel isn’t available yet.",
+  "back": "Back to the Dojo"
  },
  "lessons": {
   "guided-01": {
@@ -22,31 +39,174 @@
    "intro": "You’re going second. Watch your opponent set a card, then take your turn. You’ll summon, attack and set a Spell for later.",
    "goal": "Play through Main Phase 1, the Battle Phase and Main Phase 2.",
    "setup": "Your opponent has one face-down card and no monsters. You have Aluber and a Quick-Play Spell in hand.",
-   "recap": ["Main Phase 1: Put a monster on the field.", "Battle Phase: Attack if you have a good opening.", "Main Phase 2: Set your Quick-Play Spell for a later turn."],
+   "recap": [
+    "Main Phase 1: Put a monster on the field.",
+    "Battle Phase: Attack if you have a good opening.",
+    "Main Phase 2: Set your Quick-Play Spell for a later turn."
+   ],
    "recapSummary": "Aluber dealt 1,800 damage. The Fallen & The Virtuous is Set for a later turn.",
    "nextTeaser": "Next: Use your Normal Summon to get your deck started.",
    "next": "guided-02",
    "choices": [
-    {"at": 8, "kind": "SELECT_IDLECMD", "answer": "Normal Summon · Aluber the Jester of Despia", "options": ["Normal Summon · Aluber the Jester of Despia", "Set monster · Aluber the Jester of Despia"],
-     "prompt": "Main Phase 1: Put Aluber on the field face-up.", "hint": "Choose Normal Summon, not Set monster.",
-     "wrong": "Setting Aluber puts it face-down. That won’t trigger its search.", "right": "Aluber is face-up. Its optional search is next.", "show": "Normal Summon Aluber."},
-    {"at": 12, "kind": "SELECT_EFFECTYN", "answer": "No", "options": ["No", "Yes"],
-     "prompt": "Aluber can search. For this drill, can you leave that effect unused?", "hint": "Choose No. You already have a monster that can attack.",
-     "wrong": "Yes is legal. In this drill, skip the search so you can practise moving to Battle.", "right": "You left the search unused for this drill. In a real duel, you can choose to search.", "show": "Choose No."},
-    {"at": 15, "kind": "SELECT_IDLECMD", "answer": "Enter Battle Phase", "options": ["Enter Battle Phase", "End turn"],
-     "prompt": "You’ve summoned Aluber. Where can you go to attack?", "hint": "Look for Enter Battle Phase.",
-     "wrong": "Ending your turn skips your chance to attack.", "right": "You’re in the Battle Phase.", "show": "Enter the Battle Phase."},
-    {"at": 19, "kind": "SELECT_BATTLECMD", "answer": "Attack · Aluber the Jester of Despia", "options": ["Attack · Aluber the Jester of Despia", "Enter Main Phase 2"],
-     "prompt": "Your opponent has no monsters. Attack with Aluber.", "hint": "Choose Attack for Aluber. The face-down card isn’t in a Monster Zone.",
-     "wrong": "Going to Main Phase 2 would mean no attack this turn.", "right": "Aluber’s direct attack dealt 1,800 damage.", "show": "Use Aluber to attack directly."},
-    {"at": 34, "kind": "SELECT_BATTLECMD", "answer": "Enter Main Phase 2", "options": ["Enter Main Phase 2", "End turn"],
-     "prompt": "Aluber has attacked. Which phase lets you prepare for the next turn?", "hint": "Choose Enter Main Phase 2.",
-     "wrong": "Ending your turn now skips your chance to Set the Spell.", "right": "You’re in Main Phase 2. Set the Spell before ending your turn.", "show": "Enter Main Phase 2."},
-    {"at": 38, "kind": "SELECT_IDLECMD", "answer": "Set · The Fallen & The Virtuous", "options": ["Set · The Fallen & The Virtuous", "End turn"],
-     "prompt": "Set The Fallen & The Virtuous for a later turn.", "hint": "Choose Set, not Activate.",
-     "wrong": "Ending now leaves the Spell in your hand. You can’t use it from there on their turn.", "right": "It’s Set. You can use it on a later turn when you meet its conditions.", "show": "Set The Fallen & The Virtuous."}
+    {
+     "at": 8,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Normal Summon · Aluber the Jester of Despia",
+     "options": [
+      "Normal Summon · Aluber the Jester of Despia",
+      "Set monster · Aluber the Jester of Despia"
+     ],
+     "prompt": "Main Phase 1: Put Aluber on the field face-up.",
+     "hint": "Choose Normal Summon, not Set monster.",
+     "wrong": "Setting Aluber puts it face-down. That won’t trigger its search.",
+     "right": "Aluber is face-up. Its optional search is next.",
+     "show": "Normal Summon Aluber."
+    },
+    {
+     "at": 12,
+     "kind": "SELECT_EFFECTYN",
+     "answer": "No",
+     "options": [
+      "No",
+      "Yes"
+     ],
+     "prompt": "Aluber can search. For this drill, can you leave that effect unused?",
+     "hint": "Choose No. You already have a monster that can attack.",
+     "wrong": "Yes is legal. In this drill, skip the search so you can practise moving to Battle.",
+     "right": "You left the search unused for this drill. In a real duel, you can choose to search.",
+     "show": "Choose No."
+    },
+    {
+     "at": 15,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Enter Battle Phase",
+     "options": [
+      "Enter Battle Phase",
+      "End turn"
+     ],
+     "prompt": "You’ve summoned Aluber. Where can you go to attack?",
+     "hint": "Look for Enter Battle Phase.",
+     "wrong": "Ending your turn skips your chance to attack.",
+     "right": "You’re in the Battle Phase.",
+     "show": "Enter the Battle Phase."
+    },
+    {
+     "at": 19,
+     "kind": "SELECT_BATTLECMD",
+     "answer": "Attack · Aluber the Jester of Despia",
+     "options": [
+      "Attack · Aluber the Jester of Despia",
+      "Enter Main Phase 2"
+     ],
+     "prompt": "Your opponent has no monsters. Attack with Aluber.",
+     "hint": "Choose Attack for Aluber. The face-down card isn’t in a Monster Zone.",
+     "wrong": "Going to Main Phase 2 would mean no attack this turn.",
+     "right": "Aluber’s direct attack dealt 1,800 damage.",
+     "show": "Use Aluber to attack directly."
+    },
+    {
+     "at": 34,
+     "kind": "SELECT_BATTLECMD",
+     "answer": "Enter Main Phase 2",
+     "options": [
+      "Enter Main Phase 2",
+      "End turn"
+     ],
+     "prompt": "Aluber has attacked. Which phase lets you prepare for the next turn?",
+     "hint": "Choose Enter Main Phase 2.",
+     "wrong": "Ending your turn now skips your chance to Set the Spell.",
+     "right": "You’re in Main Phase 2. Set the Spell before ending your turn.",
+     "show": "Enter Main Phase 2."
+    },
+    {
+     "at": 38,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Set · The Fallen & The Virtuous",
+     "options": [
+      "Set · The Fallen & The Virtuous",
+      "End turn"
+     ],
+     "prompt": "Set The Fallen & The Virtuous for a later turn.",
+     "hint": "Choose Set, not Activate.",
+     "wrong": "Ending now leaves the Spell in your hand. You can’t use it from there on their turn.",
+     "right": "It’s Set. You can use it on a later turn when you meet its conditions.",
+     "show": "Set The Fallen & The Virtuous."
+    }
    ],
-   "end": {"monsterFaceUp": "Aluber the Jester of Despia", "spellSet": "The Fallen & The Virtuous", "damage": 1800}
+   "end": {
+    "monsterFaceUp": "Aluber the Jester of Despia",
+    "spellSet": "The Fallen & The Virtuous",
+    "damage": 1800
+   }
+  },
+  "guided-02": {
+   "lesson": 2,
+   "title": "Use a Normal Summon to start your turn",
+   "intro": "You have Aluber and a Quick-Play Spell. Turn your Normal Summon into a search, then prepare for their turn.",
+   "goal": "Normal Summon Aluber, use its separate search, and Set your answer for later.",
+   "setup": null,
+   "recap": [
+    "Normal Summon Aluber the Jester of Despia.",
+    "Use Aluber’s summon effect to find Branded Fusion.",
+    "Set The Fallen & The Virtuous in your back row."
+   ],
+   "recapSummary": "Branded Fusion can give you the next part of your next play.",
+   "readyWhen": "You can explain why summoning Aluber and using its search are separate choices.",
+   "nextTeaser": "Next: Special Summons leave your Normal Summon free.",
+   "next": "guided-03",
+   "choices": [
+    {
+     "at": 0,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Normal Summon · Aluber the Jester of Despia",
+     "options": [
+      "Normal Summon · Aluber the Jester of Despia",
+      "Set monster · Aluber the Jester of Despia"
+     ],
+     "prompt": "Choose Normal Summon to put your starter face-up.",
+     "hint": "Look for Normal Summon, not Set monster.",
+     "wrong": "That hides your starter and does not start its summon effect.",
+     "wrongBy": {
+      "Set monster · Aluber the Jester of Despia": "That hides your starter and does not start its summon effect."
+     },
+     "right": null,
+     "show": "Choose Normal Summon: Aluber the Jester of Despia."
+    },
+    {
+     "at": 4,
+     "kind": "SELECT_EFFECTYN",
+     "answer": "Yes",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "prompt": "Use Aluber’s effect after the summon, then pick your next card for your next play.",
+     "hint": "The search is separate from the summon; choose Yes to use it.",
+     "wrong": "Skipping the effect gives up the search you need for this play.",
+     "wrongBy": {
+      "No": "Skipping the effect gives up the search you need for this play."
+     },
+     "right": null,
+     "show": "Use Aluber’s effect after the summon, then pick your next card for your next play."
+    },
+    {
+     "at": 10,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Set · The Fallen & The Virtuous",
+     "options": [
+      "Set · The Fallen & The Virtuous",
+      "End turn"
+     ],
+     "prompt": "Choose Set for your Quick-Play so you can use it on their turn.",
+     "hint": "A Set Quick-Play needs a later turn before you can flip it.",
+     "wrong": "Passing now leaves the Quick-Play in hand, where it cannot answer their play.",
+     "wrongBy": {
+      "End turn": "Passing now leaves the Quick-Play in hand, where it cannot answer their play."
+     },
+     "right": null,
+     "show": "Choose Set: The Fallen & The Virtuous."
+    }
+   ]
   }
  }
 }
