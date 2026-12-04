@@ -58,7 +58,9 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
  const applyPace=()=>{if(!preferences)return;const P=PACES[pace];preferences.preset=P.preset;const sp=$('#speed');if(sp)sp.value=P.speed;applyPreferences()};
  let seatBefore=null;/* the player's own seat choice, restored too */
  const restore=()=>{if(seatBefore!=null){const v=$('#seat');if(v)v.value=seatBefore;seatBefore=null}if(!saved||!preferences)return;preferences.preset=saved.preset;const sp=$('#speed');if(sp)sp.value=saved.speed;saved=null;applyPreferences()};
- function launch(deckId,routeId){const route=THEATRE_DECKS.flatMap(d=>d.routes).find(r=>r.id===routeId&&(!deckId||r.deck===deckId));if(!route)return;
+ function launch(deckId,routeId){const route=THEATRE_DECKS.flatMap(d=>d.routes).find(r=>r.id===routeId&&(!deckId||r.deck===deckId));if(!route)return;return launchRoute(route)}
+ /* 5 Dec: Guided Duel lessons (learn/guided-duel.mjs) launch their own route through the same path; returns true if started */
+ function launchRoute(route){
   const a=$('#deck-a'),b=$('#deck-b'),mode=$('#mode'),first=$('#first'),start=$('#start');
   if(!a||!start||start.disabled){notify('The card library is still loading. Try again in a moment.');return}
   if(![...a.options].some(o=>o.value===route.deck)){notify('This deck is not loaded on this device.',true);return}
@@ -69,7 +71,7 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
   mode.value='watch';mode.dispatchEvent(new Event('change'));if(first)first.value='0';const view=$('#seat');if(view){seatBefore??=view.value;view.value=second?'1':'0';view.dispatchEvent(new Event('change'))}const seed=$('#game-seed');if(seed)seed.value='';
   // Learning pace for the Theatre (route lines, longer holds); the player's own pace comes back afterwards.
   if(preferences){saved??={preset:preferences.preset,speed:$('#speed')?.value};applyPace()}
-  globalThis.__ddlTheatre=route;document.body.classList.add('in-theatre');/* 4 Dec 15:15 (Seto): set before the opening events so their banners stay quiet */close();start.click()}
+  globalThis.__ddlTheatre=route;document.body.classList.add('in-theatre');/* 4 Dec 15:15 (Seto): set before the opening events so their banners stay quiet */close();start.click();return true}
  dlg.addEventListener('click',e=>{const r=e.target.closest?.('[data-route]');if(r)launch(r.dataset.deck,r.dataset.route)});
  /* 4 Dec (Seto playtest #2): a player's own Start / New matchup never re-launches the last combo (Replay / Watch again use rewind, not Start) */
  document.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest?.('#start,#new,#controls-new'))globalThis.__ddlTheatre=null},true);
@@ -90,17 +92,18 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
   if(b.dataset.th==='pace'){pace=pace==='brisk'?'slow':'brisk';try{localStorage.setItem('ddl-theatre-pace',pace)}catch{}applyPace();state(lastX);return}
   if(b.dataset.th==='replay'){rewind(0);return}
   if(b.dataset.th==='back'){const done=t.bounds.filter(x=>x<=t.at).length,onEdge=t.at===0||t.bounds.includes(t.at);const target=onEdge?(done>=2?t.bounds[done-2]:0):(done>=1?t.bounds[done-1]:0);rewind(target);return}
-  if(b.dataset.th==='exit'){globalThis.__ddlTheatre=null;bar.hidden=true;last=null;lastX=null;document.body.classList.remove('in-theatre');restore();($('#new')||$('#controls-new'))?.click()}});
+  if(b.dataset.th==='exit')exit()});
+ function exit(){globalThis.__ddlTheatre=null;bar.hidden=true;last=null;lastX=null;document.body.classList.remove('in-theatre','in-guided');restore();($('#new')||$('#controls-new'))?.click()}
  /* 4 Dec 15:15 (Seto playtest): the bar covers the opponent's LP badge in portrait, so the bar shows it too */
  const oppLp=()=>{const o=bar.querySelector('.tb-opp'),v=$('#opp-lp .lp-value')?.textContent?.trim();o.hidden=!v;o.textContent=v?'Opponent '+v+' LP':''};
  {const n=$('#opp-lp');if(n&&window.MutationObserver)new MutationObserver(()=>{if(!bar.hidden)oppLp()}).observe(n,{subtree:true,childList:true,characterData:true})}
  function state(x){if(!x||x.type!=='state')return;lastX=x;const t=x.theatre;
-  if(!t){if(last||saved){bar.hidden=true;last=null;document.body.classList.remove('in-theatre');restore()}return}
-  last={theatre:t,paused:!!x.paused};let v=theatreView(t,!!x.paused);if(v.mode==='start'&&SETUP[t.id])v={...v,text:'Before you start: '+SETUP[t.id]};/* 4 Dec: dot's setup line */if(busy&&(v.mode==='done'||v.mode==='end'))v={...v,mode:'finishing',next:null,label:'… Finishing step '+v.step};bar.hidden=false;document.body.classList.add('in-theatre');
+  if(!t){if(last||saved){bar.hidden=true;last=null;document.body.classList.remove('in-theatre','in-guided');restore()}return}
+  last={theatre:t,paused:!!x.paused};if(t.guided){bar.hidden=true;document.body.classList.add('in-theatre','in-guided');return}/* 5 Dec: a Guided lesson has its own panel */let v=theatreView(t,!!x.paused);if(v.mode==='start'&&SETUP[t.id])v={...v,text:'Before you start: '+SETUP[t.id]};/* 4 Dec: dot's setup line */if(busy&&(v.mode==='done'||v.mode==='end'))v={...v,mode:'finishing',next:null,label:'… Finishing step '+v.step};bar.hidden=false;document.body.classList.add('in-theatre');
   bar.dataset.mode=v.mode;bar.querySelector('.tb-title').textContent=t.title;oppLp();bar.querySelector('.tb-step').textContent=v.step?`Step ${v.step} of ${v.of}`+(v.mode==='done'||v.mode==='end'?' ✓':''):'Ready';
   bar.querySelector('.tb-text').textContent=v.text;const nx=bar.querySelector('.tb-next');nx.hidden=!v.next;nx.textContent=v.next?'Next: '+v.next:'';
   bar.querySelector('.tb-main').textContent=v.label;const pb=bar.querySelector('.tb-pace');pb.textContent=pace==='brisk'?'🐢 Slower':'⚡ Faster';pb.title=pace==='brisk'?'Play steps at the slower Learning pace, with route arrows':'Play steps at the brisk pace';bar.querySelector('[data-th=back]').disabled=t.at===0;
   const notes=WHY?.[t.id],w=notes&&v.step>0?notes[v.step-1]:null,wb=bar.querySelector('.tb-whybtn'),wd=bar.querySelector('.tb-why');
   wb.hidden=!notes;wb.setAttribute('aria-pressed',String(whyOn));wd.hidden=!(whyOn&&w);
   wd.innerHTML=whyOn&&w?`<p><b>Why:</b> ${esc(w.why)}</p>${w.ifInterrupted?`<p><b>If a hand trap hits:</b> ${esc(w.ifInterrupted)}</p>`:''}${w.rule?`<p><b>Rule:</b> ${esc(w.rule)}</p>`:''}`:''}
- return {state,open,launch}}
+ return {state,open,launch,launchRoute,exit}}

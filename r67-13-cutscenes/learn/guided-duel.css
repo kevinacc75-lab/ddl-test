@@ -1,0 +1,39 @@
+/* Guided Duel lesson panel (Claude, 5 Dec 2026). Same gold-on-navy family as the Combo Theatre bar; sits top centre on
+   tablets in landscape, bottom on portrait / narrow screens so the player's own hand and field stay visible. */
+#guided-panel{position:fixed;z-index:125;top:10px;left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 150px));max-height:calc(100vh - 140px);overflow:auto;box-sizing:border-box;padding:12px 16px;border-radius:14px;border:1.5px solid #d4b976;background:rgba(9,15,36,.96);color:#eef2ff;box-shadow:0 8px 28px #0009;font-size:15px;line-height:1.45}
+#guided-panel[hidden]{display:none}
+#guided-panel .gd-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+#guided-panel .gd-eyebrow{font-size:11px;letter-spacing:.12em;color:#F2D48A;font-weight:700;margin:0}
+#guided-panel .gd-head b{font-size:16px}
+#guided-panel .gd-count{margin-left:auto;font-size:13px;color:#c9d3ff}
+#guided-panel h3{margin:4px 0 6px;font-size:17px;color:#F2D48A}
+#guided-panel .gd-text{margin:4px 0 8px;font-size:16px}
+#guided-panel .gd-sub{margin:4px 0 8px;color:#c9d3ff;font-size:14px}
+#guided-panel .gd-move{margin-top:2px}
+#guided-panel .gd-opts{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}
+#guided-panel button{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid #6d7bb8;background:#16224a;color:#eef2ff;font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
+#guided-panel button:disabled{opacity:.6;cursor:default}
+#guided-panel .gd-opt{text-align:left;border-color:#d4b976;font-weight:600}
+#guided-panel .gd-opt:hover:not(:disabled),#guided-panel .gd-opt:focus-visible{background:#22306a}
+#guided-panel .gd-main{background:#F2D48A;border-color:#F2D48A;color:#1B1205;font-weight:700;min-width:140px}
+#guided-panel .gd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#guided-panel .gd-spacer{flex:1 1 8px}
+#guided-panel .gd-tools{margin-top:6px}
+#guided-panel .gd-quiet{background:transparent;border-color:#ffffff33;font-size:14px;min-height:40px}
+#guided-panel .gd-wrong{margin:6px 0;padding:8px 10px;border-left:3px solid #ff8a8a;background:#ff8a8a1a;border-radius:6px}
+#guided-panel .gd-hint{margin:6px 0;padding:8px 10px;border-left:3px solid #8ac7ff;background:#8ac7ff1a;border-radius:6px}
+#guided-panel .gd-right{margin:4px 0;padding:8px 10px;border-left:3px solid #7fe0a3;background:#7fe0a31a;border-radius:6px}
+#guided-panel .gd-demo{color:#8ac7ff}
+#guided-panel .gd-watching{color:#c9d3ff;font-style:italic}
+#guided-panel .gd-done{color:#7fe0a3}
+#guided-panel .gd-recap{margin:4px 0 8px 18px;padding:0}
+#guided-panel .gd-recap li{margin:2px 0}
+/* Landscape tablet: dock right, below the opponent's LP badge, so the centre of the field (their Set card, your monster and back row) stays in view */
+@media (orientation:landscape) and (min-width:1000px){#guided-panel{top:128px;left:auto;right:78px;transform:none;width:min(340px,32vw);max-height:calc(100vh - 250px)}#guided-panel .gd-head b{flex-basis:100%}#guided-panel .gd-count{margin-left:0}}
+@media (orientation:portrait),(max-width:700px){#guided-panel{top:auto;bottom:8px;width:calc(100vw - 24px);max-height:42vh;padding:10px 14px}#guided-panel .gd-text{margin:2px 0 6px}}
+@media (orientation:portrait) and (min-width:600px){#guided-panel .gd-opts{flex-direction:row}#guided-panel .gd-opt{flex:1 1 0}}
+@media (prefers-reduced-motion:no-preference){#guided-panel[data-mode=cue]{animation:gd-in .25s ease-out}@keyframes gd-in{from{opacity:.85}to{opacity:1}}}
+/* Learn > Guided Duel: lesson cards */
+.lr-guided .gd-lessons{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
+.lr-guided .gd-lesson{text-align:left;display:flex;flex-direction:column;gap:2px;min-height:56px}
+.lr-guided .gd-lesson small{opacity:.8}

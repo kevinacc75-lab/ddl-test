@@ -57,6 +57,9 @@ export function rulesBadge(l){const by=rulesChecked(l);return by?`<span class="l
 export function authorNote(l){const by=rulesChecked(l);return by?`Authored by ChatGPT · rules checked by Seto team (${by})`:REVIEW.authored}
 export function textHTML(t,open=true){const c=CARDS[t?.code];if(!c?.text)return '';const i=c.text.indexOf(t.hl);const body=i<0?esc(c.text):esc(c.text.slice(0,i))+'<mark>'+esc(t.hl)+'</mark>'+esc(c.text.slice(i+t.hl.length));
  return `<details class="lr-text"${open?' open':''}><summary><b>${esc(c.name)}</b> · card text</summary><div class="lr-text-head"><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=${c.cid}&amp;ope=2&amp;request_locale=en" target="_blank" rel="noopener">official text</a></div><p>${body.replace(/\n/g,'<br>')}</p></details>`}
+/* 5 Dec (dot's LEAD job): Guided Duel lessons on the real field (learn/guided-duel.mjs); only lessons built and checked are listed */
+const GUIDED_LESSONS=[{id:'guided-01',n:1,title:'Follow the turn phases',goal:'Summon, attack, then Set a Quick-Play Spell',minutes:4}];
+const guidedDone=id=>{try{return !!JSON.parse(localStorage.getItem('ddl-guided-progress-v1')||'{}')?.[id]?.done}catch{return false}};
 export function installLearn(root=document){
  if(root.getElementById('learn'))return null;
  const prefs={sound:true,...load(KEY,{})};prefs.progress=prefs.progress||{};
@@ -121,6 +124,10 @@ ${cp&&l.question?`<details class="lr-question"><summary><span class="lr-eyebrow"
 <div class="lr-controls">${other?`<button type="button" data-act="otherbranch">Try “${esc(other.label)}”</button>`:`<button type="button" data-act="restart">Replay lesson</button>`}<button type="button" class="primary" data-act="${next?'nextlesson':'home'}">${next?'Next lesson':'Back to lessons'}</button></div><div class="lr-toast" role="status" aria-live="polite"></div></div>`}
  function guided(){const lv=prefs.coachLevel||'all',opt=(v,t)=>`<button type="button" data-level="${v}" aria-pressed="${lv===v}">${t}</button>`;
   return `<div class="lr-screen lr-guided"><div class="lr-top"><button type="button" class="lr-icon" data-act="home" aria-label="Back">‹</button><div class="lr-titles"><span class="lr-eyebrow">GUIDED DUEL</span><b>Play our AI with ${esc(guideName())} beside you</b></div>${soundBtn()}</div>
+<div class="lr-sec"><span class="lr-eyebrow">LESSONS ON THE FIELD</span><span>You make each choice</span></div>
+<div class="gd-lessons">${GUIDED_LESSONS.map(g=>`<button type="button" class="lr-mode teal gd-lesson" data-act="guided-lesson" data-gl="${g.id}"><b>Lesson ${g.n}: ${esc(g.title)}${guidedDone(g.id)?' ✓':''}</b><small>${esc(g.goal)} · about ${g.minutes} min</small></button>`).join('')}</div>
+<p class="lr-note">More lessons will appear here once each one has been played through on the rules engine.</p>
+<div class="lr-sec"><span class="lr-eyebrow">FREE PLAY WITH THE COACH</span></div>
 <div class="lr-talk"><div class="lr-guide">${guideSVG('thinking')}</div><div class="lr-bubble"><span class="lr-who">${esc(guideName())}</span><p>I can comment on supported chain, summon and damage events. Some interactions are not covered yet. When a supported uncertainty is detected, I’ll flag it for review and tell you whether the note was saved.</p></div></div>
 <div class="lr-sec"><span class="lr-eyebrow">HOW MUCH I EXPLAIN</span></div><div class="lr-seg" role="group" aria-label="How much the coach explains">${opt('all','All supported notes')}${opt('new','New things')}${opt('quiet','Quiet')}</div>
 <button type="button" class="lr-toggle" data-act="coach" aria-pressed="${!!prefs.coach}">${esc(guideName())} coach in Play duels: <b>${prefs.coach?'On':'Off'}</b></button>
@@ -157,6 +164,8 @@ ${cp&&l.question?`<details class="lr-question"><summary><span class="lr-eyebrow"
  function close(){el.hidden=true;setInert(false);document.body.classList.remove('learn-open');syncMusic();lastFocus?.focus?.({preventScroll:true});if(lrPushed){lrPushed=false;try{if(history.state?.ddlPage==='learn')history.back()}catch{}}}
  function playBeat(){const l=ALL[lesson],b=beatsOf(l)[beat];prefs.progress[l.id]={...prefs.progress[l.id],beat,...(isCP(l)?{branch}:{})};save();go('play');cue(b.sfx,prefs.sound)}
  btn.onclick=open;
+ /* 5 Dec: leaving a Guided lesson returns to Learn > Guided Duel (the lesson's origin) */
+ document.addEventListener('ddl-learn-open',e=>{open();if(e.detail?.view==='guided')go('guided','[data-act=guided-lesson]')});
  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const a=t.dataset.act;
   if(t.dataset.lesson!==undefined){lesson=Number(t.dataset.lesson);beat=0;branch=null;playBeat();return}
   if(t.dataset.branch){branch=t.dataset.branch;beat++;cue('chime',prefs.sound);return playBeat()}
@@ -172,7 +181,10 @@ ${cp&&l.question?`<details class="lr-question"><summary><span class="lr-eyebrow"
   if(a==='queue')return go('queue');
   if(a==='dojo'){go('dojo','[data-act=home]');if(!dojoData&&!dojoWait){dojoError=false;dojoWait=fetch('learn/dojo-course.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{dojoData=d}).catch(()=>{dojoError=true}).finally(()=>{dojoWait=null;if(view==='dojo'&&!el.hidden)draw(keepFocus())})}return}
   if(a==='dojo-watch'){const id=t.dataset.route;if(!THEATRE_DECKS.some(g=>g.routes.some(r=>r.id===id)))return;close();document.dispatchEvent(new CustomEvent('ddl-dojo-watch',{detail:{id}}));return}
-  if(a==='guided')return go('guided','[data-act=setup]');
+  if(a==='guided')return go('guided','[data-act=guided-lesson]');
+  if(a==='guided-lesson'){const id=t.dataset.gl;if(!GUIDED_LESSONS.some(g=>g.id===id))return;
+   if(!(document.body.dataset.libraryReady==='1'||document.querySelector('#start')?.disabled===false)){toast('The card library is still loading on this connection. Try the lesson again in a moment.');return}
+   close();document.dispatchEvent(new CustomEvent('ddl-guided-lesson',{detail:{id}}));return}
   if(t.dataset.level){prefs.coachLevel=t.dataset.level;save();draw('[data-level='+t.dataset.level+']');cue('paw',prefs.sound);return}
   if(a==='coach'){prefs.coach=!prefs.coach;save();draw('[data-act=coach]');cue('paw',prefs.sound);return}
   if(a==='setup'){prefs.coach=true;save();
