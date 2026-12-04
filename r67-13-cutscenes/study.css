@@ -146,3 +146,7 @@
 #branded-study .st-pathsteps .st-link{font-weight:700;color:var(--st-gold)}
 #branded-study .st-mini.st-minirow{float:none;margin:6px 0}
 #branded-study .st-mini.st-minirow button{width:52px;height:52px;border-radius:8px}
+
+/* 4 Dec (Seto playtest): at 1180 wide 5 of the 13 tabs were off-screen with no hint. Tabs now wrap so every tab shows. */
+.st-tabs{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+.st-tabs button{min-height:42px;padding:0 14px}

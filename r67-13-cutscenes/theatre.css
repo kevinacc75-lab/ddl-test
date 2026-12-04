@@ -30,3 +30,10 @@
 #theatre-bar .tb-why p{margin:0 0 4px}
 #theatre-bar .tb-whybtn[aria-pressed=true]{background:#F2D48A33;border-color:#F2D48A}
 .th-sub{margin:18px 0 8px;font:700 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cdb77a}
+
+/* 4 Dec (Seto playtest): less clutter while a combo plays. The bar has its own controls, so the duel pace row,
+   Resume / One action and the "Computer choice" box are hidden; Skip FX stays. Compact bar in portrait. */
+body.in-theatre #quick-pace,body.in-theatre #duel-quickbar,body.in-theatre .field-cue,body.in-theatre #spectator-tag{display:none!important}
+#theatre-bar[data-mode=finishing] .tb-controls .tb-main{background:#16224a;color:#F2D48A;opacity:.85}
+#theatre-bar .tb-pace{font-size:14px}
+@media (max-width:900px) and (orientation:portrait){#theatre-bar{padding:8px 12px;width:calc(100vw - 150px)}.tb-text{font-size:15.5px;margin:4px 0 2px}.tb-next{font-size:13px;margin:0 0 4px}.tb-controls{gap:6px;margin-top:4px}.tb-controls button{min-height:44px;padding:0 12px;font-size:14px}#theatre-bar .tb-controls .tb-main{min-width:120px}}

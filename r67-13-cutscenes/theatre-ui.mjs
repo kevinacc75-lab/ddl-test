@@ -28,6 +28,9 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
  const btn=document.createElement('button');btn.type='button';btn.id='theatre-open';btn.className='quiet binder-open theatre-open';btn.innerHTML='<span aria-hidden="true">▶</span> Combos';btn.onclick=open;
  const anchor=$('#binder-open')||$('header.topbar #sound');if(anchor)anchor.before(btn);
  let saved=null;/* the player's own pace, restored when the Theatre ends */
+ /* 4 Dec (Seto playtest: 10-38 s a step): Brisk (Duel pace, no boss video clips) is the default; Slower = the old Learning pace with route arrows. */
+ const PACES={brisk:{preset:'duel',speed:'75'},slow:{preset:'learning',speed:'100'}};let pace='brisk';try{if(localStorage.getItem('ddl-theatre-pace')==='slow')pace='slow'}catch{}
+ const applyPace=()=>{if(!preferences)return;const P=PACES[pace];preferences.preset=P.preset;const sp=$('#speed');if(sp)sp.value=P.speed;applyPreferences()};
  let seatBefore=null;/* the player's own seat choice, restored too */
  const restore=()=>{if(seatBefore!=null){const v=$('#seat');if(v)v.value=seatBefore;seatBefore=null}if(!saved||!preferences)return;preferences.preset=saved.preset;const sp=$('#speed');if(sp)sp.value=saved.speed;saved=null;applyPreferences()};
  function launch(deckId,routeId){const deck=THEATRE_DECKS.find(d=>d.deck===deckId),route=deck?.routes.find(r=>r.id===routeId);if(!route)return;
@@ -40,29 +43,32 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
   const second=route.first===false;a.value=second?opp:route.deck;a.dispatchEvent(new Event('change'));b.value=second?route.deck:opp;b.dispatchEvent(new Event('change'));
   mode.value='watch';mode.dispatchEvent(new Event('change'));if(first)first.value='0';const view=$('#seat');if(view){seatBefore??=view.value;view.value=second?'1':'0';view.dispatchEvent(new Event('change'))}const seed=$('#game-seed');if(seed)seed.value='';
   // Learning pace for the Theatre (route lines, longer holds); the player's own pace comes back afterwards.
-  if(preferences){saved??={preset:preferences.preset,speed:$('#speed')?.value};preferences.preset='learning';const sp=$('#speed');if(sp)sp.value='100';applyPreferences()}
+  if(preferences){saved??={preset:preferences.preset,speed:$('#speed')?.value};applyPace()}
   globalThis.__ddlTheatre=route;close();start.click()}
  dlg.addEventListener('click',e=>{const r=e.target.closest?.('[data-route]');if(r)launch(r.dataset.deck,r.dataset.route)});
  // Caption bar (only while a Theatre route is loaded)
  const bar=document.createElement('section');bar.id='theatre-bar';bar.hidden=true;bar.setAttribute('aria-live','polite');
  bar.innerHTML=`<div class="tb-head"><span class="tb-eyebrow">COMBO THEATRE</span><b class="tb-title"></b><span class="tb-step"></span></div><p class="tb-text"></p><p class="tb-next"></p><div class="tb-why" hidden></div>
-<div class="tb-controls"><button type="button" data-th="back">⏮ Back</button><button type="button" class="tb-whybtn" data-th="why" aria-pressed="false" hidden>💡 Why?</button><button type="button" class="tb-main" data-th="main">▶</button><button type="button" data-th="replay">↺ Replay</button><button type="button" data-th="exit">✕ Exit</button></div>`;
+<div class="tb-controls"><button type="button" data-th="back">⏮ Back</button><button type="button" class="tb-whybtn" data-th="why" aria-pressed="false" hidden>💡 Why?</button><button type="button" class="tb-main" data-th="main">▶</button><button type="button" data-th="replay">↺ Replay</button><button type="button" class="tb-pace" data-th="pace"></button><button type="button" data-th="exit">✕ Exit</button></div>`;
  document.body.append(bar);
- let last=null,lastX=null,whyOn=false,WHY=null;
+ let last=null,lastX=null,whyOn=false,WHY=null,busy=false,busyTimer=0;
+ /* 4 Dec (Seto playtest): a step only shows ✓ / Watch again once its scenes have finished (app.mjs sends ddl-fx-busy). */
+ document.addEventListener('ddl-fx-busy',e=>{const v=!!e.detail;clearTimeout(busyTimer);if(v){if(!busy){busy=true;if(last&&lastX)state(lastX)}}else busyTimer=setTimeout(()=>{busy=false;if(last&&lastX)state(lastX)},350)});
  /* 3 Dec 19:00: "Why?" notes per step (ChatGPT dot, RELAY-466 Part C), all 10 routes (4 Dec: white-dragon = dot's White Dragon Why r2, RELAY-471). */
  fetch('./theatre/why-branded.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{WHY=j?.routes||null;if(lastX)state(lastX)}).catch(()=>{});
  bar.addEventListener('click',e=>{const b=e.target.closest?.('[data-th]');if(!b||!last)return;const t=last.theatre,v=theatreView(t,last.paused);
-  if(b.dataset.th==='main'){if(v.mode==='end'){rewind(0);return}$('#pause')?.click();return}
+  if(b.dataset.th==='main'){if(busy&&(v.mode==='done'||v.mode==='end'))return;if(v.mode==='end'){rewind(0);return}$('#pause')?.click();return}
   if(b.dataset.th==='why'){whyOn=!whyOn;state(lastX);return}
+  if(b.dataset.th==='pace'){pace=pace==='brisk'?'slow':'brisk';try{localStorage.setItem('ddl-theatre-pace',pace)}catch{}applyPace();state(lastX);return}
   if(b.dataset.th==='replay'){rewind(0);return}
   if(b.dataset.th==='back'){const done=t.bounds.filter(x=>x<=t.at).length,onEdge=t.at===0||t.bounds.includes(t.at);const target=onEdge?(done>=2?t.bounds[done-2]:0):(done>=1?t.bounds[done-1]:0);rewind(target);return}
-  if(b.dataset.th==='exit'){bar.hidden=true;last=null;document.body.classList.remove('in-theatre');restore();($('#new')||$('#controls-new'))?.click()}});
+  if(b.dataset.th==='exit'){bar.hidden=true;last=null;lastX=null;document.body.classList.remove('in-theatre');restore();($('#new')||$('#controls-new'))?.click()}});
  function state(x){if(!x||x.type!=='state')return;lastX=x;const t=x.theatre;
   if(!t){if(last||saved){bar.hidden=true;last=null;document.body.classList.remove('in-theatre');restore()}return}
-  last={theatre:t,paused:!!x.paused};const v=theatreView(t,!!x.paused);bar.hidden=false;document.body.classList.add('in-theatre');
+  last={theatre:t,paused:!!x.paused};let v=theatreView(t,!!x.paused);if(busy&&(v.mode==='done'||v.mode==='end'))v={...v,mode:'finishing',next:null,label:'… Finishing step '+v.step};bar.hidden=false;document.body.classList.add('in-theatre');
   bar.dataset.mode=v.mode;bar.querySelector('.tb-title').textContent=t.title;bar.querySelector('.tb-step').textContent=v.step?`Step ${v.step} of ${v.of}`+(v.mode==='done'||v.mode==='end'?' ✓':''):'Ready';
   bar.querySelector('.tb-text').textContent=v.text;const nx=bar.querySelector('.tb-next');nx.hidden=!v.next;nx.textContent=v.next?'Next: '+v.next:'';
-  bar.querySelector('.tb-main').textContent=v.label;bar.querySelector('[data-th=back]').disabled=t.at===0;
+  bar.querySelector('.tb-main').textContent=v.label;const pb=bar.querySelector('.tb-pace');pb.textContent=pace==='brisk'?'🐢 Slower':'⚡ Faster';pb.title=pace==='brisk'?'Play steps at the slower Learning pace, with route arrows':'Play steps at the brisk pace';bar.querySelector('[data-th=back]').disabled=t.at===0;
   const notes=WHY?.[t.id],w=notes&&v.step>0?notes[v.step-1]:null,wb=bar.querySelector('.tb-whybtn'),wd=bar.querySelector('.tb-why');
   wb.hidden=!notes;wb.setAttribute('aria-pressed',String(whyOn));wd.hidden=!(whyOn&&w);
   wd.innerHTML=whyOn&&w?`<p><b>Why:</b> ${esc(w.why)}</p>${w.ifInterrupted?`<p><b>If a hand trap hits:</b> ${esc(w.ifInterrupted)}</p>`:''}${w.rule?`<p><b>Rule:</b> ${esc(w.rule)}</p>`:''}`:''}

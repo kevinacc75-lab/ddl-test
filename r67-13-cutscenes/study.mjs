@@ -11,6 +11,8 @@ const ROLE_ORDER=['starter','core','extender','fusion','interrupt','engine','rem
 const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['synergy','Synergy'],['traps','Vs hand traps'],['costs','Discard for costs'],['side','Side & matchups'],['rules','Rules'],['tips','Tips'],['quiz','Quiz'],['play','Play around'],['practice','Practice'],['path','7-day path']];
 // 3 Dec 19:00: Play around (88), Practice (hand trainer r2 60, puzzles 40, board breakers 18, choke points r3 60, mistakes 40) and the
 // 7-day path = ChatGPT dot's RELAY-464/465/466 files, merged into study/practice.json. Pending Seto/team fact check.
+/* 4 Dec (Seto playtest): the player sees one plain credit line, not the build provenance (that stays in the JSON files). */
+const CREDIT='<p class="muted small st-credit">Written for your current list by ChatGPT (dot), your study coach. Not yet fact-checked by the play-testers.</p>';
 export const OPP={toon:'Ink Riot',toonfriend:'Toons (2026)',blueeyes:'Azure Sovereign',kashtira:'Sealed Horizon',mikanko:'Borrowed Bosses',sky:'Zero Protocol',luna:'Moonlit Hunt',hero:'HERO - Mask & Vision',dtw:'Time Typhoon'};
 export const PKINDS=[['hands','Opening hands'],['puzzles','Puzzles'],['drills','Board breakers'],['choke','Hand-trap timing'],['mistakes','Mistakes'],['siderow','Pick your Side'],['synchro','Dark Dragon or Champions?']];
 // 4 Dec 00:15: RELAY-471 (dot, new list) merged at build time: n471-* items first in each kind, Pick your Side rows, Side answers, 9 game plans,
@@ -71,7 +73,7 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
   const list=enc?ext.encyclopedia.map(c=>({...c,route:live.has(c.route)?c.route:null})):comboList(data);
   return `<p class="st-lead">${enc?'The Combo Encyclopedia: '+ext.encyclopedia.length+' Branded lines, starters first, then two-card and going-second lines.':'Every Branded line in your guide.'} <b>▶ Watch it</b> plays the combo on the real duel field, one captioned step at a time.</p>
 <div class="st-chips" role="group" aria-label="Combo list"><button type="button" data-cset="guide" aria-pressed="${!enc}">Your guide · ${comboList(data).length}</button>${ext?.encyclopedia?.length?`<button type="button" data-cset="enc" aria-pressed="${!!enc}">Encyclopedia · ${ext.encyclopedia.length}</button>`:''}</div>
-${enc?`<p class="st-scope">${esc(ext.source)} ${ext.encyclopedia.filter(c=>c.route).length} of ${ext.encyclopedia.length} lines are in Combo Theatre so far.</p>`:''}
+${enc?`<p class="st-scope">${ext.encyclopedia.filter(c=>c.route).length} of ${ext.encyclopedia.length} lines are in Combo Theatre so far.</p>`:''}
 <div class="st-combos">${list.map(c=>`<article class="st-combo"><header><span class="st-belt">${esc(c.belt)}</span><h3>${esc(c.title)}</h3><p class="muted">${esc(c.when)}</p></header>
 <ol>${c.steps.map(([codes,t])=>`<li>${codes.length?`<span class="st-mini">${codes.slice(0,3).map(k=>`<button type="button" class="${fc(k)}" data-code="${k}" aria-label="${esc(nm(k))}" style="background-image:url('${esc(crop(k))}')"></button>`).join('')}</span>`:''}<span>${esc(t)}</span></li>`).join('')}</ol>
 ${c.board?.length?`<p class="st-board"><b>End board:</b> ${c.board.map(k=>`<button type="button" class="st-link" data-code="${k}">${esc(nm(k))}</button>`).join(' · ')}</p>`:''}${c.gy?`<p class="muted">${esc(c.gy)}</p>`:''}
@@ -88,7 +90,7 @@ ${SIDE_PLANS_PENDING?'':`<section class="st-plan"><h3>${esc(m.name)} <span class
 <ul class="st-iolist">${p.io.filter(x=>x[0]==='in').map(row).join('')}${p.io.filter(x=>x[0]==='out').map(row).join('')}</ul></section>`}
 ${gamePlan()}
 <section class="st-remind"><h3>Three reminders before you play</h3>${SIDE_REMINDERS.map(([h,t],i)=>`<p><b>${i+1}. ${esc(h)}</b> ${esc(t)}</p>`).join('')}</section>
-<p class="muted small">${esc(SIDE_SOURCE)}.</p>`}
+<p class="muted small st-credit">Written for your current list by ChatGPT (dot). Starting plans, not measured matchup results; not yet fact-checked by the play-testers.</p>`}
  const mini=k=>`<button type="button" class="${fc(k)}" data-code="${k}" aria-label="${esc(nm(k))}" title="${esc(nm(k))}" style="background-image:url('${esc(crop(k))}')"></button>`;
  const link=k=>`<button type="button" class="st-link" data-code="${k}">${esc(nm(k))}</button>`;
  const noExt='<p class="st-empty">This part did not load. Check the connection and open Study again.</p>';
@@ -102,7 +104,7 @@ ${g.locks.map(l=>`<p class="st-count st-warn"><b>Lock:</b> ${esc(l.text)}</p>`).
 <h4>What it gets you · ${g.out.length}</h4>${g.out.length?`<ul class="st-synlist">${g.out.map(e=>row(e,'out')).join('')}</ul>`:'<p class="muted">Nothing it fetches on its own: it is a payoff.</p>'}
 <h4>What gets it to you · ${g.inn.length}</h4>${g.inn.length?`<ul class="st-synlist">${g.inn.map(e=>row(e,'in')).join('')}</ul>`:'<p class="muted">Nothing in the deck fetches it: draw it.</p>'}</section>
 <section class="st-remind"><h3>Summoning locks to remember</h3>${S.locks.map(l=>`<p><b>${esc(nm(l.code))}:</b> ${esc(l.text)}</p>`).join('')}</section>
-<p class="muted small">${esc(ext.source)}</p>`}
+${CREDIT}`}
  function trapsTab(){const I=ext?.interrupts;if(!I?.length)return noExt;
   return `<p class="st-lead">Your main lines when the opponent has a hand trap: where it hits, what you lose, and how to keep going.</p>
 <div class="st-combos">${I.map(i=>{const r=BRANDED_ROUTES.find(x=>x.id===i.id);return `<article class="st-combo"><header><span class="st-belt">${esc(i.handTrap)}</span><h3>${esc(r?.title||i.id)}</h3></header>
@@ -110,18 +112,18 @@ ${g.locks.map(l=>`<p class="st-count st-warn"><b>Lock:</b> ${esc(l.text)}</p>`).
 <h4>Where it hits</h4><p>${esc(i.whenItHits)}</p><h4>What you lose</h4><p>${esc(i.whatYouLose)}</p>
 <h4>How to keep going</h4><ul>${i.recover.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
 <div class="st-cfoot">${r?`<button type="button" class="st-watch" data-watch="${esc(r.id)}">▶ Watch the clean line</button>`:''}</div></article>`}).join('')}</div>
-<p class="muted small">${esc(ext.source)}</p>`}
+${CREDIT}`}
  function tipsTab(){const T=ext?.tips;if(!T?.length)return noExt;const list=T.filter(t=>tipTag==='all'||t.tag===tipTag);
   return `<p class="st-lead">${T.length} short reminders. Read them before a duel.</p>
 <div class="st-chips" role="group" aria-label="Tip type">${TIP_TAGS.filter(([k])=>k==='all'||T.some(t=>t.tag===k)).map(([k,l])=>`<button type="button" data-tip="${k}" aria-pressed="${tipTag===k}">${l} · ${k==='all'?T.length:T.filter(t=>t.tag===k).length}</button>`).join('')}</div>
 <ol class="st-tips">${list.map(t=>`<li><p>${esc(t.text)}</p><p class="st-tipcards"><span class="st-tag">${esc(t.tag)}</span> ${t.cards.map(link).join(' · ')}</p></li>`).join('')}</ol>
-<p class="muted small">${esc(ext.source)}</p>`}
+${CREDIT}`}
  function gamePlan(id=mu){const g=ext?.matchups?.find(x=>x.id===id);if(!g)return '';const p=g[turn]||{};
   const f=[['plan','Plan'],['holdFor','Hold your hand traps for'],['baitOut','Bait'],['breakers','Board breakers'],['order','Order']].filter(([k])=>p[k]);
   return `<section class="st-plan st-game"><h3>Game plan <span class="muted">· going ${turn}</span></h3><p class="st-headline">${esc(g.bigIdea)}</p>
 ${f.map(([k,l])=>`<h4>${l}</h4><p>${esc(p[k])}</p>`).join('')}
 <h4>Their key cards</h4><p class="muted">${g.theirKeyCards.map(esc).join(' · ')}</p>
-<h4>Common mistakes</h4><ul>${g.commonMistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="muted small">${esc(ext.source)}</p></section>`}
+<h4>Common mistakes</h4><ul>${g.commonMistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${CREDIT}</section>`}
  const pill=t=>`<span class="st-pill">${esc(t)}</span>`;
  const cardsRow=cs=>cs?.length?`<p class="st-mini st-minirow">${cs.map(mini).join('')}</p>`:'';
  function playTab(){const P=prac?.playAround;if(!P?.length)return noExt;const list=P.filter(x=>x.opponent===paOpp).sort((a,b)=>b.severity-a.severity);const sev=['','Annoying','Dangerous','Can end your turn'];
@@ -132,7 +134,7 @@ ${gamePlan(paOpp)}<div class="st-combos">${list.map(x=>{const t=x[turn]||{};retu
 <h4>How to play around it · going ${turn}</h4><p>${esc(t.howTo)}</p>${t.bait?`<h4>Bait it with</h4><p>${esc(t.bait)}</p>`:''}${t.hold?`<h4>Hold back</h4><p>${esc(t.hold)}</p>`:''}
 <h4>The tell</h4><p>${esc(x.tell)}</p><h4>If it lands anyway</h4><p>${esc(x.ifItLands)}</p>
 ${x.sideAnswer?.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).length?`<p class="st-board"><b>Side answer:</b> ${x.sideAnswer.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).map(([c,n])=>link(c)+(n>1?' ×'+n:'')).join(' · ')}</p>`:''}${cardsRow(x.cards)}</article>`}).join('')}</div>
-<p class="muted small">${esc(prac.source)}</p>`}
+${CREDIT}`}
  const showBtns=()=>`<div class="st-qnav"><button type="button" data-pstep="-1" ${pi===0?'disabled':''}>‹ Back</button>${reveal?'':'<button type="button" class="st-watch" data-reveal>Show answer</button>'}<button type="button" ${reveal?'class="st-watch"':''} data-pstep="1" ${pi===(prac[pk].length-1)?'disabled':''}>Next ›</button></div>`;
  const ol=a=>`<ol>${(a||[]).map(x=>`<li>${esc(String(x).replace(/^\d+\.\s*/,''))}</li>`).join('')}</ol>`;
  const field=f=>[...(f.monsters||[]).map(m=>m.code?nm(m.code)+(m.pos&&m.pos!=='atk'?' ('+m.pos+')':''):m.name+(m.pos&&m.pos!=='atk'?' ('+m.pos+')':'')),...(f.spellTrap||[]).map(c=>(c.code?nm(c.code):c.name)+(c.set?' (Set)':'')),...(f.field?[typeof f.field==='number'?nm(f.field):f.field]:[])];
@@ -158,9 +160,9 @@ ${hint?`<p class="st-sensei"><b>Hint:</b> ${esc(x.hint)}</p>`:reveal?'':'<p><but
  function practiceTab(){if(!prac)return noExt;const L=prac[pk];if(!L?.length)return noExt;pi=Math.min(pi,L.length-1);const x=L[pi],it=practiceItem(x);
   return `<p class="st-lead">Try it yourself first, then tap <b>Show answer</b>. Nothing is saved.</p>
 <div class="st-chips" role="group" aria-label="Practice type">${PKINDS.map(([k,l])=>`<button type="button" data-pk="${k}" aria-pressed="${k===pk}">${l} · ${prac[k]?.length||0}</button>`).join('')}</div>
-<div class="st-qbar"><span>${esc(x.id)} · ${pi+1} of ${L.length}</span></div>
+<div class="st-qbar"><span title="${esc(x.id)}">${pi+1} of ${L.length}</span></div>
 <section class="st-q st-prac">${it.q}${reveal?`<div class="st-answer">${it.a}</div>`:''}${showBtns()}</section>
-<p class="muted small">${esc(prac.source)}</p>`}
+${CREDIT}`}
  function pathTab(){const P=prac?.path;if(!P?.length)return noExt;const d=P[day];
   const go=s=>{if(s.what==='study'&&PATH_TAB[s.ref])return `<button type="button" class="st-link" data-go-tab="${PATH_TAB[s.ref]}">Open ${esc(s.ref)}</button>`;
    if(s.what==='theatre'&&BRANDED_ROUTES.some(r=>r.id===s.ref))return `<button type="button" class="st-link" data-watch="${esc(s.ref)}">▶ Watch ${esc(BRANDED_ROUTES.find(r=>r.id===s.ref).title)}</button>`;
@@ -172,11 +174,11 @@ ${hint?`<p class="st-sensei"><b>Hint:</b> ${esc(x.hint)}</p>`:reveal?'':'<p><but
 <div class="st-chips" role="group" aria-label="Day">${P.map((x,i)=>`<button type="button" data-day="${i}" aria-pressed="${i===day}">Day ${x.day}</button>`).join('')}</div>
 <section class="st-plan"><h3>Day ${d.day}: ${esc(d.goal)}</h3><ol class="st-pathsteps">${d.steps.map(s=>`<li><span class="st-pill">${s.minutes} min</span> ${go(s)}<br><span class="muted">${esc(s.note)}</span></li>`).join('')}</ol>
 <h4>Check yourself</h4><ol>${d.check.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><p class="st-sensei"><b>If you're stuck:</b> ${esc(d.ifStuck)}</p></section>
-<p class="muted small">${esc(prac.source)}</p>`}
+${CREDIT}`}
  const noNotes='<p class="st-empty">These notes did not load. Check the connection and open Study again.</p>';
  /* notes.json html is pre-escaped at build time (see header note) */
  function notesTab(k,intro){const n=notes?.[k];if(!n)return noNotes;
-  return `<p class="st-lead">${intro}</p><p class="st-scope">${n.lead}</p><div class="st-md">${n.html}</div><p class="muted small">${esc(notes.source)}</p>`}
+  return `<p class="st-lead">${intro}</p><p class="st-scope">${n.lead}</p><div class="st-md">${n.html}</div>${CREDIT}`}
  function quizTab(){const Q=notes?.quiz;if(!Q?.length)return noNotes;const q=Q[qi],a=answers[qi],sc=quizScore(Q,answers);
   const letter=i=>String.fromCharCode(65+i);
   return `<p class="st-lead">${Q.length} short scenarios from your own deck. Pick the best play; you'll see why each answer is right or wrong.</p>
@@ -186,7 +188,7 @@ ${hint?`<p class="st-sensei"><b>Hint:</b> ${esc(x.hint)}</p>`:reveal?'':'<p><but
   return `<button type="button" class="st-qc${st}" data-qa="${i}" ${a!=null?'aria-disabled="true"':''}><b>${letter(i)}</b><span>${esc(c)}${a!=null?`<small>${esc(i===q.best?q.why:q.wrong[i])}</small>`:''}</span></button>`}).join('')}</div>
 ${a!=null?`<p class="st-qres ${a===q.best?'ok':'no'}">${a===q.best?'Right!':'Not quite.'} Best: ${letter(q.best)}. ${esc(q.why)}</p>${q.src?.length?`<p class="muted small">Sources: ${q.src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`).join(' · ')}</p>`:''}`:''}
 <div class="st-qnav"><button type="button" data-qstep="-1" ${qi===0?'disabled':''}>‹ Back</button>${sc.done===Q.length?'<button type="button" data-qreset>Start again</button>':''}<button type="button" class="st-watch" data-qstep="1" ${qi===Q.length-1?'disabled':''}>Next ›</button></div></section>
-<p class="muted small">${esc(notes.source)}</p>`}
+${CREDIT}`}
  function render(){if(!data)return;dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
   body.innerHTML=tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():sideTab()}
  function openSheet(code){const m=data.main.find(x=>x.code===code),x=data.extra.find(y=>y.code===code),s=data.sideNotesV10?.[code];
