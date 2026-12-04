@@ -2,8 +2,8 @@
 // route specs.json", 3 Dec 2026). Captions are dot's step captions word for word; where dot split one engine action into two
 // captions that would show an empty step, the two captions are joined (Quem's draw + Sage summon, F&V's activate + destroy,
 // Azure's pass + your draw). Picks, stacking and expect: Claude, 3 Dec 21:15. Every route here plays to the end on the real
-// engine (duel.mjs unchanged) in Node before it is listed. Not here yet: enc-opening-cartesia (engine asks Quem's target
-// before Granguignol, so the spec's chain order can't be shown as written). enc-white-fv added 4 Dec 09:15 (see its comment). enc-one-card-aluber is the live one-card-aluber route.
+// engine (duel.mjs unchanged) in Node before it is listed. enc-opening-cartesia added 4 Dec 12:15 (engine
+// chain order differs from the spec at steps 5-6; see its comment). enc-white-fv added 4 Dec 09:15 (see its comment). enc-one-card-aluber is the live one-card-aluber route.
 const FUSE=[{act:/^Activate · Branded Fusion/},{cards:['Lubellion the Searing Dragon']},{cards:['Fallen of Albaz','Aluber the Jester of Despia']}];
 const LUB=[{act:/^Activate · Lubellion/},{cards:['Ghost Ogre & Snow Rabbit']}];
 const MJ=[{cards:['Mirrorjade the Iceblade Dragon']},{cards:['Fallen of Albaz','Lubellion the Searing Dragon']},{idle:true}];
@@ -227,4 +227,20 @@ export const ENC_ROUTES=[
    {caption:'Resolve Albaz with Sage to summon Albion the Sanctifire Dragon.',picks:[{cards:['Albion the Sanctifire Dragon']},{cards:['Sage with Eyes of Blue']},{settle:true}]},
    {caption:'In a separate legal fast-effect window, activate the Set The Fallen & The Virtuous in revival mode, targeting Albaz in GY.',picks:[{opp:true,act:/^Enter Battle Phase/},{act:/^(Activate|Chain) · The Fallen & The Virtuous/},{act:/^Special Summon 1 monster from either GY/},{cards:['Fallen of Albaz']}]},
    {caption:'Resolve the revival; do not try a second use of Albaz\u2019s once-per-turn effect.',picks:[{opp:true,act:/^Do not chain/},{settle:true}]}],
-  expect:{monsters:['Fallen of the White Dragon','Albion the Sanctifire Dragon','Fallen of Albaz'],hand:['Fallen of the White Dragon','Ash Blossom & Joyous Spring','Droll & Lock Bird'],grave:['Titaniklad the Ash Dragon','Incredible Ecclesia, the Virtuous','Ghost Ogre & Snow Rabbit','The Fallen & The Virtuous']}}].map(r=>({...r,group:'enc'}));
+  expect:{monsters:['Fallen of the White Dragon','Albion the Sanctifire Dragon','Fallen of Albaz'],hand:['Fallen of the White Dragon','Ash Blossom & Joyous Spring','Droll & Lock Bird'],grave:['Titaniklad the Ash Dragon','Incredible Ecclesia, the Virtuous','Ghost Ogre & Snow Rabbit','The Fallen & The Virtuous']}},
+ // 4 Dec 12:15 (Claude, scheduled): enc-opening-cartesia. Captions 1-4 and 8-9 are dot's word for word; dot's step 7
+ // ("Decline Albaz's summon effect") is joined onto step 6 because the engine asks nothing there, so it would be an empty
+ // step. Steps 5-6 are Claude's wording: when Granguignol is Fusion Summoned, the engine (duel.mjs, unchanged) offers Quem's trigger first and only
+ // lets Granguignol chain to it; declining Quem there loses it. So the Chain is Quem CL1 -> Granguignol CL2, not dot's
+ // Granguignol CL1 -> Quem CL2. Both orders are legal stacks of simultaneous optional triggers in paper and end on dot's board.
+ {id:'enc-opening-cartesia',deck:'branded',first:true,title:'Quem keeps a body while Cartesia fuses',
+  hand:['Branded Opening','Blazing Cartesia, the Virtuous','Droll & Lock Bird','Ghost Ogre & Snow Rabbit','Ash Blossom & Joyous Spring'],
+  steps:[{caption:'Opening discards Droll on resolution and summons Quem in Defense.',picks:[{act:/^Activate · Branded Opening/},{cards:['Droll & Lock Bird']},{cards:['Guiding Quem, the Virtuous']},{act:/Special Summon/}]},
+   {caption:'Quem sends Albaz from Deck to GY.',picks:[{act:/Guiding Quem/},{cards:['Fallen of Albaz']}]},
+   {caption:'Use Cartesia\u2019s hand Ignition Effect in an open Main Phase to Special Summon her.',picks:[{act:/^(Activate|Special Summon) · Blazing Cartesia/}]},
+   {caption:'Cartesia fuses herself plus LIGHT Ghost Ogre from hand for Granguignol.',picks:[{act:/Blazing Cartesia/},{cards:['Granguignol the Dusk Dragon']},{cards:['Blazing Cartesia, the Virtuous','Ghost Ogre & Snow Rabbit']}]},
+   {caption:'Granguignol leaving the Extra Deck triggers Quem, and its Fusion Summon triggers Granguignol, at the same time. Quem goes on the Chain first, targeting Albaz in the GY, and Granguignol chains to it. (In paper you may also stack them Granguignol first, Quem second; this simulator always asks for Quem first.)',picks:[{yes:true},{cards:['Fallen of Albaz']},{act:/Granguignol/}]},
+   {caption:'Resolve the Chain backwards: Granguignol sends Titaniklad from the Extra Deck, then Quem summons Albaz. Decline Albaz\u2019s summon effect.',picks:[{cards:['Titaniklad the Ash Dragon']},{settle:true}]},
+   {caption:'In the End Phase, Titaniklad adds Fallen of the White Dragon from the Deck; the original Fallen of Albaz remains on the field.',picks:[{act:/^End turn/},{act:/Titaniklad/},{cards:['Fallen of the White Dragon']},{act:/^Add the card/}]},
+   {caption:'End Phase Cartesia returns to hand.',picks:[{act:/Blazing Cartesia/},{settle:true}]}],
+  expect:{monsters:['Guiding Quem, the Virtuous','Granguignol the Dusk Dragon','Fallen of Albaz'],hand:['Ash Blossom & Joyous Spring','Fallen of the White Dragon','Blazing Cartesia, the Virtuous'],grave:['Branded Opening','Droll & Lock Bird','Ghost Ogre & Snow Rabbit','Titaniklad the Ash Dragon']}}].map(r=>({...r,group:'enc'}));

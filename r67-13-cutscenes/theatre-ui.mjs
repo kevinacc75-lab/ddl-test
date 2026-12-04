@@ -3,7 +3,7 @@
 // and pauses after each step; this file is only the picker and the caption bar. It drives the app's own buttons (#start,
 // #pause, #new) and the journal rewind, so app.mjs keeps its own duel logic.
 import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
-export const THEATRE_DECKS=[{deck:'branded',name:"Kevy's Branded Deck",short:'Branded',routes:BRANDED_ROUTES,pending:3,pendingText:'3 more Branded combos are written but not shown yet: Aluber + Cartesia (being re-sequenced so Cartesia comes after the Chain), Ghost Mourner + Albaz (Ghost Mourner is not in your deck list), and one Encyclopedia line that needs more engine work: Opening + Cartesia (the Chain order).'}];
+export const THEATRE_DECKS=[{deck:'branded',name:"Kevy's Branded Deck",short:'Branded',routes:BRANDED_ROUTES,pending:2,pendingText:'2 more Branded combos are written but not shown yet: Aluber + Cartesia (being re-sequenced so Cartesia comes after the Chain) and Ghost Mourner + Albaz (written for the old list; Ghost Mourner is now in your Side Deck).'}];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Which caption to show for a theatre state (pure; tested in Node).
