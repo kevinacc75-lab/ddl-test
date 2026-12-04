@@ -6,7 +6,7 @@ export function installShell({preferences,applyPreferences,sound,presentation,ge
  /* 5 Dec (Seto RELAY-508 #7): show which preview build this is, so a bug report can name it. The label is the service-worker
     cache name (bumped for every preview), read from sw.js, shown on the TEST badge and in Help · About. */
  fetch('./sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/CACHE_PREFIX\+'([^']+)'/);if(!m)return;const id=m[1],b=document.querySelector('.release.test-badge');
-  if(b){b.textContent='TEST r67.13 · '+id.replace(/^\d{4}-/,'');b.title='Preview build '+id+' (details in Help · About)'}
+  if(b){/* 5 Dec 00:40: the full name pushed Help off the top bar at 1180 wide; it shows on wide screens only (CSS) */const sm=document.createElement('small');sm.className='badge-build';sm.textContent=' · '+id.replace(/^\d{4}-/,'');b.textContent='TEST r67.13';b.append(sm);b.title='Preview build '+id+' (details in Help · About)'}
   const stamp=()=>{const a=document.getElementById('about-build');if(a&&!a.querySelector('.build-id')){const s=document.createElement('span');s.className='build-id';s.textContent=' · Preview build: '+id;a.append(s)}};
   document.getElementById('help')?.addEventListener('click',()=>setTimeout(stamp,0))}).catch(()=>{});
 let portraitOverride=true/* r62 (ChatGPT declutter r2, Akiza's playtest): phones held upright open straight into the portrait duel overview instead of a "Rotate for the duel field" wall; landscape still works as before */,gesture=null,pressTimer,bookmarks=[],lastSummary=-1;try{bookmarks=JSON.parse(localStorage.getItem('lab-bookmarks-v2')||'[]')}catch{}

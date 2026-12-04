@@ -143,9 +143,14 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
   try{const v=$('#victory-scene');if(v?.open)v.close()}catch{}
   a.value=M.a;a.dispatchEvent(new Event('change'));b.value=M.b;b.dispatchEvent(new Event('change'));mode.value='watch';mode.dispatchEvent(new Event('change'));if(first)first.value=String(nx.first);if(seat){seat.value='0';seat.dispatchEvent(new Event('change'))}if(seed)seed.value='';
   setPace(M.pace);{const lh=$('#learn-hold');if(lh?.checked){lh.checked=false;lh.dispatchEvent(new Event('change'))}}/* dot's triage: Learn hold pauses Watch after every play */globalThis.__ddlTheatre=null;globalThis.__ddlMatchup={sides};globalThis.__ddlClipPolicy=M.pace==='watch'?{max:1,used:0,allow:new Set(ids.map(id=>DECKS.find(d=>d.id===id)?.boss).filter(Boolean))}:{max:0,used:0,allow:new Set()};/* one signature clip (each deck's boss) per duel at Watch; none at Quick / Results */document.body.classList.add('in-matchup');bar.hidden=false;head();say(opening);
-  $('#start').click()}
+  showCover(`Setting up Game ${nx.index+1}…`);$('#start').click()}
+ /* 5 Dec (Seto RELAY-508 #1): at Watch pace game 1's final board/log stayed on screen under the Game 2 heading until the new
+    duel's first state arrived. Cover the field until the new game's first state is seen (or 25 s, whichever comes first). */
+ const cover=document.createElement('div');cover.id='mr-cover';cover.hidden=true;cover.setAttribute('role','status');document.body.append(cover);let coverT=0;
+ function showCover(t){cover.textContent=t;cover.hidden=false;clearTimeout(coverT);coverT=setTimeout(hideCover,25000)}
+ function hideCover(){cover.hidden=true;clearTimeout(coverT)}
 
- function finish(){panel.onpointerdown=null;panel.onscroll=null;const s=summarize(M,names());try{panel.close()}catch{}
+ function finish(){hideCover();panel.onpointerdown=null;panel.onscroll=null;const s=summarize(M,names());try{panel.close()}catch{}
   const g=s.games.map(x=>`<li><b>Game ${x.n}:</b> ${esc(x.winner)}${x.winner==='Draw'?'':' wins'} · ${esc(x.first)} went first · ${x.turns} turns · final LP ${x.lp?.join(' / ')||'?'}${x.reason?' · '+esc(x.reason):''}${(x.sided||[]).some(Boolean)?' · sided':''}</li>`).join('');
   panel.innerHTML=`<p class="eyebrow">MATCH SUMMARY</p><h2>${s.winnerName?esc(s.winnerName)+' wins the match':'The match ends in a draw'}</h2><p class="mr-big">${esc(names()[0])} ${s.score[0]} – ${s.score[1]} ${esc(names()[1])}</p><ol class="mr-games">${g}</ol>
 ${s.turning?`<h3>Turning point</h3><p>Game ${s.turning.game}, turn ${s.turning.turn}: the largest recorded damage swing was ${s.turning.amount} LP${s.turning.text?' — '+esc(s.turning.text.replace(/[.!]+$/,'')):''}.</p>`:''}
@@ -165,7 +170,7 @@ ${momentList(M.a,M.b)}`;
   const hold=()=>{if(held)return;held=true;if(c)c.textContent='(when you are ready)'};panel.onpointerdown=e=>{if(!e.target.closest?.('[data-mr]'))hold()};panel.onscroll=hold;
   const t=setInterval(()=>{if(!panel.open||M?.cur!==g){clearInterval(t);return}if(held)return;left--;if(c)c.textContent='('+left+')';if(left<=0){clearInterval(t);panel.close();launch()}},1000);if(c)c.textContent='('+left+')'}
 
- function endMatch(){M=null;queue=[];bar.hidden=true;document.body.classList.remove('in-matchup');globalThis.__ddlMatchup=null;globalThis.__ddlClipPolicy=null;restore();try{panel.close()}catch{}}
+ function endMatch(){hideCover();M=null;queue=[];bar.hidden=true;document.body.classList.remove('in-matchup');globalThis.__ddlMatchup=null;globalThis.__ddlClipPolicy=null;restore();try{panel.close()}catch{}}
  panel.addEventListener('click',e=>{const km=e.target.closest('[data-mr-moment]');if(km){watchMoment(km.dataset.mrMoment);return}const b=e.target.closest('[data-mr]');if(!b)return;const k=b.dataset.mr;
   if(k==='next'){panel.close();launch()}
   else if(k==='again'){const keep={a:M.a,b:M.b,bestOf:M.bestOf,pace:M.pace,side:M.side,talk:M.talk};panel.close();M={...keep,score:[0,0],games:[],cur:null};launch()}
@@ -178,7 +183,7 @@ ${momentList(M.a,M.b)}`;
  document.addEventListener('click',e=>{if(!M)return;const t=e.target.closest?.('#new,#controls-new,#theatre-open');if(t&&e.isTrusted)endMatch()},true);
 
  window.addEventListener('duel-state',e=>{const x=e.detail?.msg;if(!M||M.done||!M.cur||x?.type!=='state'||x.theatre)return;const g=M.cur,st=x.state;if(!st)return;
-  if(!g.seen){if(st.turn>2||st.finished)return;g.seen=true}/* ignore a stale state from the previous game */
+  if(!g.seen){if(st.turn>2||st.finished)return;g.seen=true;hideCover()}/* ignore a stale state from the previous game */
   if(g.winner!=null||g.over)return;
   const hooks=hooksFrom(x.events||[],g.ctx);
   for(const ev of x.events||[]){if(ev.type==='summon'&&g.ctx.name(ev.code))g.plays[ev.player]?.push(g.ctx.name(ev.code));if(ev.type==='activate'&&!ev.private&&g.ctx.name(ev.code))g.plays[ev.player]?.push(g.ctx.name(ev.code))}
