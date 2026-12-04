@@ -145,7 +145,7 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
   setPace(M.pace);{const lh=$('#learn-hold');if(lh?.checked){lh.checked=false;lh.dispatchEvent(new Event('change'))}}/* dot's triage: Learn hold pauses Watch after every play */globalThis.__ddlTheatre=null;globalThis.__ddlMatchup={sides};document.body.classList.add('in-matchup');bar.hidden=false;head();say(opening);
   $('#start').click()}
 
- function finish(){const s=summarize(M,names());try{panel.close()}catch{}
+ function finish(){panel.onpointerdown=null;panel.onscroll=null;const s=summarize(M,names());try{panel.close()}catch{}
   const g=s.games.map(x=>`<li><b>Game ${x.n}:</b> ${esc(x.winner)}${x.winner==='Draw'?'':' wins'} · ${esc(x.first)} went first · ${x.turns} turns · final LP ${x.lp?.join(' / ')||'?'}${x.reason?' · '+esc(x.reason):''}${(x.sided||[]).some(Boolean)?' · sided':''}</li>`).join('');
   panel.innerHTML=`<p class="eyebrow">MATCH SUMMARY</p><h2>${s.winnerName?esc(s.winnerName)+' wins the match':'The match ends in a draw'}</h2><p class="mr-big">${esc(names()[0])} ${s.score[0]} – ${s.score[1]} ${esc(names()[1])}</p><ol class="mr-games">${g}</ol>
 ${s.turning?`<h3>Turning point</h3><p>Game ${s.turning.game}, turn ${s.turning.turn}: the largest recorded damage swing was ${s.turning.amount} LP${s.turning.text?' — '+esc(s.turning.text.replace(/[.!]+$/,'')):''}.</p>`:''}
@@ -159,7 +159,11 @@ ${momentList(M.a,M.b)}`;
   panel.innerHTML=`<p class="eyebrow">GAME ${g.index+1} RESULT</p><h2>${g.unfinished?'Game '+(g.index+1)+' didn’t finish, so it is played again':g.winner==null?'Game '+(g.index+1)+' ends in a draw':esc(n[g.winner])+' wins game '+(g.index+1)}</h2><p class="mr-big">${esc(n[0])} ${M.score[0]} – ${M.score[1]} ${esc(n[1])}</p><p>${g.turns} turns · final LP ${g.lp?.join(' / ')}${g.reason?' · '+esc(g.reason):''}</p>
 <h3>Game ${nx.index+1}: ${esc(n[nx.first])} goes first</h3>${M.side?`<ul class="mr-side">${preview}</ul>`:''}<div class="mr-actions"><button type="button" data-mr="next" class="primary">▶ Watch game ${nx.index+1} <span class="mr-count"></span></button><button type="button" data-mr="end">✕ End match</button></div>`;
   try{panel.showModal()}catch{panel.setAttribute('open','')}
-  let left=M.pace==='watch'?12:6;const c=panel.querySelector('.mr-count');const t=setInterval(()=>{if(!panel.open||M?.cur!==g){clearInterval(t);return}left--;if(c)c.textContent='('+left+')';if(left<=0){clearInterval(t);panel.close();launch()}},1000);if(c)c.textContent='('+left+')'}
+  /* 4 Dec 22:30 (Seto playtest via dot: "about five seconds, couldn't read the Side cards"): 15 s at Watch, 10 s otherwise,
+     and any touch or scroll on the panel stops the countdown so the player starts the next game when ready */
+  let left=M.pace==='watch'?15:10,held=false;const c=panel.querySelector('.mr-count');
+  const hold=()=>{if(held)return;held=true;if(c)c.textContent='(when you are ready)'};panel.onpointerdown=e=>{if(!e.target.closest?.('[data-mr]'))hold()};panel.onscroll=hold;
+  const t=setInterval(()=>{if(!panel.open||M?.cur!==g){clearInterval(t);return}if(held)return;left--;if(c)c.textContent='('+left+')';if(left<=0){clearInterval(t);panel.close();launch()}},1000);if(c)c.textContent='('+left+')'}
 
  function endMatch(){M=null;queue=[];bar.hidden=true;document.body.classList.remove('in-matchup');globalThis.__ddlMatchup=null;restore();try{panel.close()}catch{}}
  panel.addEventListener('click',e=>{const km=e.target.closest('[data-mr-moment]');if(km){watchMoment(km.dataset.mrMoment);return}const b=e.target.closest('[data-mr]');if(!b)return;const k=b.dataset.mr;
