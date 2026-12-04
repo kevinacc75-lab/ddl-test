@@ -1,0 +1,602 @@
+[
+  {
+    "term": "Activate",
+    "plain": "To activate a card or effect is to start its use and put it on a Chain.",
+    "example": "Activating Branded Fusion is different from placing it face-down on the field.",
+    "card": "Branded Fusion"
+  },
+  {
+    "term": "Activation condition",
+    "plain": "An activation condition tells you when or in what situation you are allowed to use an effect.",
+    "example": "Fallen of Albaz needs to have just been Normal or Special Summoned, outside the Damage Step, for its Fusion effect window.",
+    "card": "Fallen of Albaz"
+  },
+  {
+    "term": "ATK",
+    "plain": "ATK is the attack power a monster normally uses in battle while it is in Attack Position.",
+    "example": "The Three Champions of Swordsoul can find an eligible Spellcaster whose ATK and DEF match.",
+    "card": "The Three Champions of Swordsoul"
+  },
+  {
+    "term": "Attack Position",
+    "plain": "A face-up Attack Position monster is placed upright and can normally declare an attack.",
+    "example": "Mirrorjade the Iceblade Dragon in Attack Position uses its ATK when it battles.",
+    "card": "Mirrorjade the Iceblade Dragon"
+  },
+  {
+    "term": "Attribute",
+    "plain": "Attribute is the symbol that identifies a monster as LIGHT, DARK or another elemental group.",
+    "example": "Lubellion the Searing Dragon's recipe needs a DARK monster in addition to an Albaz-name monster.",
+    "card": "Lubellion the Searing Dragon"
+  },
+  {
+    "term": "Back row",
+    "plain": "Back row is player shorthand for the Spell & Trap Zones and the cards in them.",
+    "example": "One Set Infinite Impermanence can be your back-row answer.",
+    "card": "Infinite Impermanence"
+  },
+  {
+    "term": "Banish",
+    "plain": "To banish a card is to move it to the banishment area instead of to the Graveyard.",
+    "example": "Cosmic Cyclone banishes a Spell or Trap rather than destroying it.",
+    "card": "Cosmic Cyclone"
+  },
+  {
+    "term": "Battle damage",
+    "plain": "Battle damage is Life Points lost because of an attack.",
+    "example": "Garura, Wings of Resonant Life doubles battle damage the opponent would take from battles involving it.",
+    "card": "Garura, Wings of Resonant Life"
+  },
+  {
+    "term": "Battle Phase",
+    "plain": "The Battle Phase is the part of the turn in which your monsters can attack.",
+    "example": "A face-up Attack Position Mirrorjade the Iceblade Dragon can attack if nothing is stopping it.",
+    "card": "Mirrorjade the Iceblade Dragon"
+  },
+  {
+    "term": "Board breaker",
+    "plain": "A board breaker is an answer that weakens or removes a field the opponent has already built.",
+    "example": "Super Polymerization can use opposing monsters when there is a matching Fusion recipe.",
+    "card": "Super Polymerization"
+  },
+  {
+    "term": "Chain",
+    "plain": "A Chain is the list of activated cards or effects waiting to resolve.",
+    "example": "Branded Fusion followed by the opponent's Ash Blossom & Joyous Spring forms a two-link Chain.",
+    "card": "Branded Fusion"
+  },
+  {
+    "term": "Chain Link",
+    "plain": "A Chain Link is one numbered activation in a Chain.",
+    "example": "If Ash Blossom & Joyous Spring answers Branded Fusion directly, the Spell is Chain Link 1 and the monster effect is Chain Link 2.",
+    "card": "Ash Blossom & Joyous Spring"
+  },
+  {
+    "term": "Choke point",
+    "plain": "A choke point is the place where one interruption is most likely to stop a longer plan.",
+    "example": "If a hand depends on Branded Fusion, that Spell can be the choke point Ash Blossom & Joyous Spring aims to stop.",
+    "card": "Branded Fusion"
+  },
+  {
+    "term": "Colon (:)",
+    "plain": "A colon in modern card text separates an activation condition or timing from the instructions that follow.",
+    "example": "Aluber the Jester of Despia's text before the colon tells you that the search starts after its Normal or Special Summon.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Column",
+    "plain": "A column is a vertical line of spaces on the board.",
+    "example": "Set Infinite Impermanence in the same physical column as the Spell you want it to affect, and give it a legal monster target.",
+    "card": "Infinite Impermanence"
+  },
+  {
+    "term": "Continuous effect",
+    "plain": "A continuous effect applies while its listed conditions hold, without needing to start a Chain each time.",
+    "example": "Titaniklad the Ash Dragon's ATK gain tied to the original Levels of its Fusion Materials does not need a Chain of its own.",
+    "card": "Titaniklad the Ash Dragon"
+  },
+  {
+    "term": "Control",
+    "plain": "You control the cards on your side of the field, even if they belong to the other player.",
+    "example": "An opponent who takes your Mirrorjade the Iceblade Dragon controls it, but you still own it.",
+    "card": "Mirrorjade the Iceblade Dragon"
+  },
+  {
+    "term": "Cost",
+    "plain": "A cost is paid to activate an effect and stays paid even if the effect is stopped.",
+    "example": "Discard a card to activate Fallen of Albaz; a negate does not give your discard back.",
+    "card": "Fallen of Albaz"
+  },
+  {
+    "term": "Damage Step",
+    "plain": "The Damage Step is the part of battle that handles damage and battle destruction, with tighter rules on which effects can activate.",
+    "example": "Fallen of Albaz cannot activate its summon effect in the Damage Step.",
+    "card": "Fallen of Albaz"
+  },
+  {
+    "term": "DEF",
+    "plain": "DEF is the number normally used when a monster in Defense Position is attacked.",
+    "example": "An attack weaker than a defender's DEF normally hurts the attacking player rather than destroying the defender.",
+    "card": null
+  },
+  {
+    "term": "Defense Position",
+    "plain": "A Defense Position monster is placed sideways and normally uses its DEF rather than its ATK when attacked.",
+    "example": "Branded Opening puts a monster in Defense Position if you choose its Special Summon option.",
+    "card": "Branded Opening"
+  },
+  {
+    "term": "Destroy",
+    "plain": "To destroy a card is to remove it by battle or an effect that specifically destroys, normally sending it to the Graveyard.",
+    "example": "Ghost Ogre & Snow Rabbit destroys a qualifying card but does not automatically negate its effect.",
+    "card": "Ghost Ogre & Snow Rabbit"
+  },
+  {
+    "term": "Detach",
+    "plain": "To detach is to take a material from beneath an Xyz Monster and usually send it to the Graveyard.",
+    "example": "A card used as Xyz Material is not a separate monster on the field, even before it detaches.",
+    "card": null
+  },
+  {
+    "term": "Direct attack",
+    "plain": "A direct attack is an attack on the player's Life Points instead of on a monster.",
+    "example": "If nothing prevents it and the opponent has no monsters, Mirrorjade the Iceblade Dragon can attack them directly.",
+    "card": "Mirrorjade the Iceblade Dragon"
+  },
+  {
+    "term": "Discard",
+    "plain": "To discard a card is to move it from your hand as a cost or part of an effect, normally to the Graveyard.",
+    "example": "Branded Opening does not discard at activation; it discards when its effect resolves.",
+    "card": "Branded Opening"
+  },
+  {
+    "term": "Draw Phase",
+    "plain": "The Draw Phase starts your turn and is normally when you draw one card.",
+    "example": "If you go second, you can draw a fresh card before deciding how to use Aluber the Jester of Despia.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Duel",
+    "plain": "A duel is one game of Yu-Gi-Oh! between two players.",
+    "example": "You and the other player start a new duel with fresh hands and Life Points.",
+    "card": null
+  },
+  {
+    "term": "Effect Monster",
+    "plain": "An Effect Monster has a monster effect written on its card.",
+    "example": "Aluber the Jester of Despia has an effect that can find a Branded Spell or Trap when he is Normal or Special Summoned.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "End Phase",
+    "plain": "The End Phase is the final part of your turn, when end-of-turn effects happen.",
+    "example": "Titaniklad the Ash Dragon can find follow-up that End Phase if it was sent to your Graveyard that turn and is still there.",
+    "card": "Titaniklad the Ash Dragon"
+  },
+  {
+    "term": "Extender",
+    "plain": "An extender is a card that keeps your play going after you have started it.",
+    "example": "Fallen of the White Dragon can Special Summon an eligible Ecclesia when summoned, giving you a second monster.",
+    "card": "Fallen of the White Dragon"
+  },
+  {
+    "term": "Extra Deck",
+    "plain": "The Extra Deck is a separate pile holding Fusion, Synchro, Xyz and Link Monsters, and some face-up Pendulum Monsters may join it during play.",
+    "example": "Mirrorjade the Iceblade Dragon starts in your Extra Deck and normally comes out by Fusion Summon.",
+    "card": "Mirrorjade the Iceblade Dragon"
+  },
+  {
+    "term": "Extra Monster Zone",
+    "plain": "The two Extra Monster Zones are shared spaces that can be used for eligible summons from the Extra Deck.",
+    "example": "A Fusion Summoned Mirrorjade the Iceblade Dragon can normally go into a Main Monster Zone instead.",
+    "card": "Mirrorjade the Iceblade Dragon"
+  },
+  {
+    "term": "Face-down",
+    "plain": "A face-down card shows its back, so the opponent normally cannot see its identity.",
+    "example": "A Set Super Polymerization sits face-down until you activate or reveal it.",
+    "card": "Super Polymerization"
+  },
+  {
+    "term": "Face-down banished",
+    "plain": "You can inspect your own face-down banished cards, but their names, Types and Attributes cannot be used for effects that ask for those details.",
+    "example": "Lubellion the Searing Dragon can use suitable face-up banished cards as materials, not face-down ones.",
+    "card": "Lubellion the Searing Dragon"
+  },
+  {
+    "term": "Face-up",
+    "plain": "A face-up card shows its identity and usually applies effects that work while it is face-up.",
+    "example": "The destruction option of The Fallen & The Virtuous needs a face-up target.",
+    "card": "The Fallen & The Virtuous"
+  },
+  {
+    "term": "Field",
+    "plain": "The field is the play area where both players place monsters, Spells and Traps.",
+    "example": "A face-up monster and a Set copy of The Fallen & The Virtuous are both cards on the field.",
+    "card": "The Fallen & The Virtuous"
+  },
+  {
+    "term": "Field Zone",
+    "plain": "Your Field Zone is the space for your Field Spell, separate from the five Spell & Trap Zones.",
+    "example": "A Field Spell goes in the Field Zone instead of taking a space in your back row.",
+    "card": null
+  },
+  {
+    "term": "Flip Summon",
+    "plain": "A Flip Summon manually turns your face-down Defense Position monster to face-up Attack Position when rules allow.",
+    "example": "Flipping up a Set Aluber the Jester of Despia this way does not meet his Normal or Special Summon condition.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Follow-up",
+    "plain": "Follow-up is a card or play you save or gain for a later turn.",
+    "example": "Titaniklad the Ash Dragon can add Fallen of Albaz in the End Phase to give you another play next turn.",
+    "card": "Titaniklad the Ash Dragon"
+  },
+  {
+    "term": "Fusion Material",
+    "plain": "Fusion Materials are the cards used to satisfy a Fusion Monster's recipe.",
+    "example": "Mirrorjade the Iceblade Dragon needs an Albaz-name monster plus a separate monster that is a Fusion, Synchro, Xyz or Link Monster.",
+    "card": "Mirrorjade the Iceblade Dragon"
+  },
+  {
+    "term": "Fusion Summon",
+    "plain": "A Fusion Summon uses a Fusion effect and eligible materials to bring a Fusion Monster out of the Extra Deck.",
+    "example": "Branded Fusion can use two eligible monsters, including monsters in your Deck, to make a Fusion.",
+    "card": "Branded Fusion"
+  },
+  {
+    "term": "Going first",
+    "plain": "Going first means taking the first turn without a normal draw or a Battle Phase on that turn.",
+    "example": "Start with Branded Fusion and build an answer for the other player's turn.",
+    "card": "Branded Fusion"
+  },
+  {
+    "term": "Going second",
+    "plain": "Going second means the opponent takes the first turn and you get a normal draw on your first turn.",
+    "example": "You might draw Super Polymerization as your sixth card and use their monsters as materials.",
+    "card": "Super Polymerization"
+  },
+  {
+    "term": "Graveyard (GY)",
+    "plain": "The Graveyard is a public pile for cards sent there by rules, costs or effects.",
+    "example": "Titaniklad the Ash Dragon can have a new effect in the Graveyard after being sent from the Extra Deck.",
+    "card": "Titaniklad the Ash Dragon"
+  },
+  {
+    "term": "Hand",
+    "plain": "Your hand holds cards you can usually keep hidden until you play or reveal them.",
+    "example": "Keep Ash Blossom & Joyous Spring in hand if you want to answer a later search.",
+    "card": "Ash Blossom & Joyous Spring"
+  },
+  {
+    "term": "Hand trap",
+    "plain": "Hand trap is player shorthand for an interruption you can activate from hand, even when the card is a monster rather than a Trap.",
+    "example": "Discard Ash Blossom & Joyous Spring from hand to answer an effect that can summon from the Deck.",
+    "card": "Ash Blossom & Joyous Spring"
+  },
+  {
+    "term": "Ignition Effect",
+    "plain": "An Ignition Effect is an effect you choose to start in an open Main Phase on your own turn.",
+    "example": "Blazing Cartesia, the Virtuous has an Ignition Effect for her hand summon and a separate Main Phase Quick Effect for Fusion.",
+    "card": "Blazing Cartesia, the Virtuous"
+  },
+  {
+    "term": "Lethal",
+    "plain": "Lethal is player shorthand for a legal sequence that can reduce the opponent's Life Points to zero.",
+    "example": "Check the remaining blockers and battle damage before assuming Mirrorjade the Iceblade Dragon can end the duel.",
+    "card": "Mirrorjade the Iceblade Dragon"
+  },
+  {
+    "term": "Level",
+    "plain": "A monster's Level is normally shown by stars and matters for rules such as Tribute and Synchro Summoning.",
+    "example": "A Level 4 Incredible Ecclesia, the Virtuous and Level 4 Fallen of the White Dragon can make a Level 8 Synchro.",
+    "card": "Incredible Ecclesia, the Virtuous"
+  },
+  {
+    "term": "Life Points (LP)",
+    "plain": "Life Points are your health in a duel, and reaching zero normally means you lose.",
+    "example": "Cosmic Cyclone costs 1,000 LP to activate.",
+    "card": "Cosmic Cyclone"
+  },
+  {
+    "term": "Link Summon",
+    "plain": "A Link Summon uses eligible face-up monsters and brings a Link Monster to an Extra Monster Zone or valid linked Main Monster Zone.",
+    "example": "Before using the materials, check that a legal zone and the Link Monster's recipe are available.",
+    "card": null
+  },
+  {
+    "term": "Main Deck",
+    "plain": "The Main Deck supplies your opening hand and your normal draws.",
+    "example": "Branded Fusion starts in your Main Deck, not your Extra Deck.",
+    "card": "Branded Fusion"
+  },
+  {
+    "term": "Main Monster Zone",
+    "plain": "Each player has five Main Monster Zones for their own monsters.",
+    "example": "A Normal Summoned Aluber the Jester of Despia goes into one of your Main Monster Zones.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Main Phase",
+    "plain": "The Main Phase is when you normally Summon or Set monsters and play your slower effects.",
+    "example": "Activate Branded Fusion in an open Main Phase on your turn.",
+    "card": "Branded Fusion"
+  },
+  {
+    "term": "Main Phase 1",
+    "plain": "Main Phase 1 is the Main Phase before you would enter the Battle Phase.",
+    "example": "Use Aluber the Jester of Despia to search before you decide whether to enter battle.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Main Phase 2",
+    "plain": "Main Phase 2 comes after the Battle Phase, even if you entered battle and did not attack.",
+    "example": "After battle, Set The Fallen & The Virtuous for the next turn.",
+    "card": "The Fallen & The Virtuous"
+  },
+  {
+    "term": "Match",
+    "plain": "A match is a series of duels between the same players, usually won by the first player to win two.",
+    "example": "If each player wins a duel in a best-of-three match, play a third.",
+    "card": null
+  },
+  {
+    "term": "Matchup",
+    "plain": "A matchup is the pairing of two decks and how their game plans interact.",
+    "example": "Against Kashtira you might use Cosmic Cyclone for an active back-row threat before spending a Graveyard cost.",
+    "card": "Cosmic Cyclone"
+  },
+  {
+    "term": "Negate an activation",
+    "plain": "Negating an activation stops the activation itself, but any cost already paid stays paid.",
+    "example": "Ghost Belle & Haunted Mansion can negate the activation of an effect that can Special Summon a monster from the Graveyard.",
+    "card": "Ghost Belle & Haunted Mansion"
+  },
+  {
+    "term": "Negate an effect",
+    "plain": "Negating an effect stops what that effect would do without necessarily undoing its activation or refunding its cost.",
+    "example": "Ash Blossom & Joyous Spring can negate a qualifying Deck effect even if its player already paid a cost.",
+    "card": "Ash Blossom & Joyous Spring"
+  },
+  {
+    "term": "Non-targeting effect",
+    "plain": "An effect that does not target may still choose a card later, often while the effect is resolving.",
+    "example": "Mirrorjade the Iceblade Dragon does not choose the monster it banishes until its effect resolves.",
+    "card": "Mirrorjade the Iceblade Dragon"
+  },
+  {
+    "term": "Normal Monster",
+    "plain": "A Normal Monster is a monster marked Normal rather than Effect, so it has no printed monster effect.",
+    "example": "A Normal Monster's flavor text tells a story instead of giving it an effect.",
+    "card": null
+  },
+  {
+    "term": "Normal Set",
+    "plain": "A Normal Set places a monster from your hand face-down in Defense Position and uses your usual Normal Summon or Set for the turn.",
+    "example": "You can Set Aluber the Jester of Despia, but doing that does not activate its summon effect.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Normal Spell",
+    "plain": "A Normal Spell is ordinarily activated in an open Main Phase on your turn and goes to the Graveyard after the Chain is done.",
+    "example": "Activate Branded Fusion in your open Main Phase rather than trying to chain it to another card.",
+    "card": "Branded Fusion"
+  },
+  {
+    "term": "Normal Summon",
+    "plain": "A Normal Summon places a monster from your hand face-up in Attack Position, using your usual one Normal Summon or Set for the turn.",
+    "example": "Normal Summon Aluber the Jester of Despia to open its search effect.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Once per turn",
+    "plain": "Once per turn means there is a limit to how often you can use or activate the specified effect or card that turn.",
+    "example": "Both copies of Fallen of the White Dragon share each named limit, but the hand summon and the Ecclesia summon have separate limits.",
+    "card": "Fallen of the White Dragon"
+  },
+  {
+    "term": "Open game state",
+    "plain": "An open game state is a moment when no Chain or immediate response is pending and the turn player can take a normal action.",
+    "example": "Springans Kitt can start its hand summon in an open Main Phase on your turn if you meet its condition.",
+    "card": "Springans Kitt"
+  },
+  {
+    "term": "Opening hand",
+    "plain": "Your opening hand is the first five cards you draw before play begins.",
+    "example": "An opening hand with Aluber the Jester of Despia gives you a way to find a Branded Spell or Trap.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Optional effect",
+    "plain": "An optional effect is one you may choose to activate rather than being required to use.",
+    "example": "You can decline the original Fallen of Albaz's Fusion trigger without discarding anything.",
+    "card": "Fallen of Albaz"
+  },
+  {
+    "term": "Quick Effect",
+    "plain": "A Quick Effect is a fast monster effect you can use in an allowed window, sometimes during either player's turn.",
+    "example": "Rindbrumm the Striking Dragon can respond directly to the activated effect of a Fusion, Synchro, Xyz or Link Monster.",
+    "card": "Rindbrumm the Striking Dragon"
+  },
+  {
+    "term": "Quick-Play Spell",
+    "plain": "A Quick-Play Spell can be activated from hand on your turn or from the field on either player’s turn if you Set it on an earlier turn.",
+    "example": "Set Super Polymerization now if you want to use it next turn; you cannot activate it in the same turn you Set it.",
+    "card": "Super Polymerization"
+  },
+  {
+    "term": "Rank",
+    "plain": "An Xyz Monster has a Rank rather than a Level.",
+    "example": "A Rank 7 Xyz is not a Level 7 Tuner or non-Tuner for a regular Synchro Summon.",
+    "card": null
+  },
+  {
+    "term": "Resolve",
+    "plain": "To resolve is to carry out an activated effect, with a Chain resolving from its newest link to its oldest.",
+    "example": "Ash Blossom & Joyous Spring resolves before the Branded Fusion it answered.",
+    "card": "Ash Blossom & Joyous Spring"
+  },
+  {
+    "term": "Response window",
+    "plain": "A response window is a moment when the rules allow a player to answer with a card or effect.",
+    "example": "Wait for a Deck add to finish before looking for the Droll & Lock Bird window.",
+    "card": "Droll & Lock Bird"
+  },
+  {
+    "term": "Reveal",
+    "plain": "To reveal a card is to show its identity without necessarily moving it to another place.",
+    "example": "Branded in High Spirits asks you to reveal a monster in your hand as part of what it does.",
+    "card": "Branded in High Spirits"
+  },
+  {
+    "term": "Search",
+    "plain": "To search is player shorthand for finding an eligible card in your Deck and adding it to your hand instead of taking a normal draw.",
+    "example": "Aluber the Jester of Despia often searches Branded Fusion when you do not have it yet.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Semicolon (;)",
+    "plain": "A semicolon separates actions done when you activate, such as paying a cost or choosing a target, from what happens when it resolves.",
+    "example": "Super Polymerization's discard happens before the semicolon, so you pay it at activation.",
+    "card": "Super Polymerization"
+  },
+  {
+    "term": "Send to the Graveyard",
+    "plain": "To send a card to the Graveyard is to move it there without necessarily destroying, discarding or Tributing it.",
+    "example": "Nadir Servant sends an Extra Deck monster to the Graveyard when its effect resolves.",
+    "card": "Nadir Servant"
+  },
+  {
+    "term": "Set a Spell or Trap",
+    "plain": "To Set a Spell or Trap is to place it face-down on the field without activating it.",
+    "example": "Set The Fallen & The Virtuous now to have it ready next turn.",
+    "card": "The Fallen & The Virtuous"
+  },
+  {
+    "term": "Shuffle back",
+    "plain": "To shuffle back moves a card into a Deck by an effect, with Extra Deck monsters going to the Extra Deck when required instead.",
+    "example": "Lubellion the Searing Dragon can recycle itself back into the Extra Deck when used as a material for another Fusion.",
+    "card": "Lubellion the Searing Dragon"
+  },
+  {
+    "term": "Side Deck",
+    "plain": "Your Side Deck holds up to 15 cards for exchanges with your Main or Extra Deck between duels of a match.",
+    "example": "Bring in Cosmic Cyclone for a later game and take one Main Deck card out.",
+    "card": "Cosmic Cyclone"
+  },
+  {
+    "term": "Side in / side out",
+    "plain": "To side in means bringing a card in from your Side Deck, and to side out means taking a card out in exchange between games.",
+    "example": "Side in Infinite Impermanence when you want an extra answer to face-up monsters, and side one Main Deck card out.",
+    "card": "Infinite Impermanence"
+  },
+  {
+    "term": "Special Summon",
+    "plain": "A Special Summon uses a card effect or a printed summon rule without spending your usual Normal Summon or Set.",
+    "example": "Branded Opening can Special Summon a Despia monster from the Deck in Defense Position.",
+    "card": "Branded Opening"
+  },
+  {
+    "term": "Spell & Trap Zone",
+    "plain": "The Spell & Trap Zones are the five spaces in each player's back row.",
+    "example": "Set Infinite Impermanence in one of those spaces.",
+    "card": "Infinite Impermanence"
+  },
+  {
+    "term": "Spell Card",
+    "plain": "A Spell Card is a green card that you play for an effect, usually on your own turn unless its type or text allows otherwise.",
+    "example": "Nadir Servant is a Spell that sends an Extra Deck monster and adds follow-up.",
+    "card": "Nadir Servant"
+  },
+  {
+    "term": "Spell Speed",
+    "plain": "Spell Speed helps decide which activated effects can be chained to which others.",
+    "example": "Ash Blossom & Joyous Spring's Quick Effect can answer a qualifying Normal Spell, but Branded Fusion cannot answer that Quick Effect in the same Chain.",
+    "card": "Ash Blossom & Joyous Spring"
+  },
+  {
+    "term": "Standby Phase",
+    "plain": "The Standby Phase follows the Draw Phase and is when some delayed effects apply.",
+    "example": "Gold Sarcophagus gives you its banished card during your second Standby Phase after activation, if that card is still there.",
+    "card": "Gold Sarcophagus"
+  },
+  {
+    "term": "Starter",
+    "plain": "A starter is a card that gets your deck's main plan going.",
+    "example": "Aluber the Jester of Despia is a starter because it can find Branded Fusion.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Summon without a Chain",
+    "plain": "Some summons are made by a printed rule or a monster's summon procedure, not by activating a Chain Link.",
+    "example": "You may Special Summon Incredible Ecclesia, the Virtuous from hand this way when the opponent controls more monsters than you.",
+    "card": "Incredible Ecclesia, the Virtuous"
+  },
+  {
+    "term": "Synchro Summon",
+    "plain": "A usual Synchro Summon uses a Tuner and one or more eligible non-Tuners whose Levels add up to the Synchro Monster's Level.",
+    "example": "Incredible Ecclesia, the Virtuous plus Fallen of the White Dragon can make Ecclesia and the Dark Dragon.",
+    "card": "Ecclesia and the Dark Dragon"
+  },
+  {
+    "term": "Target",
+    "plain": "An effect that targets chooses its target when it is activated.",
+    "example": "Pick an opposing face-up monster as the target when you activate Infinite Impermanence.",
+    "card": "Infinite Impermanence"
+  },
+  {
+    "term": "Token",
+    "plain": "A Token is a monster created by an effect that can exist only on the field.",
+    "example": "Nibiru, the Primal Being can create a Primal Being Token on the opponent's field after Tributing monsters.",
+    "card": "Nibiru, the Primal Being"
+  },
+  {
+    "term": "Trap Card",
+    "plain": "A Trap Card usually has to be Set before you can activate it, and you normally cannot activate it the turn you Set it.",
+    "example": "Infinite Impermanence is an exception that can be activated from hand if you control no cards.",
+    "card": "Infinite Impermanence"
+  },
+  {
+    "term": "Tribute",
+    "plain": "To Tribute is to give up a monster for a summon, cost or effect, and it is not destruction.",
+    "example": "Incredible Ecclesia, the Virtuous Tributes herself to activate her Main Phase Quick Effect.",
+    "card": "Incredible Ecclesia, the Virtuous"
+  },
+  {
+    "term": "Tribute Summon",
+    "plain": "A Tribute Summon is a Normal Summon that usually gives up one monster for a Level 5 or 6 monster, or two for Level 7 or higher.",
+    "example": "A normal Level 7 summon usually needs two Tributes unless an effect changes that rule.",
+    "card": null
+  },
+  {
+    "term": "Trigger Effect",
+    "plain": "A Trigger Effect becomes available because something listed on the card just happened.",
+    "example": "Aluber the Jester of Despia's search becomes available because it was Normal or Special Summoned.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Tuner",
+    "plain": "A monster marked Tuner fills the Tuner slot of a usual Synchro recipe, while a non-Tuner fills the other slot.",
+    "example": "Incredible Ecclesia, the Virtuous is a Level 4 Tuner.",
+    "card": "Incredible Ecclesia, the Virtuous"
+  },
+  {
+    "term": "Turn player",
+    "plain": "The turn player is the player whose turn is happening now.",
+    "example": "If it is your turn, you can Normal Summon Aluber the Jester of Despia in an open Main Phase.",
+    "card": "Aluber the Jester of Despia"
+  },
+  {
+    "term": "Type",
+    "plain": "Type is a monster's group such as Dragon, Spellcaster or Winged Beast.",
+    "example": "Branded in White needs a Dragon among the Fusion Materials.",
+    "card": "Branded in White"
+  },
+  {
+    "term": "Xyz Summon",
+    "plain": "A usual Xyz Summon places eligible monsters with the same required Level under an Xyz Monster from the Extra Deck.",
+    "example": "Two eligible Level 7 monsters can make an Xyz Monster that asks for two Level 7s.",
+    "card": null
+  }
+]

@@ -2,14 +2,14 @@
 // Ported from Claude's Branded Dojo v10 (16 Nov; content fact-checked by ChatGPT RELAY-249/250/252/254, pending Seto team).
 // Deck, Extra Deck, Combos (each with "Watch it" into Combo Theatre when the route is playable) and Side plans for the
 // CURRENT 15-card Side Deck (ChatGPT, 3 Dec). Display only: nothing here changes a deck or a duel.
-import PRACTICE_IDS0 from './theatre/practice-index.mjs';import {PRACTICE_489} from './theatre/routes-d489.mjs';const PRACTICE_IDS=[...PRACTICE_IDS0,...PRACTICE_489.map(r=>r.id)];/* 4 Dec 17:15: + dot's RELAY-489 answers *//* 4 Dec: Practice items with an engine-proven answer route (dot RELAY-486, re-run by Claude) */
+import PRACTICE_IDS0 from './theatre/practice-index.mjs';import {PRACTICE_489} from './theatre/routes-d489.mjs';import {PRACTICE_49X} from './theatre/routes-d49x.mjs';const PRACTICE_IDS=[...PRACTICE_IDS0,...PRACTICE_489.map(r=>r.id),...PRACTICE_49X.map(r=>r.id)];/* 4 Dec 17:15: + dot's RELAY-489 answers *//* 4 Dec: Practice items with an engine-proven answer route (dot RELAY-486, re-run by Claude) */
 import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
 import {SIDE_SOURCE,SIDE_CARDS,SIDE_INTRO,MATCHUPS,SIDE_REMINDERS,SIDE_PLANS_PENDING} from './study/branded-side.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // v10 combo scroll > Combo Theatre route (same line, same hand idea). Theatre-only routes are listed after these.
 export const WATCH={'c-aluber':'one-card-aluber','c-opening':'opening-quem','c-white':'white-dragon','c-sarc':'gold-sarc','c-spirits':'high-spirits','c-albaz2':'albaz-eats','c-ecclesia':'ecclesia-albaz'};
 const ROLE_ORDER=['starter','core','extender','fusion','interrupt','engine','removal','handtrap'];
-const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['synergy','Synergy'],['traps','Vs hand traps'],['costs','Discard for costs'],['side','Side & matchups'],['rules','Rules'],['tips','Tips'],['quiz','Quiz'],['play','Play around'],['practice','Practice'],['path','7-day path']];
+const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['synergy','Synergy'],['traps','Vs hand traps'],['costs','Discard for costs'],['side','Side & matchups'],['rules','Rules'],['tips','Tips'],['quiz','Quiz'],['play','Play around'],['practice','Practice'],['path','7-day path'],['glossary','Glossary']];/* 4 Dec 18:45: dot's 100-term novice glossary (RELAY-491 E) */
 // 3 Dec 19:00: Play around (88), Practice (hand trainer r2 60, puzzles 40, board breakers 18, choke points r3 60, mistakes 40) and the
 // 7-day path = ChatGPT dot's RELAY-464/465/466 files, merged into study/practice.json. Pending Seto/team fact check.
 /* 4 Dec (Seto playtest): the player sees one plain credit line, not the build provenance (that stays in the JSON files). */
@@ -50,12 +50,12 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
 <aside class="st-sheet" id="st-sheet" hidden aria-modal="false" aria-label="Card notes"></aside>`;
  document.body.append(dlg);
  const $=s=>dlg.querySelector(s),body=$('#st-body'),sheet=$('#st-sheet');
- let prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='deck',role='all',mu='toon',turn='first',names={},qi=0,answers=[];
+ let gloss=null,prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='deck',role='all',mu='toon',turn='first',names={},qi=0,answers=[];
  const full=c=>data?.img.full[c]||`art/${c}.jpg`,crop=c=>data?.img.art[c]||full(c);const fc=c=>data?.img.art[c]?'':' st-fc';/* no HD crop: show the full card's artwork box */
  const nm=c=>names[c]||String(c);
  async function ensure(){if(loading)return loading;loading=(async()=>{data=await fetchJson('study/branded.json');
    if(!data){body.innerHTML='<p class="st-empty">The study notes did not load. Check the connection and open Study again.</p>';loading=null;return}
-   notes=await fetchJson('study/notes.json');ext=await fetchJson('study/extra.json');prac=await fetchJson('study/practice.json');
+   notes=await fetchJson('study/notes.json');ext=await fetchJson('study/extra.json');prac=await fetchJson('study/practice.json');gloss=await fetchJson('study/glossary.json');
    for(const c of [...data.main,...data.extra])names[c.code]=c.name;
    const lib=await fetchJson('deck-cards.json');const cards=lib?.cards||{};for(const [c,_] of SIDE_CARDS)names[c]=cards[c]?.name||data.sideNotesV10?.[c]?.name||names[c]||String(c);
    for(const [k,v] of Object.entries(cards))names[k]??=v?.name;
@@ -129,6 +129,13 @@ ${f.map(([k,l])=>`<h4>${l}</h4><p>${esc(p[k])}</p>`).join('')}
  const cardsRow=cs=>cs?.length?`<p class="st-mini st-minirow">${cs.map(mini).join('')}</p>`:'';
  /* 4 Dec 17:15: engine-proven play-around lines (dot's RELAY-489 C), one per turn order */
  const paWatch=x=>{const id='pr-pa-'+x.id+(turn==='first'?'-1st':'-2nd');return PR_SET.has(id)?`<p class="st-cfoot"><button type="button" class="st-watch" data-watch="${esc(id)}">▶ Watch it played around</button><span class="st-ok">engine-proven</span></p>`:''};
+ function glossTab(){if(!gloss?.length)return noExt;const code=n=>Object.keys(names).find(k=>names[k]===n);
+  const list=[...gloss].sort((a,b)=>a.term.localeCompare(b.term));let letter='';
+  return `<p class="st-lead">Every word this lab uses, in plain English, with an example from your own deck. Type to filter.</p>
+<input type="search" class="st-gq" placeholder="Find a word (e.g. chain, banish, hand trap)" aria-label="Find a word in the glossary">
+<dl class="st-gloss">${list.map(x=>{const L=x.term[0].toUpperCase(),head=L!==letter?(letter=L,`<dt class="st-gletter" data-gl="${esc(L)}">${esc(L)}</dt>`):'';const k=x.card&&code(x.card);
+   return `${head}<div class="st-gterm" data-key="${esc((x.term+' '+x.plain).toLowerCase())}"><dt>${esc(x.term)}</dt><dd><p>${esc(x.plain)}</p>${x.example?`<p class="muted"><b>Example:</b> ${esc(x.example)}</p>`:''}${k?`<p>${link(k)}</p>`:''}</dd></div>`}).join('')}</dl>
+<p class="st-gnone muted" hidden>No word matches that yet.</p>${CREDIT}`}
  function playTab(){const P=prac?.playAround;if(!P?.length)return noExt;const list=P.filter(x=>x.opponent===paOpp).sort((a,b)=>b.severity-a.severity);const sev=['','Annoying','Dangerous','Can end your turn'];
   return `<p class="st-lead">The cards and plays from each opponent that hurt Branded most, and how to play around them. Pick a deck and turn order.</p>
 <div class="st-chips" role="group" aria-label="Opponent deck">${Object.entries(OPP).map(([k,n])=>`<button type="button" data-pa="${k}" aria-pressed="${k===paOpp}">${esc(n)} · ${P.filter(x=>x.opponent===k).length}</button>`).join('')}</div>
@@ -195,7 +202,7 @@ ${a!=null?`<p class="st-qres ${a===q.best?'ok':'no'}">${a===q.best?'Right!':'Not
 <div class="st-qnav"><button type="button" data-qstep="-1" ${qi===0?'disabled':''}>‹ Back</button>${sc.done===Q.length?'<button type="button" data-qreset>Start again</button>':''}<button type="button" class="st-watch" data-qstep="1" ${qi===Q.length-1?'disabled':''}>Next ›</button></div></section>
 ${CREDIT}`}
  function render(){if(!data)return;dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
-  body.innerHTML=tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():sideTab()}
+  body.innerHTML=tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='glossary'?glossTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():sideTab()}
  function openSheet(code){const m=data.main.find(x=>x.code===code),x=data.extra.find(y=>y.code===code),s=data.sideNotesV10?.[code];
   const side=SIDE_CARDS.find(([c])=>c===code);
   let h=`<button type="button" class="st-sclose" data-sheet-close aria-label="Close card notes">×</button><div class="st-sgrid"><img src="${esc(full(code))}" alt="${esc(nm(code))}" loading="lazy"><div>`;
@@ -209,6 +216,11 @@ ${CREDIT}`}
   h+=`<p><button type="button" class="st-official" data-card="${code}">Official card text</button></p></div></div>`;
   sheet.innerHTML=h;sheet.hidden=false;sheet.scrollTop=0;sheet.querySelector('[data-sheet-close]').focus({preventScroll:true})}
  const closeSheet=()=>{sheet.hidden=true;sheet.innerHTML=''};
+ /* glossary filter: hides non-matching terms in place, so the search box keeps focus */
+ dlg.addEventListener('input',e=>{const q=e.target.closest?.('.st-gq');if(!q)return;const v=q.value.trim().toLowerCase();let n=0;
+  dlg.querySelectorAll('.st-gterm').forEach(el=>{const on=!v||el.dataset.key.includes(v);el.hidden=!on;if(on)n++});
+  dlg.querySelectorAll('.st-gletter').forEach(h=>{let x=h.nextElementSibling,any=false;while(x&&!x.classList.contains('st-gletter')){if(!x.hidden)any=true;x=x.nextElementSibling}h.hidden=!any});
+  const none=dlg.querySelector('.st-gnone');if(none)none.hidden=n>0});
  dlg.addEventListener('click',e=>{const t=e.target;
   if(t===dlg){close();return}
   if(t.closest?.('[data-sheet-close]')){closeSheet();return}

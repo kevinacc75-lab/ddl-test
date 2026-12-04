@@ -6,7 +6,8 @@ import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
 import OTHER_ROUTES from './theatre/routes-other.mjs';import INT_ROUTES from './theatre/routes-branded-int.mjs';import SECOND_ROUTES from './theatre/routes-branded-second.mjs';/* 4 Dec: dot's RELAY-482, re-run by Claude */
 /* dot's `skipped` fields are test notes for Claude, not setup lines for the player, so the Combos page doesn't show them (kept as devNote). */
 import SETUP from './theatre/setup-dot.mjs';import PRACTICE_ROUTES from './theatre/routes-practice.mjs';import DOJO_MORE from './theatre/routes-dojo-more.mjs';import X477_ROUTES from './theatre/routes-x477.mjs';/* 4 Dec 16:50: dot's RELAY-486 (re-run 395/395; only routes with an end-board check) */import DOJO_ROUTES from './theatre/routes-dojo-beginner.mjs';/* 4 Dec: dot's RELAY-485 */
-import {PRACTICE_489,DOJO_489,OPP_T1} from './theatre/routes-d489.mjs';/* 4 Dec 17:15: dot's RELAY-489 (re-run by Claude; only routes that pass with an end-board check) */
+import {PRACTICE_489,DOJO_489,OPP_T1 as OPP_T1_A} from './theatre/routes-d489.mjs';import {PRACTICE_49X,OPP_T1_49X} from './theatre/routes-d49x.mjs';/* 4 Dec 18:30: RELAY-491 A + RELAY-493 B (re-run by Claude) */
+const t1key=r=>{const m=r.id.match(/-t1-(\d+)(-break)?$/);return m?Number(m[1])*2+(m[2]?1:0):0};const OPP_T1=[...OPP_T1_A,...OPP_T1_49X].sort((x,y)=>x.id.split('-t1-')[0].localeCompare(y.id.split('-t1-')[0])||t1key(x)-t1key(y));/* 4 Dec 17:15: dot's RELAY-489 (re-run by Claude; only routes that pass with an end-board check) */
 /* 4 Dec 15:40: the player sees dot's setup line instead (RELAY-485). */
 const quiet=list=>list.map(r=>({...r,skipped:SETUP[r.id]||null,devNote:r.skipped||null}));
 const lessonTitle=r=>{const n=(r.id.match(/-(\d+)$/)||[])[1];const t=r.title.replace(/^(?:Dojo|Lesson)\s*\d+:\s*/,'');return {...r,title:/^dojo-(int|adv)-/.test(r.id)&&n?'Lesson '+Number(n)+': '+t:r.title.replace(/^(?:Dojo|Lesson)\s*(\d+):\s*/,'Lesson $1: ')}};
@@ -16,7 +17,7 @@ export const THEATRE_DECKS=[{deck:'branded',name:"Kevy's Branded Deck",short:'Br
  {deck:'branded',name:'Dojo: intermediate and advanced (watch first)',short:'Dojo 11-30',routes:quiet([...DOJO_MORE,...DOJO_489].sort((x,y)=>Number(x.id.match(/(\d+)$/)?.[1]||0)-Number(y.id.match(/(\d+)$/)?.[1]||0))).map(lessonTitle),note:'Lessons 11-30, played on the real field.'},
  {deck:'branded',name:'Practice answers',short:'Practice',hidden:true,routes:quiet(PRACTICE_ROUTES)},
  {deck:'branded',name:'Practice drills',short:'Drills',hidden:true,routes:quiet(X477_ROUTES)},
- {deck:'branded',name:'Practice answers 2',short:'Practice 2',hidden:true,routes:quiet(PRACTICE_489)},
+ {deck:'branded',name:'Practice answers 2',short:'Practice 2',hidden:true,routes:quiet([...PRACTICE_489,...PRACTICE_49X])},
  /* 4 Dec 17:15: dot's turn-1 library (RELAY-489 D) - each opponent's real turn-1 board, then Kevy's going-second answer to it */
  ...[['toon','Ink Riot'],['toonfriend','Toons (2026)'],['blueeyes','Azure Sovereign'],['kashtira','Sealed Horizon']].map(([o,name])=>({deck:'branded',name:'Their turn 1: '+name,short:'vs '+name+' turn 1',routes:quiet(OPP_T1.filter(r=>r.id.startsWith('opp-'+o+'-t1-'))).map(r=>{const n=Number(r.id.match(/-t1-(\d+)/)[1]);return {...r,title:(/-break$/.test(r.id)?'Board '+n+' answer: ':'Board '+n+': ')+r.title.replace(/\s*\|\s*Branded answer$/,'')}}),note:'Watch how '+name+' opens going first, then the Branded answer to that exact board ("break").'})),
  {deck:'branded',name:'Branded: face the interruption',short:'Branded vs hand traps',routes:quiet(INT_ROUTES),note:'The opponent uses a hand trap at the worst moment. Watch the best way through.'},

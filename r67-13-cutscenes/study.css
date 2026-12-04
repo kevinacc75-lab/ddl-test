@@ -150,3 +150,13 @@
 /* 4 Dec (Seto playtest): at 1180 wide 5 of the 13 tabs were off-screen with no hint. Tabs now wrap so every tab shows. */
 .st-tabs{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
 .st-tabs button{min-height:42px;padding:0 14px}
+
+/* 4 Dec 18:45: Glossary tab (dot's RELAY-491 E) */
+.st-gq{width:100%;box-sizing:border-box;min-height:48px;margin:4px 0 14px;padding:0 16px;border-radius:12px;border:1px solid #64799b99;background:#0d1530;color:inherit;font:inherit;font-size:16px}
+.st-gloss{margin:0;display:grid;gap:8px}
+.st-gletter{margin:14px 0 2px;font:800 18px/1 Cinzel,Georgia,serif;color:#F2D48A}
+.st-gterm{padding:10px 14px;border-radius:12px;border:1px solid #64799b55;background:#121c3c}
+.st-gterm[hidden],.st-gletter[hidden]{display:none}
+.st-gterm dt{font-weight:800;font-size:16.5px;color:#fff}
+.st-gterm dd{margin:4px 0 0}
+.st-gterm dd p{margin:0 0 4px;line-height:1.45}
