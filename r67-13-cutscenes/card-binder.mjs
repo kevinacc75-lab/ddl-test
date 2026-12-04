@@ -43,7 +43,7 @@ export function archOf(c,names){if(c.arch)return c.arch;
 
 // Pure filter + rank: name hits (starts-with first) before card-text hits, then A-Z.
 export function search(index,{q='',scope='mine',deck='',kind='all',arch=0}={}){
- const words=fold(q).split(' ').filter(Boolean),res=[];
+ const words=fold(q).split(' ').filter(Boolean),res=[],raw=String(q||'').toLowerCase().replace(/\s+/g,' ').trim();
  for(const c of index.values()){
   if(scope==='mine'&&!c.decks.length)continue;
   if(deck&&!c.decks.some(d=>d.id===deck))continue;
@@ -51,6 +51,8 @@ export function search(index,{q='',scope='mine',deck='',kind='all',arch=0}={}){
   if(arch&&!inArch(c,arch))continue;
   let rank=2;
   if(words.length){const inName=words.every(w=>c.key.includes(w));if(inName)rank=c.key.startsWith(words[0])?0:1;else if(words.every(w=>c.key.includes(w)||c.text.includes(w)))rank=3;else continue}
+  /* 5 Dec (Seto RELAY-508 #8, dot's triage): exact name first, then names that start with what was typed (as typed, so '&' and '-' count; a leading 'The' is optional), then the word ranks above. */
+  if(words.length&&rank<3){const ph=words.join(' '),lo=c.name.toLowerCase();if(c.key===ph||c.key==='the '+ph)rank=-3;else if(raw&&(lo.startsWith(raw)||lo.startsWith('the '+raw)))rank=-2;else if(c.key.startsWith(ph)||c.key.startsWith('the '+ph))rank=-1}
   res.push([rank,c])}
  res.sort((a,b)=>a[0]-b[0]||a[1].name.localeCompare(b[1].name));
  return res.map(r=>r[1])}

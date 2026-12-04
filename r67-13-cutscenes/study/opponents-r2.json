@@ -296,7 +296,10 @@
      "what": "After your monster effect in their Main Phase, they can draw, borrow a monster, or inspect and thin your hand.",
      "dangerToBranded": 2,
      "answer": null,
-     "tell": "You used a monster effect during their Main Phase."
+     "tell": "You used a monster effect during their Main Phase.",
+     "hideIn": [
+      "tcg-2026-10-19"
+     ]
     },
     {
      "deck": "mikanko",
@@ -332,7 +335,10 @@
      "what": "It can banish a monster from your Graveyard and suppress that name through the next turn.",
      "dangerToBranded": 2,
      "answer": null,
-     "tell": "Your monster effect has just placed its source in the Graveyard."
+     "tell": "Your monster effect has just placed its source in the Graveyard.",
+     "hideIn": [
+      "tcg-2026-10-19"
+     ]
     },
     {
      "deck": "mikanko",
@@ -798,7 +804,10 @@
      "what": "It can banish a monster from your Graveyard and suppress that name through the next turn.",
      "dangerToBranded": 2,
      "answer": null,
-     "tell": "Your monster effect has just placed its source in the Graveyard."
+     "tell": "Your monster effect has just placed its source in the Graveyard.",
+     "hideIn": [
+      "tcg-2026-10-19"
+     ]
     },
     {
      "deck": "sky",
@@ -807,7 +816,10 @@
      "what": "After your monster effect in their Main Phase, they can draw, borrow a monster, or inspect and thin your hand.",
      "dangerToBranded": 2,
      "answer": null,
-     "tell": "You used a monster effect during their Main Phase."
+     "tell": "You used a monster effect during their Main Phase.",
+     "hideIn": [
+      "tcg-2026-10-19"
+     ]
     },
     {
      "deck": "sky",
@@ -1120,7 +1132,20 @@
       "Lunalight Tiger"
      ],
      "set": [],
-     "read": "Branded goes second. Use Imperm while your field is empty, then use original Albaz and Bagooska for Mirrorjade."
+     "read": "Branded goes second. Use Imperm while your field is empty, then use original Albaz and Bagooska for Mirrorjade.",
+     "oct": {
+      "routeId": "opp-luna-t1-06-oct",
+      "breakerId": "opp-luna-t1-06-break-oct",
+      "title": "Tiger and Chick make Knightmare Phoenix",
+      "monsters": [
+       "Knightmare Phoenix"
+      ],
+      "faceUp": [
+       "Lunalight Tiger"
+      ],
+      "set": [],
+      "read": "Going second, Normal Summon original Fallen of Albaz. Use its effect with the opposing Link Monster to make Mirrorjade. Keep Imperm for another threat."
+     }
     }
    ],
    "threats": [
@@ -1316,7 +1341,10 @@
      "what": "It can banish a monster from your Graveyard and suppress that name through the next turn.",
      "dangerToBranded": 2,
      "answer": null,
-     "tell": "Your monster effect has just placed its source in the Graveyard."
+     "tell": "Your monster effect has just placed its source in the Graveyard.",
+     "hideIn": [
+      "tcg-2026-10-19"
+     ]
     },
     {
      "deck": "luna",
@@ -1406,7 +1434,10 @@
      "what": "A Fusion summon into its linked zone can bring a small monster back from the Graveyard.",
      "dangerToBranded": 2,
      "answer": "Ghost Belle & Haunted Mansion",
-     "tell": "They point a Link arrow at the next Fusion’s landing zone."
+     "tell": "They point a Link arrow at the next Fusion’s landing zone.",
+     "hideIn": [
+      "tcg-2026-10-19"
+     ]
     },
     {
      "deck": "luna",
@@ -1424,7 +1455,10 @@
      "what": "In Defense Position it turns monsters to Defense and negates effects that were activated by Defense Position monsters.",
      "dangerToBranded": 3,
      "answer": "Infinite Impermanence",
-     "tell": "Two Level 4s are available for an early Xyz."
+     "tell": "Two Level 4s are available for an early Xyz.",
+     "hideIn": [
+      "tcg-2026-10-19"
+     ]
     },
     {
      "deck": "luna",
@@ -1433,7 +1467,10 @@
      "what": "It spends both materials for a draw, revival or ATK boost and makes them skip a later step.",
      "dangerToBranded": 2,
      "answer": "Infinite Impermanence",
-     "tell": "Two Level 4s remain and they need one extra push."
+     "tell": "Two Level 4s remain and they need one extra push.",
+     "hideIn": [
+      "tcg-2026-10-19"
+     ]
     },
     {
      "deck": "luna",
@@ -2599,7 +2636,7 @@
     {
      "routeId": "opp-toonfriend-t1-09",
      "breakerId": "opp-toonfriend-t1-09-break",
-     "title": "Rabbit and Comic Cat behind Toon Terror",
+     "title": "Rabbit and Animimicat behind Toon Terror",
      "monsters": [
       "Funny Dark Rabbit",
       "Comic Cat"
@@ -2691,11 +2728,11 @@
    ],
    "threats": [
     {
-     "card": "Toon World the Perfect World",
+     "card": "Perfect Toon World",
      "why": "The Toon escape does not start a Chain. Remove World before relying on a particular Toon staying on the field."
     },
     {
-     "card": "Comic Cat",
+     "card": "Animimicat",
      "why": "Its Tribute is paid as cost and can be your monster while World is up. Removing World first prevents that part of its legal cost."
     },
     {
@@ -3072,6 +3109,1214 @@
      "dangerToBranded": 2,
      "answer": "Ghost Belle & Haunted Mansion",
      "tell": "World, a Toon and a useful card in your public Graveyard make it live."
+    }
+   ]
+  },
+  {
+   "id": "toon",
+   "deck": "toon",
+   "name": "Ink Riot",
+   "opponentDecks": [
+    "toon"
+   ],
+   "bigIdea": "Separate the card that keeps their Toons safe from the monster that threatens you next.",
+   "first": {
+    "plan": "Keep one answer for World and another for the monster it protects."
+   },
+   "second": {
+    "plan": "Use the Watch pair to see when the back row is known, then practise from the same board."
+   },
+   "theirKeyCards": [
+    "Toon Kingdom",
+    "Comic Hand",
+    "The Black Stone of Legend",
+    "Toon Dark Magician",
+    "Ash Blossom & Joyous Spring"
+   ],
+   "threats": [
+    {
+     "card": "Toon Kingdom",
+     "why": "Cosmic Cyclone → Target Kingdom itself and banish it; Bookmark only replaces destruction."
+    },
+    {
+     "card": "Comic Hand",
+     "why": "The Fallen & The Virtuous → Destroy the activating Equip with a live copy before it can take your monster."
+    },
+    {
+     "card": "The Black Stone of Legend",
+     "why": "Ash Blossom & Joyous Spring → Chain after the Tribute is paid to stop the Deck summon."
+    },
+    {
+     "card": "Toon Dark Magician",
+     "why": "Ash Blossom & Joyous Spring → Both choices use the Deck, so Ash can stop its activated effect."
+    },
+    {
+     "card": "Ash Blossom & Joyous Spring",
+     "why": "Branded Opening → If Ash has already stopped Branded Fusion, a legal Opening may still reach a Fusion-only backup."
+    }
+   ],
+   "commonMistakes": [
+    "Try to target a Toon through Kingdom. Target Kingdom itself or use Mirrorjade’s non-targeting banish.",
+    "Pay for destruction without checking Bookmark. Check their Graveyard; Cosmic Cyclone can banish World through that protection.",
+    "Spend Ash on an early search even though Black Stone is their real bridge. Consider saving Ash for Stone’s effect after the Tribute has been paid."
+   ],
+   "boards": [
+    {
+     "routeId": "opp-toon-t1-01",
+     "breakerId": "opp-toon-t1-01-break",
+     "title": "Protected Goblin plus Set Imperm",
+     "monsters": [
+      "Toon Goblin Attack Force"
+     ],
+     "faceUp": [
+      "Toon Kingdom"
+     ],
+     "set": [
+      "Infinite Impermanence"
+     ],
+     "read": "Remove the known Set before offering a target, then destroy Kingdom if Bookmark is absent."
+    },
+    {
+     "routeId": "opp-toon-t1-02",
+     "breakerId": "opp-toon-t1-02-break",
+     "title": "Soldier with World and Bookmark protection",
+     "monsters": [
+      "Toon Black Luster Soldier"
+     ],
+     "faceUp": [
+      "Toon World"
+     ],
+     "set": [
+      "Infinite Impermanence"
+     ],
+     "read": "Bookmark is in the Graveyard; banish World before dealing with Soldier."
+    },
+    {
+     "routeId": "opp-toon-t1-03",
+     "breakerId": "opp-toon-t1-03-break",
+     "title": "Three Toons and a Set negate",
+     "monsters": [
+      "Red-Eyes Toon Dragon",
+      "Toon Dark Magician",
+      "Toon Black Luster Soldier"
+     ],
+     "faceUp": [],
+     "set": [
+      "Infinite Impermanence"
+     ],
+     "read": "Remove the Set, use Red-Eyes as a Dragon material, and keep separate answers for the other two bodies."
+    }
+   ],
+   "cards": [
+    {
+     "card": "Toon Black Luster Soldier",
+     "role": "Boss",
+     "what": "With Toon World active, Soldier can banish a card instead of attacking that turn.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone → Banish World before the banish is activated; removing World after it starts does not negate it.",
+     "tell": "World is face-up and Soldier is revealed or already on the field."
+    },
+    {
+     "card": "Toon Dark Magician",
+     "role": "Extender",
+     "what": "It discards a Toon card to summon another Toon from the Deck or find a Toon Spell or Trap.",
+     "dangerToBranded": 3,
+     "answer": "Ash Blossom & Joyous Spring → Both choices use the Deck, so Ash can stop its activated effect.",
+     "tell": "Red-Eyes puts it on the field while the opponent still has cards in hand."
+    },
+    {
+     "card": "Red-Eyes Toon Dragon",
+     "role": "Extender",
+     "what": "It can Special Summon a different Toon from the hand, not from the Deck.",
+     "dangerToBranded": 3,
+     "answer": "Mirrorjade the Iceblade Dragon → In the summon response, banish Red-Eyes before its Main Phase effect starts.",
+     "tell": "The Black Stone of Legend has activated its Deck summon."
+    },
+    {
+     "card": "Toon Cyber Dragon",
+     "role": "Extender",
+     "what": "It can Special Summon itself from hand when only the opponent controls a monster.",
+     "dangerToBranded": 1,
+     "answer": null,
+     "tell": "You control a monster while the Toon field is empty."
+    },
+    {
+     "card": "Toon Goblin Attack Force",
+     "role": "Attacker",
+     "what": "It cannot attack on its summon turn, and a destroyed Toon World can take it with it.",
+     "dangerToBranded": 2,
+     "answer": "The Fallen & The Virtuous → Destroy their active World to remove Goblin too if Bookmark cannot protect World.",
+     "tell": "Goblin sits beside a face-up World card and has been on the field since an earlier turn."
+    },
+    {
+     "card": "Toon Harpie Lady",
+     "role": "Extender",
+     "what": "It can summon itself from hand with Toon World and may destroy a Spell or Trap if it has another Toon.",
+     "dangerToBranded": 2,
+     "answer": "The Fallen & The Virtuous → Clear their World before the hand effect is activated if you have a live Set copy.",
+     "tell": "A World card and a second Toon are already public."
+    },
+    {
+     "card": "Mulcharmy Fuwalos",
+     "role": "Hand trap",
+     "what": "When it resolves, opposing Deck or Extra Deck Special Summons draw them cards that turn.",
+     "dangerToBranded": 2,
+     "answer": "Aluber the Jester of Despia → A Normal Summon and Set follow-up can leave them with no Fuwalos draws if that is enough.",
+     "tell": "They control no cards and reveal it from hand."
+    },
+    {
+     "card": "Ash Blossom & Joyous Spring",
+     "role": "Hand trap",
+     "what": "It can stop an effect that includes a Deck add, a Deck summon, or a Deck-to-Graveyard send.",
+     "dangerToBranded": 3,
+     "answer": "Branded Opening → If Ash has already stopped Branded Fusion, a legal Opening may still reach a Fusion-only backup.",
+     "tell": "It is unknown until it is shown, searched, or used."
+    },
+    {
+     "card": "Mulcharmy Purulia",
+     "role": "Hand trap",
+     "what": "It draws for opposing Normal or Special Summons from hand during the turn it resolves.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "They control no cards and reveal it from hand."
+    },
+    {
+     "card": "The Black Stone of Legend",
+     "role": "Starter",
+     "what": "It Tributes itself to bring a Level 7 or lower Red-Eyes monster from the Deck.",
+     "dangerToBranded": 3,
+     "answer": "Ash Blossom & Joyous Spring → Chain after the Tribute is paid to stop the Deck summon.",
+     "tell": "Stone is face-up or just paid its Tribute."
+    },
+    {
+     "card": "One for One",
+     "role": "Starter",
+     "what": "It sends a hand monster to the Graveyard to summon a Level 1 monster from hand or Deck.",
+     "dangerToBranded": 3,
+     "answer": "Ash Blossom & Joyous Spring → Stop the Deck option after they pay the hand cost.",
+     "tell": "The Spell is activated and they send a hand monster."
+    },
+    {
+     "card": "Shadow Toon",
+     "role": "Burn",
+     "what": "With Toon World up, it can target a face-up opposing monster to deal damage equal to that monster’s ATK.",
+     "dangerToBranded": 2,
+     "answer": "Cosmic Cyclone → Remove the enabling World before Shadow Toon becomes live rather than trusting late removal to cancel it.",
+     "tell": "World is already active and your high-ATK monster gives it a useful target."
+    },
+    {
+     "card": "Raigeki",
+     "role": "Board breaker",
+     "what": "It destroys all monsters the opponent controls.",
+     "dangerToBranded": 2,
+     "answer": "Branded Opening → Banish the copy already in the Graveyard to protect your Fusion Monsters from the effect destruction.",
+     "tell": "It is usually unknown until used."
+    },
+    {
+     "card": "Harpie's Feather Duster",
+     "role": "Board breaker",
+     "what": "It destroys the opponent’s Spells and Traps, including face-down cards.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "It is normally hidden until the opponent activates it."
+    },
+    {
+     "card": "Triple Tactics Talent",
+     "role": "Punisher",
+     "what": "After you use a monster effect during their Main Phase, they can choose to draw, take a monster for the turn, or put one hand card back.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": "You used a monster effect in their Main Phase; that makes Talent live, not known."
+    },
+    {
+     "card": "Triple Tactics Thrust",
+     "role": "Search",
+     "what": "It sets a Normal Spell or Trap from Deck after your monster effect, or can add it instead if you control a monster.",
+     "dangerToBranded": 2,
+     "answer": "Ash Blossom & Joyous Spring → Use Ash when the Deck-to-hand option is available because you control a monster.",
+     "tell": "You have used a monster effect that turn; check whether you control a monster as Thrust is activated."
+    },
+    {
+     "card": "Mimicat",
+     "role": "Resource theft",
+     "what": "With Toon World and a Toon monster, it can use a card from your Graveyard by Setting the Spell or Trap or summoning the monster.",
+     "dangerToBranded": 2,
+     "answer": "Ghost Belle & Haunted Mansion → Stop the activation when a monster is the target and the effect would summon it from the Graveyard.",
+     "tell": "World and a Toon are face-up and a valuable card is visible in your Graveyard."
+    },
+    {
+     "card": "Toon Table of Contents",
+     "role": "Search",
+     "what": "It adds a Toon card, including another copy of itself if one is available.",
+     "dangerToBranded": 1,
+     "answer": "Droll & Lock Bird → Respond after the first eligible Deck add to stop the searches that would follow.",
+     "tell": "One Table shown often means more Toon search cards could follow."
+    },
+    {
+     "card": "Toon Bookmark",
+     "role": "Search and protection",
+     "what": "It finds a card that mentions Toon World, then can banish itself to save a Toon World card from effect destruction.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone → Banish the face-up World card so Bookmark cannot replace the removal.",
+     "tell": "Look for Bookmark in the Graveyard, even if its search was negated."
+    },
+    {
+     "card": "Toon Page-Flip",
+     "role": "Extender",
+     "what": "With Toon World up, it reveals three differently named Toon monsters and randomly summons one of them.",
+     "dangerToBranded": 2,
+     "answer": "Ash Blossom & Joyous Spring → Chain to stop the Deck summon before any random choice resolves.",
+     "tell": "World is face-up; once Page-Flip is activated the Deck summon is the threat."
+    },
+    {
+     "card": "Toon World",
+     "role": "Engine support",
+     "what": "This Spell costs 1,000 LP and enables Toon cards that specifically need Toon World.",
+     "dangerToBranded": 2,
+     "answer": "Cosmic Cyclone → Banish World before the opponent can use a dependent card or effect.",
+     "tell": "Toon Bookmark or another Toon search can reveal it early."
+    },
+    {
+     "card": "Comic Hand",
+     "role": "Control theft",
+     "what": "With Toon World active, this Equip takes an opposing monster and lets it count as a Toon.",
+     "dangerToBranded": 3,
+     "answer": "The Fallen & The Virtuous → Destroy the activating Equip with a live copy before it can take your monster.",
+     "tell": "World is up and Comic Hand has been searched or used."
+    },
+    {
+     "card": "Toon Kingdom",
+     "role": "Engine support",
+     "what": "It becomes Toon World and protects its Toon monsters from targeting and some destruction while it stays face-up.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone → Target Kingdom itself and banish it; Bookmark only replaces destruction.",
+     "tell": "A field search reveals it or it is set into the Field Zone before activation."
+    },
+    {
+     "card": "Infinite Impermanence",
+     "role": "Hand or Set disruption",
+     "what": "It negates a face-up monster, and if activated from Set it can also make its Spell and Trap column unsafe for the rest of the turn.",
+     "dangerToBranded": 3,
+     "answer": "Branded Fusion → If Aluber was negated, use your hard-drawn Fusion in an unaffected column.",
+     "tell": "An empty field enables hand use; a Set card can be Imperm but does not prove it."
+    },
+    {
+     "card": "Chimeratech Megafleet Dragon",
+     "role": "Board breaker",
+     "what": "Its own summon can use a Cyber Dragon monster and a monster in an Extra Monster Zone from either side.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "An opposing Cyber Dragon name and a monster in an Extra Monster Zone are visible."
+    },
+    {
+     "card": "Cyber Dragon Infinity",
+     "role": "Boss negate",
+     "what": "It can spend material to negate an activation and can attach a face-up attack-position monster on its turn.",
+     "dangerToBranded": 3,
+     "answer": "Infinite Impermanence → Force a choice before your starter; if it negates Imperm, follow with a separate live answer.",
+     "tell": "Two Level 5 Machines are visible, or Nova is already on the field."
+    },
+    {
+     "card": "Cyber Dragon Nova",
+     "role": "Xyz bridge",
+     "what": "Two Level 5 Machines make Nova, which is the usual material for a quick Infinity.",
+     "dangerToBranded": 2,
+     "answer": "The Fallen & The Virtuous → In the summon response, remove Nova before they get the open chance to overlay Infinity; watch for its effect if sent to the Graveyard.",
+     "tell": "Two Toon Cyber Dragons are already face-up."
+    },
+    {
+     "card": "Underworld Goddess of the Closed World",
+     "role": "Board breaker",
+     "what": "Its Link Summon can use one monster you control, which can bypass protection from ordinary card effects.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": "Their multiple Effect Monsters include a way to reach Link 5 with one opposing material."
+    },
+    {
+     "card": "Black Luster Soldier - Soldier of Chaos",
+     "role": "Link boss",
+     "what": "Using a Level 7 or higher material makes this Link monster harder to target or destroy with opposing effects.",
+     "dangerToBranded": 2,
+     "answer": "Mirrorjade the Iceblade Dragon → Banish without targeting or destroying it.",
+     "tell": "They can field three differently named monsters, with one Level 7 or higher."
+    },
+    {
+     "card": "Knightmare Unicorn",
+     "role": "Removal",
+     "what": "On Link Summon it can discard a card to shuffle a targeted field card into the Deck.",
+     "dangerToBranded": 2,
+     "answer": "Infinite Impermanence → If it is legal to activate, negate Unicorn’s face-up effect before it shuffles its target.",
+     "tell": "Several Effect Monsters or an opposing-turn I:P are visible, and they have a card to discard."
+    },
+    {
+     "card": "Knightmare Phoenix",
+     "role": "Back-row removal",
+     "what": "On Link Summon it can discard to destroy a targeted opposing Spell or Trap.",
+     "dangerToBranded": 2,
+     "answer": "The Fallen & The Virtuous → If Phoenix targets your already-Set Quick-Play, use it in response on a better legal target rather than lose it unused.",
+     "tell": "Two differently named monsters and a spare card in hand are available."
+    },
+    {
+     "card": "S:P Little Knight",
+     "role": "Removal",
+     "what": "It can banish a card on a qualifying Link Summon or temporarily move two face-up monsters in response to an effect.",
+     "dangerToBranded": 3,
+     "answer": "Super Polymerization → With your original Albaz and their on-field Link, make Mirrorjade without giving S:P a response.",
+     "tell": "Two Effect Monsters are available, especially if one is already from the Extra Deck."
+    },
+    {
+     "card": "I:P Masquerena",
+     "role": "Opponent-turn Link",
+     "what": "It can Link Summon during your Main Phase if they have legal materials, and the new Link resists your effect destruction.",
+     "dangerToBranded": 3,
+     "answer": "Super Polymerization → If your original Albaz and their resulting Link are present, use them for Mirrorjade without a response.",
+     "tell": "I:P and a second legal body are still on the field when your Main Phase begins."
+    },
+    {
+     "card": "Relinquished Anima",
+     "role": "Control threat",
+     "what": "It can equip the face-up monster its arrow points at and take its ATK.",
+     "dangerToBranded": 1,
+     "answer": null,
+     "tell": "They control a Level 1 monster and your monster is in a zone the arrow can point to."
+    },
+    {
+     "card": "Gravity Controller",
+     "role": "Link conversion",
+     "what": "It converts a non-Link monster in an Extra Monster Zone into a Link and can return two battling Extra Zone monsters to the Deck.",
+     "dangerToBranded": 1,
+     "answer": null,
+     "tell": "They have a non-Link monster in an Extra Monster Zone."
+    },
+    {
+     "card": "Droll & Lock Bird",
+     "role": "Hand trap",
+     "what": "After the other player adds from the Main Deck outside the Draw Phase, Droll can stop further Main Deck adds this turn.",
+     "dangerToBranded": 2,
+     "answer": "Branded Fusion → A hard-drawn copy still makes a Fusion without adding to hand.",
+     "tell": "They reveal Droll after a qualifying search; earlier adds stay in hand."
+    },
+    {
+     "card": "Ghost Belle & Haunted Mansion",
+     "role": "Hand trap",
+     "what": "Belle can stop an activation whose effect includes an eligible Graveyard add, summon, or banish.",
+     "dangerToBranded": 2,
+     "answer": "Branded Fusion → Use available Deck materials rather than relying on the Graveyard effect Belle can stop.",
+     "tell": "It is usually hidden until they respond to a qualifying effect."
+    },
+    {
+     "card": "D.D. Crow",
+     "role": "Graveyard removal",
+     "what": "It discards itself to banish one targeted card from the opponent’s Graveyard.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "They can respond once a key Albaz or other resource is in your Graveyard; the card is otherwise hidden."
+    },
+    {
+     "card": "Cosmic Cyclone",
+     "role": "Back-row breaker",
+     "what": "They pay 1,000 LP to banish a targeted Spell or Trap instead of destroying it.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "It is usually hidden unless shown, searched, or activated."
+    },
+    {
+     "card": "Evenly Matched",
+     "role": "Board breaker",
+     "what": "At the end of the Battle Phase, it can make the opponent choose cards to banish face-down until both control the same number.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": "They go into battle with fewer cards than you, especially when they control nothing."
+    },
+    {
+     "card": "Lightning Storm",
+     "role": "Board breaker",
+     "what": "If they control no face-up cards, it can destroy your Attack Position monsters or your Spells and Traps.",
+     "dangerToBranded": 2,
+     "answer": "Branded Opening → A copy already in the Graveyard can protect your Fusion Monsters from the chosen destruction effect.",
+     "tell": "They start with no face-up cards, so Lightning Storm is possible but not confirmed."
+    },
+    {
+     "card": "Forbidden Droplet",
+     "role": "Monster suppression",
+     "what": "It sends cards to the Graveyard to halve opposing Effect Monsters’ ATK and negate their effects.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": "They show the cards sent as cost; their original types tell you which responses Droplet blocks."
+    },
+    {
+     "card": "Nibiru, the Primal Being",
+     "role": "Board breaker",
+     "what": "After five or more opposing summons in a Main Phase, it can Tribute face-up monsters and leave a Token.",
+     "dangerToBranded": 3,
+     "answer": "Tri-Brigade Mercourier → If you already control a Fusion that lists Albaz as material, Mercourier can negate Nibiru.",
+     "tell": "Your fifth qualifying summon opens this window; you do not know if they drew it."
+    }
+   ]
+  },
+  {
+   "id": "blueeyes",
+   "deck": "blueeyes",
+   "name": "Azure Sovereign",
+   "opponentDecks": [
+    "blueeyes"
+   ],
+   "bigIdea": "Make them show their interaction before you spend your only starter.",
+   "first": {
+    "plan": "Keep a response for the play that gives them their next body."
+   },
+   "second": {
+    "plan": "Read the Synchro and back row separately. Start with the example that matches the board you see."
+   },
+   "theirKeyCards": [
+    "Blue-Eyes Spirit Dragon",
+    "Blue-Eyes Ultimate Spirit Dragon",
+    "Primite Drillbeam",
+    "True Light",
+    "Primite Lordly Lode"
+   ],
+   "threats": [
+    {
+     "card": "Blue-Eyes Spirit Dragon",
+     "why": "Threatens your Graveyard effects and may swap to a different Synchro. Don’t assume the first Dragon will still be there at resolution."
+    },
+    {
+     "card": "Blue-Eyes Ultimate Spirit Dragon",
+     "why": "It stops on-field activations and shuts off your Graveyard banishes. Alba-Lenatus’s printed summon uses Dragons without an activated effect."
+    },
+    {
+     "card": "Primite Drillbeam",
+     "why": "Negating and banishing your only starter can end your turn. If Beryl showed the Set, pressure it before leaving your only target face-up."
+    },
+    {
+     "card": "True Light",
+     "why": "It protects Blue-Eyes from targeting and keeps returning bodies. Use Cosmic for a clean banish or deliberately destroy face-up True Light if you want its wipe."
+    },
+    {
+     "card": "Primite Lordly Lode",
+     "why": "A resolved summon supplies their Normal Monster for Drillbeam and later plays. Remove Lode in the Chain window rather than after the summon."
+    }
+   ],
+   "commonMistakes": [
+    "Spend Ash on Beryl’s effect that Sets from Deck.",
+    "Target Blue-Eyes White Dragon through True Light, or expect Imperm to stop Tyrant.",
+    "Assume the first Spirit Dragon cannot change your plan mid-Chain."
+   ],
+   "boards": [
+    {
+     "routeId": "opp-blueeyes-t1-01",
+     "breakerId": "opp-blueeyes-t1-01-break",
+     "title": "Spirit Dragon with True Light and a Set Purge",
+     "monsters": [
+      "Blue-Eyes Spirit Dragon"
+     ],
+     "faceUp": [
+      "True Light",
+      "Mausoleum of White"
+     ],
+     "set": [
+      "Dominus Purge"
+     ],
+     "read": "Sage got them to Spirit. Count the Graveyard negate and a possible swap. The Set card is known in this example, not automatically in a live game."
+    },
+    {
+     "routeId": "opp-blueeyes-t1-02",
+     "breakerId": "opp-blueeyes-t1-02-break",
+     "title": "Spirit Dragon and Blue-Eyes with Lode and two Set cards",
+     "monsters": [
+      "Blue-Eyes White Dragon",
+      "Blue-Eyes Spirit Dragon"
+     ],
+     "faceUp": [
+      "Primite Lordly Lode",
+      "True Light"
+     ],
+     "set": [
+      "Primite Drillbeam",
+      "Infinite Impermanence"
+     ],
+     "read": "The Normal Dragon makes Drillbeam easier to use. Check the back row before you commit Albaz or choose a Spell column."
+    },
+    {
+     "routeId": "opp-blueeyes-t1-03",
+     "breakerId": "opp-blueeyes-t1-03-break",
+     "title": "Tyrant Dragon, Maiden and Beryl with a Set Drillbeam",
+     "monsters": [
+      "Primite Dragon Ether Beryl",
+      "Maiden of White",
+      "Blue-Eyes Tyrant Dragon"
+     ],
+     "faceUp": [
+      "True Light"
+     ],
+     "set": [
+      "Primite Drillbeam"
+     ],
+     "read": "Tyrant ignores Imperm. Use original Albaz and Alba-Lenatus if the summon is safe, or check the legal Fusion materials for Super Polymerization."
+    }
+   ],
+   "cards": [
+    {
+     "card": "Lunar Rabbit Omajinai",
+     "role": "Normal Tuner",
+     "what": "A Level 1 Normal Tuner gives their Normal Monster support another way to make a Synchro.",
+     "dangerToBranded": 0,
+     "answer": null,
+     "tell": "They reveal it as a LIGHT Tuner search or name it for Lode."
+    },
+    {
+     "card": "Blue-Eyes White Dragon",
+     "role": "Normal Dragon",
+     "what": "The 3000 ATK Normal Dragon turns on Primite cards and pairs with a Tuner for Blue-Eyes Spirit Dragon.",
+     "dangerToBranded": 2,
+     "answer": "Alba-Lenatus the Abyss Dragon",
+     "tell": "True Light, Roar or Lode can put it straight onto the field."
+    },
+    {
+     "card": "Maiden of White",
+     "role": "Starter and Tuner",
+     "what": "She puts True Light straight onto the field and can Special Summon herself from the Graveyard after Blue-Eyes appears.",
+     "dangerToBranded": 3,
+     "answer": "Ghost Belle & Haunted Mansion",
+     "tell": "Maiden is in their Graveyard when a Blue-Eyes White Dragon is Special Summoned."
+    },
+    {
+     "card": "Sage with Eyes of Blue",
+     "role": "Starter and Tuner",
+     "what": "Sage finds a Level 1 LIGHT Tuner, or discards itself to turn an Effect Monster into a Blue-Eyes from the Deck.",
+     "dangerToBranded": 2,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "They Normal Summon Sage and activate its search."
+    },
+    {
+     "card": "Primite Dragon Ether Beryl",
+     "role": "Back-row starter",
+     "what": "Beryl Sets Primite back row straight from Deck and can later Tribute itself to send a Normal Monster to the Graveyard.",
+     "dangerToBranded": 3,
+     "answer": "Infinite Impermanence",
+     "tell": "A Normal Summoned Beryl can Set Drillbeam without showing a search to hand."
+    },
+    {
+     "card": "Mulcharmy Fuwalos",
+     "role": "Hand trap",
+     "what": "They can draw each time you Special Summon from the Deck or Extra Deck while its effect is active.",
+     "dangerToBranded": 2,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "Their field is empty, but the card itself may be hidden."
+    },
+    {
+     "card": "Ash Blossom & Joyous Spring",
+     "role": "Hand trap",
+     "what": "It can negate Branded Fusion or an earlier effect that adds, Special Summons or sends from Deck.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": null
+    },
+    {
+     "card": "Effect Veiler",
+     "role": "Hand trap",
+     "what": "During your Main Phase, it can negate a face-up monster like Aluber or original Albaz for the turn.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "Sage can add it openly before you start your turn."
+    },
+    {
+     "card": "Ghost Mourner & Moonlit Chill",
+     "role": "Hand trap",
+     "what": "It can negate a newly Special Summoned monster and make you take damage equal to its original ATK if it leaves your field that turn.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "It is only live when you Special Summon a face-up monster outside the Damage Step."
+    },
+    {
+     "card": "Ghost Belle & Haunted Mansion",
+     "role": "Graveyard hand trap",
+     "what": "It can stop a Graveyard revival or Lubellion's effect if that effect includes returning a card from the Graveyard to the Deck or Extra Deck.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": null
+    },
+    {
+     "card": "Wishes for Eyes of Blue",
+     "role": "Search and Equip setup",
+     "what": "It searches a Tuner and a Blue-Eyes support card, then from the Graveyard can equip an Extra Deck monster to a face-up Blue-Eyes.",
+     "dangerToBranded": 2,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "Watch for the discard, then whether Wishes stays in the Graveyard beside Blue-Eyes."
+    },
+    {
+     "card": "Roar of the Blue-Eyed Dragons",
+     "role": "Summon or Fusion Spell",
+     "what": "It can summon a Blue-Eyes in defence, or banish itself from the Graveyard to Fusion Summon instead if neither Roar effect was used that turn.",
+     "dangerToBranded": 2,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "They may reveal it from a search, or leave it in the Graveyard for a later turn."
+    },
+    {
+     "card": "Mausoleum of White",
+     "role": "Field Spell extenders",
+     "what": "It gives an extra Normal Summon of a Level 1 LIGHT Tuner and can send a Normal Monster to the Graveyard.",
+     "dangerToBranded": 2,
+     "answer": "Cosmic Cyclone",
+     "tell": "Spirit with Eyes of Blue can add it openly."
+    },
+    {
+     "card": "Primite Lordly Lode",
+     "role": "Search and summon engine",
+     "what": "It searches a Primite card on activation and can later put a named Normal Monster on the field in defence.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone",
+     "tell": "A newly activated Lode searches, and a face-up one can summon a named Normal Monster."
+    },
+    {
+     "card": "Primite Drillbeam",
+     "role": "Quick-Play removal",
+     "what": "It negates and banishes a face-up card, and controlling a Primite can let them Set Drillbeam again from the Graveyard.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone",
+     "tell": "Beryl may show the Set, and a Normal Monster on their field lets them use it without a hand reveal."
+    },
+    {
+     "card": "Infinite Impermanence",
+     "role": "Trap negate",
+     "what": "It negates a face-up monster, and an activated Set copy can also negate other Spells and Traps in that column for the turn.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": "An empty field allows hand use, and a Set copy can also shut off the rest of its column."
+    },
+    {
+     "card": "Dominus Purge",
+     "role": "Search negate",
+     "what": "It stops effects that add from Deck to hand, not a Branded Fusion that only uses materials and summons.",
+     "dangerToBranded": 2,
+     "answer": "Branded Fusion",
+     "tell": "Once you control a card they may use it from hand, even if their back row is empty."
+    },
+    {
+     "card": "Majesty of the White Dragons",
+     "role": "Board-breaking Trap",
+     "what": "It can destroy as many of your cards as the number of Blue-Eyes White Dragons they show, up to three.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone",
+     "tell": "True Light can Set it openly; press a known Set early before they can show several Dragons."
+    },
+    {
+     "card": "True Light",
+     "role": "Protection and revival",
+     "what": "It protects Blue-Eyes White Dragon from targeting, then revives it or Sets named support, but sending face-up True Light from the field to the Graveyard wipes their monsters.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone",
+     "tell": "Maiden can place it openly without activating its summon or Set effect."
+    },
+    {
+     "card": "Blue-Eyes Spirit Dragon",
+     "role": "Graveyard negate and Synchro swap",
+     "what": "It can negate a Graveyard effect, stops simultaneous Special Summons of two or more monsters and can swap itself for a LIGHT Dragon Synchro.",
+     "dangerToBranded": 3,
+     "answer": "Alba-Lenatus the Abyss Dragon",
+     "tell": "A Level 1 Tuner plus Blue-Eyes White Dragon is the usual sign it is coming."
+    },
+    {
+     "card": "Blue-Eyes Ultimate Spirit Dragon",
+     "role": "Field negate and boss",
+     "what": "It negates an activation on the field and stops you banishing from your Graveyard while it stays face-up.",
+     "dangerToBranded": 3,
+     "answer": "Alba-Lenatus the Abyss Dragon",
+     "tell": "Spirit Dragon can bring it out in defence, or two Tuners plus a Blue-Eyes can make it properly."
+    },
+    {
+     "card": "Lightstorm Dragon",
+     "role": "Back-row removal Synchro",
+     "what": "On Special Summon it can destroy back row, with more targets when their Graveyard already contains Normal Monsters.",
+     "dangerToBranded": 2,
+     "answer": "Infinite Impermanence",
+     "tell": "Count their Normal Monsters in the Graveyard when they can bring out a LIGHT Dragon Synchro."
+    },
+    {
+     "card": "Ancient Fairy Life Dragon",
+     "role": "Synchro draw body",
+     "what": "Its successful Synchro Summon can draw a card, but simply bringing it out through Spirit Dragon does not give it that draw.",
+     "dangerToBranded": 1,
+     "answer": "Infinite Impermanence",
+     "tell": "Check for a legal Synchro line or an announced swap out of Blue-Eyes Spirit Dragon."
+    },
+    {
+     "card": "Cosmic Blazar Dragon",
+     "role": "Multi-purpose negate",
+     "what": "It can banish itself temporarily to stop an activation, a summon or an attack.",
+     "dangerToBranded": 3,
+     "answer": "Super Polymerization",
+     "tell": "Crimson Dragon next to another Level 12 Synchro can bring it out; an ordinary contact summon can be negated."
+    },
+    {
+     "card": "Crimson Dragon",
+     "role": "Synchro upgrade",
+     "what": "It can return itself to the Extra Deck to bring out a Dragon Synchro matching the Level of another Level 7 or higher Synchro.",
+     "dangerToBranded": 3,
+     "answer": "Ghost Ogre & Snow Rabbit",
+     "tell": "Look for a second high-Level Synchro before it tries to swap itself."
+    },
+    {
+     "card": "Black Rose Moonlight Dragon",
+     "role": "Bounce Synchro",
+     "what": "It can send your Special Summoned monster back to hand when it arrives or when you Special Summon a Level 5 or higher monster.",
+     "dangerToBranded": 2,
+     "answer": "Infinite Impermanence",
+     "tell": "Spirit Dragon can bring it out after you commit a valuable Special Summoned monster."
+    },
+    {
+     "card": "Blue-Eyes Tyrant Dragon",
+     "role": "Trap-proof battle boss",
+     "what": "It ignores Trap effects, attacks each opposing monster once and can Set a Trap again after battling.",
+     "dangerToBranded": 3,
+     "answer": "Alba-Lenatus the Abyss Dragon",
+     "tell": "A Blue-Eyes equipped with a Fusion Monster through Wishes can be Tributed to make Tyrant."
+    },
+    {
+     "card": "Neo Blue-Eyes Ultimate Dragon",
+     "role": "Equip material and battle boss",
+     "what": "This Fusion often supplies the Equip for Tyrant and can later protect a Blue-Eyes monster from an effect that targets it.",
+     "dangerToBranded": 1,
+     "answer": "Alba-Lenatus the Abyss Dragon",
+     "tell": "This list can show it as an Equip with Wishes before Tributing the equipped Blue-Eyes for Tyrant."
+    },
+    {
+     "card": "Hieratic Seal of the Heavenly Spheres",
+     "role": "Bounce and Deck summon",
+     "what": "It can bounce a face-up card on your turn, then summon a Dragon from hand or Deck after being Tributed.",
+     "dangerToBranded": 3,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "Two Dragons can make it, and the bounce is available while it sits in the Extra Monster Zone."
+    },
+    {
+     "card": "Spirit with Eyes of Blue",
+     "role": "Link starter and revival",
+     "what": "It finds Mausoleum and can Tribute itself to summon a Blue-Eyes monster from hand or Graveyard.",
+     "dangerToBranded": 2,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "Sage or another small Dragon or Spellcaster can become this Link."
+    },
+    {
+     "card": "Artifact Lancea",
+     "role": "Banish lock",
+     "what": "It turns off banishing for both players for the rest of your turn, so a non-banishing Fusion line matters.",
+     "dangerToBranded": 2,
+     "answer": "Alba-Lenatus the Abyss Dragon",
+     "tell": "A sided copy may appear on your turn; there is no reliable tell from a hidden hand."
+    },
+    {
+     "card": "Droll & Lock Bird",
+     "role": "Search lock",
+     "what": "Once it resolves, neither player adds from Main Deck to hand for the rest of the turn, but Deck sends and Special Summons still work.",
+     "dangerToBranded": 2,
+     "answer": "Branded Fusion",
+     "tell": "Your first Main Deck add outside the Draw Phase opens the response window."
+    },
+    {
+     "card": "Harpie's Feather Duster",
+     "role": "Back-row clear",
+     "what": "It destroys all your Spells and Traps at once, so losing every Set card should not leave you without a play.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "Expect it more after siding if you showed several important Set cards."
+    },
+    {
+     "card": "Lightning Storm",
+     "role": "Board breaker",
+     "what": "It clears either all your Attack Position monsters or all your Spells and Traps.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "They must control no face-up cards to activate it."
+    },
+    {
+     "card": "Forbidden Droplet",
+     "role": "Board breaker and negate",
+     "what": "It can cut your monsters' ATK and negate their effects while limiting how you can respond to the activation.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": "Watch what card types they send as cost, since those types cannot respond directly."
+    },
+    {
+     "card": "Dragon's Mind",
+     "role": "Counter Trap",
+     "what": "It negates an activation beside a qualifying monster and can later pay LP to Set itself again.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone",
+     "tell": "A Set Trap beside a monster with 2500 original ATK or DEF is a warning, not proof they have this Counter Trap."
+    }
+   ]
+  },
+  {
+   "id": "kashtira",
+   "deck": "kashtira",
+   "name": "Sealed Horizon",
+   "opponentDecks": [
+    "kashtira"
+   ],
+   "bigIdea": "Stop the first body from becoming two, or remove the card that cuts off your Graveyard before committing.",
+   "first": {
+    "plan": "Keep a response for their bridge into a second monster."
+   },
+   "second": {
+    "plan": "Identify whether their first threat is your field, Extra Deck or Graveyard, then start with the matching example."
+   },
+   "theirKeyCards": [
+    "Kashtira Unicorn",
+    "Kashtira Fenrir",
+    "Kashtira Birth",
+    "Macro Cosmos",
+    "Kashtira Shangri-Ira"
+   ],
+   "threats": [
+    {
+     "card": "Kashtira Unicorn",
+     "why": "It can take the one Mirrorjade from your Extra Deck after your monster effect. Use hand Imperm while your field is empty, or clear it with a Spell first."
+    },
+    {
+     "card": "Kashtira Fenrir",
+     "why": "A face-down banish can remove a face-up monster without leaving normal Graveyard follow-up. Mute it before offering your only key card."
+    },
+    {
+     "card": "Kashtira Birth",
+     "why": "It can banish your three Graveyard cards face-down after a Spell while they control a Kashtira. Clear Birth in time rather than trusting a later recovery."
+    },
+    {
+     "card": "Macro Cosmos",
+     "why": "White Dragon’s send and Mirrorjade’s send specifically need the Graveyard. Clear Macro before trying to pay either cost."
+    },
+    {
+     "card": "Kashtira Shangri-Ira",
+     "why": "A face-down banish can turn into a zone lock, and ordinary destruction may just take a material. Banish it if you can pay Mirrorjade’s cost."
+    }
+   ],
+   "commonMistakes": [
+    "Use a monster effect before answering a live Unicorn.",
+    "Treat an unknown Set as safe to destroy, or assume saving Cosmic always stops a Trap already on the Chain.",
+    "Keep sending resources under Macro or fire another Spell while Birth is waiting."
+   ],
+   "boards": [
+    {
+     "routeId": "opp-kashtira-t1-01",
+     "breakerId": "opp-kashtira-t1-01-break",
+     "title": "Fenrir with one Set card",
+     "monsters": [
+      "Kashtira Fenrir"
+     ],
+     "faceUp": [],
+     "set": [
+      "Macro Cosmos"
+     ],
+     "read": "Fenrir can take your face-up card. Be ready to clear Macro before trying a cost that must reach the Graveyard; don’t assume every unknown Set is Macro."
+    },
+    {
+     "routeId": "opp-kashtira-t1-02",
+     "breakerId": "opp-kashtira-t1-02-break",
+     "title": "Unicorn with Birth and a Set Waking the Dragon",
+     "monsters": [
+      "Kashtira Unicorn"
+     ],
+     "faceUp": [
+      "Kashtira Birth"
+     ],
+     "set": [
+      "Waking the Dragon"
+     ],
+     "read": "Unicorn threatens your Extra Deck and Birth threatens your Graveyard. Use Imperm early when you can, and avoid blind back-row removal into a possible Waking."
+    },
+    {
+     "routeId": "opp-kashtira-t1-05",
+     "breakerId": "opp-kashtira-t1-05-break",
+     "title": "Shangri-Ira with a Set Big Bang",
+     "monsters": [
+      "Kashtira Shangri-Ira"
+     ],
+     "faceUp": [],
+     "set": [
+      "Kashtira Big Bang"
+     ],
+     "read": "Shangri-Ira can summon in Standby and survive destruction by detaching. Don’t build a second body blindly into a known Big Bang."
+    }
+   ],
+   "cards": [
+    {
+     "card": "Kashtira Fenrir",
+     "role": "Search and face-down removal",
+     "what": "It searches a Kashtira monster and can banish a face-up card you control face-down.",
+     "dangerToBranded": 3,
+     "answer": "Infinite Impermanence",
+     "tell": "A Fenrir with its banish unused can punish your next monster effect or its attack declaration."
+    },
+    {
+     "card": "Kashtira Unicorn",
+     "role": "Search and Extra Deck removal",
+     "what": "It finds a Kashtira Spell and can take a monster directly from your Extra Deck face-down after your monster effect or its own attack declaration.",
+     "dangerToBranded": 3,
+     "answer": "Infinite Impermanence",
+     "tell": "A visible Unicorn with its banish unused is a warning before you activate any monster effect."
+    },
+    {
+     "card": "Kashtira Riseheart",
+     "role": "Level 7 extender and banish",
+     "what": "It turns itself into a Level 7 while banishing the top three cards of your Deck face-down, which can give Shangri-Ira a zone lock.",
+     "dangerToBranded": 2,
+     "answer": "Infinite Impermanence",
+     "tell": "A Riseheart summoned this turn can use its banish effect in their Main Phase."
+    },
+    {
+     "card": "Kashtira Ogre",
+     "role": "Trap search and Deck banish",
+     "what": "It finds a Kashtira Trap and can banish one card face-down from up to five cards it checks on top of your Deck.",
+     "dangerToBranded": 2,
+     "answer": "Infinite Impermanence",
+     "tell": "Ogre can reveal its Trap search, then remain on the field waiting for a monster effect or an attack."
+    },
+    {
+     "card": "Tearlaments Kashtira",
+     "role": "Level 7 extender and milling",
+     "what": "It can summon itself in the Main Phase and then send the top three cards of either player's Deck to the Graveyard.",
+     "dangerToBranded": 2,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "A free Main Phase summon plus a Kashtira to banish is a sign they can extend."
+    },
+    {
+     "card": "Scareclaw Kashtira",
+     "role": "Level 7 extender and battle negate",
+     "what": "It can join the field in the Main Phase and shut off the effects of a monster that battles their Kashtira or Scareclaw.",
+     "dangerToBranded": 2,
+     "answer": "Mirrorjade the Iceblade Dragon",
+     "tell": "Check for a Kashtira they can banish and a Scareclaw Kashtira left in defence before combat."
+    },
+    {
+     "card": "The Ascended of Thunder",
+     "role": "Level 7 extender",
+     "what": "This Level 7 can jump out for 3000 LP and refund more if you destroy it while it was summoned that way.",
+     "dangerToBranded": 1,
+     "answer": "Mirrorjade the Iceblade Dragon",
+     "tell": "A sudden 3000 LP payment is public when they summon it."
+    },
+    {
+     "card": "Kumongous, the Sticky String Kaiju",
+     "role": "Tribute removal",
+     "what": "It can Tribute your monster without starting a Chain, but a properly Fusion Summoned Mirrorjade can still trigger its End Phase wipe.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": null
+    },
+    {
+     "card": "Radian, the Multidimensional Kaiju",
+     "role": "Tribute removal",
+     "what": "It can replace your best monster through a Tribute summon and leave a DARK body on your field.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": null
+    },
+    {
+     "card": "Interrupted Kaiju Slumber",
+     "role": "Board wipe and Kaiju search",
+     "what": "It destroys monsters and can summon a Kaiju to each field from Deck, then search a Kaiju from the Graveyard on a later turn.",
+     "dangerToBranded": 3,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "A revealed Slumber threatens both sides of a field with monsters on it."
+    },
+    {
+     "card": "Kashtiratheosis",
+     "role": "Deck summon extender",
+     "what": "It targets one of their Kashtiras to summon a different-Attribute Kashtira from Deck and locks their later Extra Deck summons to Xyz.",
+     "dangerToBranded": 3,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "Unicorn often adds it openly while a Kashtira is already face-up."
+    },
+    {
+     "card": "Kashtira Birth",
+     "role": "Revival and Graveyard banish",
+     "what": "It revives a non-Xyz Kashtira from the Graveyard or banishment and can banish three of your Graveyard cards face-down after you activate a Spell.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone",
+     "tell": "Face-up Birth plus any Kashtira is dangerous once you have three cards in your Graveyard."
+    },
+    {
+     "card": "Kashtira Overlap",
+     "role": "Battle trick and negate",
+     "what": "It can boost a monster's ATK, and banishing it can let them negate one of your face-up Effect Monsters.",
+     "dangerToBranded": 1,
+     "answer": "Cosmic Cyclone",
+     "tell": "Watch for Overlap if they reveal it or can banish it with a Kashtira effect."
+    },
+    {
+     "card": "Sacred Sword of Seven Stars",
+     "role": "Draw Spell",
+     "what": "They spend a Level 7 to draw two cards, and that face-up banished Kashtira may become a Birth revival later.",
+     "dangerToBranded": 1,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": "They must banish a Level 7 from hand or face-up field when they activate it."
+    },
+    {
+     "card": "Kashtira Big Bang",
+     "role": "Field-thinning Trap",
+     "what": "It can force a player with multiple monsters to banish down to one face-down, or turn a banished Big Bang into an extra Kashtira body.",
+     "dangerToBranded": 3,
+     "answer": "Mirrorjade the Iceblade Dragon",
+     "tell": "Ogre can search it, and a live Kashtira Xyz makes the Set more threatening."
+    },
+    {
+     "card": "Macro Cosmos",
+     "role": "Graveyard lock",
+     "what": "It banishes cards instead of letting them reach the Graveyard, shutting off costs like White Dragon's Extra Deck send.",
+     "dangerToBranded": 3,
+     "answer": "Cosmic Cyclone",
+     "tell": "A newly flipped Continuous Trap is your window to read it before it blocks Graveyard costs."
+    },
+    {
+     "card": "Waking the Dragon",
+     "role": "Back-row trap for removal",
+     "what": "If your effect removes it from their Set back row and it reaches the Graveyard or is banished face-up, they can summon from Deck or Extra Deck.",
+     "dangerToBranded": 3,
+     "answer": "Ash Blossom & Joyous Spring",
+     "tell": null
+    },
+    {
+     "card": "Kashtira Preparations",
+     "role": "Repeat summon and hand disruption",
+     "what": "It can summon a Kashtira from hand or banishment and can take a card face-down from your hand after you use a Trap.",
+     "dangerToBranded": 2,
+     "answer": "Cosmic Cyclone",
+     "tell": "Ogre can search it; a face-up Preparations with a Kashtira beside it matters before you start a Trap."
+    },
+    {
+     "card": "Kashtira Shangri-Ira",
+     "role": "Zone lock and next-turn summon",
+     "what": "It locks unused zones after face-down banishes, summons a Kashtira in the Standby Phase and can spend a material to survive destruction.",
+     "dangerToBranded": 3,
+     "answer": "Mirrorjade the Iceblade Dragon",
+     "tell": "Two Level 7s make it, and any card banished face-down afterward can trigger a zone lock."
+    },
+    {
+     "card": "Number 11: Big Eye",
+     "role": "Monster theft",
+     "what": "It detaches a material to target and take one of your monsters, instead of just removing it.",
+     "dangerToBranded": 3,
+     "answer": "Infinite Impermanence",
+     "tell": "Two Level 7s can become Big Eye while you have a valuable monster to steal."
+    },
+    {
+     "card": "Dark Armed, the Dragon of Annihilation",
+     "role": "Repeatable destruction",
+     "what": "It detaches a material to destroy one of your cards, then banishes a card from its own Graveyard.",
+     "dangerToBranded": 2,
+     "answer": "Infinite Impermanence",
+     "tell": "Two Level 7s next to an exposed card can turn into this removal Xyz."
+    },
+    {
+     "card": "Raidraptor - Rising Rebellion Falcon",
+     "role": "Untouchable battle boss",
+     "what": "It is unaffected by other cards' effects, so your ordinary removal is not a safe out once it is on the field.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": "An unknown Set card could be Waking the Dragon; a Waking summon is not an Xyz Summon."
+    },
+    {
+     "card": "Infinitrack Mountain Smasher",
+     "role": "Battle Xyz",
+     "what": "It can gain ATK before battle and attach a monster it destroys by battle as material.",
+     "dangerToBranded": 1,
+     "answer": "Mirrorjade the Iceblade Dragon",
+     "tell": "Two Level 7s and an exposed lower-ATK monster are a sign to check the Battle Phase."
+    },
+    {
+     "card": "Number 28: Titanic Moth",
+     "role": "Direct attack and burn",
+     "what": "It can attack directly at reduced damage if alone, then detach to deal extra damage based on your hand size.",
+     "dangerToBranded": 2,
+     "answer": "Mirrorjade the Iceblade Dragon",
+     "tell": "A lone Titanic Moth is most dangerous while you still hold several cards."
+    },
+    {
+     "card": "Kerzebs, the Gaoled Glutton",
+     "role": "Spell-catching Xyz",
+     "what": "It can attach a Normal or Quick-Play Spell when activated and become unaffected by that Spell if it attaches it.",
+     "dangerToBranded": 3,
+     "answer": "Mirrorjade the Iceblade Dragon",
+     "tell": "Two Level 7s can put it on the field before you commit a Normal or Quick-Play Spell."
+    },
+    {
+     "card": "Virtual World Kyubi - Shenshen",
+     "role": "Field-to-Graveyard lock",
+     "what": "It banishes cards that would go from the field to the Graveyard, but does not stop a cost sent straight from the Extra Deck.",
+     "dangerToBranded": 3,
+     "answer": "Infinite Impermanence",
+     "tell": "This can appear off Waking the Dragon even when there is no visible Synchro line."
+    },
+    {
+     "card": "Bloom Diva the Melodious Choir",
+     "role": "Indestructible battle trap",
+     "what": "It cannot be destroyed by battle or effects and turns a battle against a stronger Special Summoned monster into damage and removal.",
+     "dangerToBranded": 2,
+     "answer": "Mirrorjade the Iceblade Dragon",
+     "tell": "Waking the Dragon can bring it out without showing Fusion Materials."
+    },
+    {
+     "card": "Droll & Lock Bird",
+     "role": "Search lock",
+     "what": "It can stop your later Deck searches, but Branded Fusion does not add a card to hand.",
+     "dangerToBranded": 2,
+     "answer": "Branded Fusion",
+     "tell": "The first Main Deck add outside your Draw Phase opens its window."
+    },
+    {
+     "card": "Ghost Belle & Haunted Mansion",
+     "role": "Graveyard hand trap",
+     "what": "It can negate an activation that includes a Graveyard revival, recovery or banish, including a qualifying Lubellion line.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": null
+    },
+    {
+     "card": "D.D. Crow",
+     "role": "Targeted Graveyard banish",
+     "what": "It can banish a key Graveyard card before a revival or a Fusion-material choice resolves.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "A sided Crow may be hidden, so treat a single visible Albaz in your Graveyard as a vulnerable resource."
+    },
+    {
+     "card": "Cosmic Cyclone",
+     "role": "Banishes back row",
+     "what": "It trades 1000 LP for a targeted Spell or Trap banish, so use a targeted live Quick-Play in response if its effect is worth taking.",
+     "dangerToBranded": 2,
+     "answer": "The Fallen & The Virtuous",
+     "tell": null
+    },
+    {
+     "card": "Evenly Matched",
+     "role": "Face-down board breaker",
+     "what": "It makes you banish cards from your field face-down until both players control the same number of cards, and the activated Trap itself counts.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": "An empty opponent field entering Battle can be a warning, but does not prove they have it."
+    },
+    {
+     "card": "Lightning Storm",
+     "role": "Board breaker",
+     "what": "It clears either your Attack Position monsters or all your Spells and Traps, not both at once.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "They need to control no face-up cards at activation."
+    },
+    {
+     "card": "Forbidden Droplet",
+     "role": "Board breaker and negate",
+     "what": "It negates and halves the ATK of chosen Effect Monsters, with response limits based on what they sent as cost.",
+     "dangerToBranded": 3,
+     "answer": null,
+     "tell": "Inspect the original card types they send to know which responses are unavailable."
+    },
+    {
+     "card": "Harpie's Feather Duster",
+     "role": "Back-row clear",
+     "what": "It destroys all your Spells and Traps and can take away multiple answers if you expose them together.",
+     "dangerToBranded": 2,
+     "answer": null,
+     "tell": "You may see it after siding when your field often ends on more than one valuable Set card."
     }
    ]
   }

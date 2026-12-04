@@ -19,7 +19,7 @@
     {
       "id": "rule-ogre-ongoing-trap",
       "title": "Ogre can remove a face-up True Light",
-      "lesson": "Ogre answers an effect from the already-face-up True Light. Destroying that Continuous Trap makes its pending effect fail."
+      "lesson": "Ogre destroys the already face-up True Light before its field effect can apply. This does not negate the Chain Link. True Light’s separate Graveyard trigger can still start a new Chain."
     },
     {
       "id": "rule-belle-activation",
@@ -149,11 +149,11 @@
     {
       "id": "rule-toon-kingdom",
       "title": "Kingdom does not stop a non-targeting banish",
-      "lesson": "Toon Kingdom protects its Toon from targeting and destruction. Mirrorjade chooses at resolution and banishes, so Kingdom does not stop it."
+      "lesson": "Toon Kingdom stops targeting and can replace a Toon’s destruction by banishing cards from the Deck. Mirrorjade chooses a monster at resolution and banishes it, so neither protection stops this play."
     },
     {
       "id": "rule-perfect-world-dodge",
-      "title": "Perfect World can hide a Toon before the effect resolves",
+      "title": "Perfect Toon World can hide a Toon before the effect resolves",
       "lesson": "The Toon temporarily leaves as the effect is about to resolve. It comes straight back afterward; the dodge is not a new Chain Link."
     },
     {

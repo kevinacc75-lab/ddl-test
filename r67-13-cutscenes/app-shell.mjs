@@ -2,7 +2,14 @@ import {installFullscreenPages} from './fullscreen-pages.mjs';import {installPla
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function installShell({preferences,applyPreferences,sound,presentation,getState,getMatch,getDecks,getWorker,notify,openModal,beforeRewind=()=>{},getDecision=()=>null,submit=()=>{},getToken=()=>null,navigate=()=>{},inspect=()=>{},getDb=()=>null}){
  const play=installPlayFlow({preferences,save:applyPreferences,getDecision,submit,navigate,inspect,notify});const chainGlow=installChainGlow({navigate});const pileGlow=installPileGlow({navigate,submit,getDecision,getToken,getDb})/* r52: tap a glowing pile to pick the effect */;const hudFit=installHudFit();/* r35.2: effects ready in the GY / banished / Extra Deck */installDuelQuickbar();/* r34 */const captions=createLearningCaptions({getDecks,on:()=>(preferences.preset||'learning')==='learning'});/* r32: Learning-mode combo captions */
- const $=s=>document.querySelector(s);document.body.append($('#rotate-hint'));let portraitOverride=true/* r62 (ChatGPT declutter r2, Akiza's playtest): phones held upright open straight into the portrait duel overview instead of a "Rotate for the duel field" wall; landscape still works as before */,gesture=null,pressTimer,bookmarks=[],lastSummary=-1;try{bookmarks=JSON.parse(localStorage.getItem('lab-bookmarks-v2')||'[]')}catch{}
+ const $=s=>document.querySelector(s);document.body.append($('#rotate-hint'));
+ /* 5 Dec (Seto RELAY-508 #7): show which preview build this is, so a bug report can name it. The label is the service-worker
+    cache name (bumped for every preview), read from sw.js, shown on the TEST badge and in Help · About. */
+ fetch('./sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/CACHE_PREFIX\+'([^']+)'/);if(!m)return;const id=m[1],b=document.querySelector('.release.test-badge');
+  if(b){b.textContent='TEST r67.13 · '+id.replace(/^\d{4}-/,'');b.title='Preview build '+id+' (details in Help · About)'}
+  const stamp=()=>{const a=document.getElementById('about-build');if(a&&!a.querySelector('.build-id')){const s=document.createElement('span');s.className='build-id';s.textContent=' · Preview build: '+id;a.append(s)}};
+  document.getElementById('help')?.addEventListener('click',()=>setTimeout(stamp,0))}).catch(()=>{});
+let portraitOverride=true/* r62 (ChatGPT declutter r2, Akiza's playtest): phones held upright open straight into the portrait duel overview instead of a "Rotate for the duel field" wall; landscape still works as before */,gesture=null,pressTimer,bookmarks=[],lastSummary=-1;try{bookmarks=JSON.parse(localStorage.getItem('lab-bookmarks-v2')||'[]')}catch{}
  // r35.1 (Kevy 24 Oct 15:26: "music and sound by default set to 80"): new default 80% for the sound effects (master) and the
  // music. app.mjs (pinned) still holds the old 50/20 defaults, so this applies once per browser (audioDefaults flag), also
  // to saved settings from earlier builds; after that the player's own slider choices are kept.

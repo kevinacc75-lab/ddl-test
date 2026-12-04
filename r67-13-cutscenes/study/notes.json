@@ -1316,33 +1316,33 @@
       ]
     },
     {
-      "q": "With Perfect World active, Comic Cat Tributes the monster you control to activate. If Ash stops the Deck summon, what happens to your Tributed monster?",
+      "q": "Your opponent controls Perfect Toon World and activates Animimicat. You chain Ash Blossom. What happens to your face-up monster?",
       "choices": [
-        "It remains gone because the Tribute was already paid.",
-        "It returns immediately when Ash resolves.",
-        "It returns in the End Phase under World’s dodge effect.",
-        "It was only chosen as a target, so stays on the field."
+        "It stays on the field. Animimicat never gets to Tribute it.",
+        "It goes to the Graveyard as an activation cost.",
+        "It is banished until the Chain finishes.",
+        "It goes to the Graveyard when Ash resolves."
       ],
       "best": 0,
-      "why": "Comic Cat’s Tribute is an activation cost; negating its summon effect does not undo the Tribute.",
+      "why": "Ash negates Animimicat’s effect. The Tribute is part of that effect, not a cost, so neither the Tribute nor the summon happens.",
       "section": "costs",
       "src": [
         {
-          "t": "Konami: Conditions, Activations and Effects",
-          "u": "https://www.yugioh-card.com/en/play/psct/psct-3/"
+          "t": "Konami: Animimicat",
+          "u": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=23157&request_locale=en"
         },
         {
-          "t": "Konami card database",
-          "u": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en"
+          "t": "Konami: Conditions, Activations and Effects",
+          "u": "https://www.yugioh-card.com/en/play/psct/psct-3/"
         }
       ],
       "id": "quiz-r4-q24",
       "difficulty": "hard",
       "wrong": [
         null,
-        "Ash does not refund the Tribute.",
-        "The earlier Tribute is not a temporary banish from World.",
-        "The monster was Tributed, not merely targeted."
+        "Animimicat does not pay a Tribute when it activates.",
+        "This is not Perfect Toon World’s separate temporary banish.",
+        "Ash negates the effect; it does not move your monster."
       ]
     },
     {
@@ -1762,6 +1762,10 @@
         {
           "t": "Konami card database",
           "u": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en"
+        },
+        {
+          "t": "Konami Q&A (Japanese): materials for Alba-Lenatus’s alternate procedure",
+          "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=17146&ope=4&request_locale=ja"
         }
       ],
       "id": "quiz-r4-q38",

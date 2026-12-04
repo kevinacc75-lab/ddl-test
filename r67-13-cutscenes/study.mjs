@@ -211,6 +211,8 @@ ${CREDIT}`}
  function opponentsTab(){
   const all=opponentStudy?.matchups||[];if(!all.length)return '<p class="st-empty">Opponent notes did not load. Open Study again in a moment.</p>';
   const g=all.find(x=>x.id===opponentPack)||all[0], list=a=>(a||[]).map(esc).join(' · ');
+  /* 5 Dec: dot + Seto RELAY-508 Part 7 - show the version of the notes/boards that fits the active banlist (19 Oct hides 8 notes, swaps Luna board 6) */
+  const bl=document.getElementById('banlist')?.value||'tcg-2026-10-19',boards=g.boards.map(b=>b.oct&&bl==='tcg-2026-10-19'?b.oct:b),cards=g.cards.filter(c=>!(c.hideIn||[]).includes(bl));
   const watch=(id,label)=>id? `<button type="button" class="st-watch" data-watch="${esc(id)}">▶ ${esc(label)}</button>`:'';
   return `<p class="st-lead">Learn how their first board works, then watch a Branded answer.</p>
 <div class="st-chips" role="group" aria-label="Opponent deck">${all.map(x=>`<button type="button" data-opp-pack="${esc(x.id)}" aria-pressed="${x.id===g.id}">${esc(x.name)}</button>`).join('')}</div>
@@ -218,10 +220,10 @@ ${CREDIT}`}
 ${g.first?`<h4>Going first</h4><p>${esc(g.first.plan)}</p>${g.first.holdFor?`<p><b>Hold for:</b> ${esc(g.first.holdFor)}</p>`:''}${g.first.baitOut?`<p><b>Bait:</b> ${esc(g.first.baitOut)}</p>`:''}`:''}${g.second?`<h4>Going second</h4><p>${esc(g.second.plan)}</p>${g.second.breakers?`<p><b>Breakers:</b> ${esc(g.second.breakers)}</p>`:''}${g.second.order?`<p><b>Order:</b> ${esc(g.second.order)}</p>`:''}`:''}
 <h4>Cards to respect</h4><ul>${g.threats.map(x=>`<li><b>${esc(x.card)}:</b> ${esc(x.why)}</li>`).join('')}</ul>
 <h4>Mistakes to avoid</h4><ul>${g.commonMistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-<h4>Example opening boards</h4><p class="muted">${esc(opponentStudy.notes)}</p>
-${g.boards.map(b=>`<details><summary>${esc(b.title)}</summary><p>${esc(b.read)}</p>${b.monsters.length?`<p>Monsters: ${list(b.monsters)}</p>`:''}${b.faceUp.length?`<p>Face-up back row: ${list(b.faceUp)}</p>`:''}${b.set.length?`<p>Set in this example: ${list(b.set)}</p>`:''}<div class="st-cfoot">${watch(b.routeId,'Watch their opening')} ${watch(b.breakerId,'Watch the Branded answer')}</div></details>`).join('')}
-<h4>Card notes</h4><p class="muted">${g.cards.length} cards in the registered list.</p>
-${g.cards.map(c=>`<details><summary>${esc(c.card)}</summary><p class="muted">${esc(c.role)} · Threat level: ${['Low','Limited','Watch','High'][c.dangerToBranded]}</p><p>${esc(c.what)}</p>${c.tell?`<p><b>What to look for:</b> ${esc(c.tell)}</p>`:''}${c.answer?`<p><b>Branded answer:</b> ${esc(c.answer)}</p>`:''}</details>`).join('')}</section>`
+<h4>Example opening boards</h4><p class="muted">${esc(opponentStudy.notes)} Open a board to watch their opening and the Branded answer.</p>
+${boards.map(b=>`<details><summary>${esc(b.title)}</summary><p>${esc(b.read)}</p>${b.monsters.length?`<p>Monsters: ${list(b.monsters)}</p>`:''}${b.faceUp.length?`<p>Face-up back row: ${list(b.faceUp)}</p>`:''}${b.set.length?`<p>Set in this example: ${list(b.set)}</p>`:''}<div class="st-cfoot">${watch(b.routeId,'Watch their opening')} ${watch(b.breakerId,'Watch the Branded answer')}</div></details>`).join('')}
+<h4>Card notes</h4><p class="muted">${cards.length} cards in the registered list.</p>
+${cards.map(c=>`<details><summary>${esc(c.card)}</summary><p class="muted">${esc(c.role)} · Threat level: ${['Low','Limited','Watch','High'][c.dangerToBranded]}</p><p>${esc(c.what)}</p>${c.tell?`<p><b>What to look for:</b> ${esc(c.tell)}</p>`:''}${c.answer?`<p><b>Branded answer:</b> ${esc(c.answer)}</p>`:''}</details>`).join('')}</section>`
  }
  function render(){if(!data)return;dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
   body.innerHTML=tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='opponents'?opponentsTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='glossary'?glossTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():tab==='odds'?oddsTab():sideTab()}

@@ -3,7 +3,7 @@
 // and pauses after each step; this file is only the picker and the caption bar. It drives the app's own buttons (#start,
 // #pause, #new) and the journal rewind, so app.mjs keeps its own duel logic.
 import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
-import KEY_MOMENTS from './theatre/routes-keymoments.mjs';/* 4 Dec 21:30: dot's RELAY-500 Package 2 */
+import KEY_MOMENTS from './theatre/routes-keymoments.mjs';import LUNA_OCT from './theatre/routes-luna-oct.mjs';/* 5 Dec: 19 Oct-legal Luna board 6 + answer (dot, Seto Part 7) *//* 4 Dec 21:30: dot's RELAY-500 Package 2 */
 import OTHER_ROUTES from './theatre/routes-other.mjs';import OTHER_T1 from './theatre/routes-other-t1.mjs';/* 4 Dec 19:50: dot's RELAY-497 Part 5 */import INT_ROUTES from './theatre/routes-branded-int.mjs';import SECOND_ROUTES from './theatre/routes-branded-second.mjs';/* 4 Dec: dot's RELAY-482, re-run by Claude */
 /* dot's `skipped` fields are test notes for Claude, not setup lines for the player, so the Combos page doesn't show them (kept as devNote). */
 import BASE_SETUP from './theatre/setup-dot.mjs';import RULE_SETUP from './theatre/setup-rules.mjs';import RULE_ROUTES from './theatre/routes-rules.mjs';import PRACTICE_ROUTES from './theatre/routes-practice.mjs';import DOJO_MORE from './theatre/routes-dojo-more.mjs';import X477_ROUTES from './theatre/routes-x477.mjs';/* 4 Dec 16:50: dot's RELAY-486 (re-run 395/395; only routes with an end-board check) */import DOJO_ROUTES from './theatre/routes-dojo-beginner.mjs';/* 4 Dec: dot's RELAY-485 */
@@ -20,6 +20,7 @@ export const THEATRE_DECKS=[{deck:'branded',name:"Kevy's Branded Deck",short:'Br
  {deck:'branded',name:'Dojo: intermediate and advanced (watch first)',short:'Dojo 11-30',routes:quiet([...DOJO_MORE,...DOJO_489].sort((x,y)=>Number(x.id.match(/(\d+)$/)?.[1]||0)-Number(y.id.match(/(\d+)$/)?.[1]||0))).map(lessonTitle),note:'Lessons 11-30, played on the real field.'},
  {deck:'branded',name:'Rules on the field',short:'Rules demos',routes:quiet(RULE_ROUTES),note:'Watch how a rule changes the next play.'},
  {deck:'branded',name:'Matchup key moments',short:'Key moments',hidden:true,routes:quiet(KEY_MOMENTS)},
+ {deck:'branded',name:'Format boards',short:'Format boards',hidden:true,routes:quiet(LUNA_OCT)},
  {deck:'branded',name:'Practice answers',short:'Practice',hidden:true,routes:quiet(PRACTICE_ROUTES)},
  {deck:'branded',name:'Practice drills',short:'Drills',hidden:true,routes:quiet(X477_ROUTES)},
  {deck:'branded',name:'Practice answers 2',short:'Practice 2',hidden:true,routes:quiet([...PRACTICE_489,...PRACTICE_49X])},

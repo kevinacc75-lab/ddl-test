@@ -124,8 +124,8 @@ ${cp&&l.question?`<details class="lr-question"><summary><span class="lr-eyebrow"
 <div class="lr-talk"><div class="lr-guide">${guideSVG('thinking')}</div><div class="lr-bubble"><span class="lr-who">${esc(guideName())}</span><p>I can comment on supported chain, summon and damage events. Some interactions are not covered yet. When a supported uncertainty is detected, I’ll flag it for review and tell you whether the note was saved.</p></div></div>
 <div class="lr-sec"><span class="lr-eyebrow">HOW MUCH I EXPLAIN</span></div><div class="lr-seg" role="group" aria-label="How much the coach explains">${opt('all','All supported notes')}${opt('new','New things')}${opt('quiet','Quiet')}</div>
 <button type="button" class="lr-toggle" data-act="coach" aria-pressed="${!!prefs.coach}">${esc(guideName())} coach in Play duels: <b>${prefs.coach?'On':'Off'}</b></button>
-<p class="lr-note">The coach only reads what has already happened in the duel and what you are allowed to see. It never plays for you. Lines are authored by ChatGPT and pending Seto/team fact check; rules-heavy explanations stay off until checked.</p>
-<div class="lr-controls"><button type="button" class="primary" data-act="setup"${waitingLib?' disabled':''}>${waitingLib?'Loading the card library… I’ll continue when it’s ready':'Set up a Guided Duel'}</button></div><div class="lr-toast" role="status" aria-live="polite"></div></div>`}
+<p class="lr-note">The coach explains what you can see and what’s already happened. You make every move. This opens the duel setup with the coach switched on. Lessons are in the course.</p>
+<div class="lr-controls"><button type="button" class="primary" data-act="setup"${waitingLib?' disabled':''}>${waitingLib?'Loading the card library… I’ll continue when it’s ready':'Set up a duel with the coach'}</button></div><div class="lr-toast" role="status" aria-live="polite"></div></div>`}
  function queue(){const q=queueList();
   return `<div class="lr-screen lr-qscreen"><div class="lr-top"><button type="button" class="lr-icon" data-act="home" aria-label="Back">‹</button><div class="lr-titles"><span class="lr-eyebrow">FACT-CHECK QUEUE</span><b>${q.length} saved on this device</b></div>${soundBtn()}</div>
 <p class="lr-note">Notes are saved on this device until you export them. They include the lesson, step and tutor text; review the export before sharing it.</p>
@@ -151,8 +151,10 @@ ${cp&&l.question?`<details class="lr-question"><summary><span class="lr-eyebrow"
  let inerted=[];
  // r55 (ChatGPT RELAY-189 R53-I1): while Learn is open the rest of the page is inert and Tab stays inside Learn.
  function setInert(on){if(on){inerted=[...document.body.children].filter(n=>n!==el&&!n.inert&&n.tagName!=='SCRIPT');for(const n of inerted)n.inert=true}else{for(const n of inerted)n.inert=false;inerted=[]}}
- function open(){lastFocus=document.activeElement;setInert(true);el.hidden=false;document.body.classList.add('learn-open');go('home');cue('paw',prefs.sound);musicReady().then(ok=>{if(ok){draw(keepFocus())/* r58: this late redraw must not steal focus (found in the live check) */;syncMusic()}})}
- function close(){el.hidden=true;setInert(false);document.body.classList.remove('learn-open');syncMusic();lastFocus?.focus?.({preventScroll:true})}
+ /* 5 Dec (Seto RELAY-508 #3): Learn owns one browser history entry while open, so the tablet's Back closes Learn instead of leaving the site. */
+ let lrPushed=false;window.addEventListener('popstate',()=>{if(lrPushed&&!el.hidden){lrPushed=false;close()}});
+ function open(){lastFocus=document.activeElement;setInert(true);el.hidden=false;if(!lrPushed){try{history.pushState({ddlPage:'learn'},'');lrPushed=true}catch{}}document.body.classList.add('learn-open');go('home');cue('paw',prefs.sound);musicReady().then(ok=>{if(ok){draw(keepFocus())/* r58: this late redraw must not steal focus (found in the live check) */;syncMusic()}})}
+ function close(){el.hidden=true;setInert(false);document.body.classList.remove('learn-open');syncMusic();lastFocus?.focus?.({preventScroll:true});if(lrPushed){lrPushed=false;try{if(history.state?.ddlPage==='learn')history.back()}catch{}}}
  function playBeat(){const l=ALL[lesson],b=beatsOf(l)[beat];prefs.progress[l.id]={...prefs.progress[l.id],beat,...(isCP(l)?{branch}:{})};save();go('play');cue(b.sfx,prefs.sound)}
  btn.onclick=open;
  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const a=t.dataset.act;
