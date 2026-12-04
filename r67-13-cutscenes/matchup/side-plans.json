@@ -1,6 +1,6 @@
 {
 "authoredBy": "Authored by ChatGPT - pending Seto/team fact check",
-"source": "CONTENT - Matchup Room - side plans.json + side plans r2.json (4 Dec 2026)",
+"source": "CONTENT - Matchup Room - side plans.json + side plans r2.json (4 Dec 2026) + RELAY-497 Part 2 (4 Dec 2026)",
 "plans": [
 {
 "deck": "branded",
@@ -313,6 +313,410 @@
 "Sacred Sword of Seven Stars"
 ],
 "why": "Evenly clears extra cards from an empty field; Droplet can stop a face-up monster before you commit."
+},
+{
+"deck": "branded",
+"vs": "mikanko",
+"turn": "first",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Droll & Lock Bird",
+"Nadir Servant"
+],
+"why": "Set Cosmic Cyclone for an Equip Spell and keep Ghost Belle for Mikanko Fire Dance."
+},
+{
+"deck": "branded",
+"vs": "mikanko",
+"turn": "second",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Droll & Lock Bird",
+"Nadir Servant",
+"Nadir Servant"
+],
+"why": "Clear the Equip Spell before you attack, and keep Super Polymerization for a board with legal materials."
+},
+{
+"deck": "mikanko",
+"vs": "branded",
+"turn": "first",
+"in": [
+"Ash Blossom & Joyous Spring",
+"Ash Blossom & Joyous Spring",
+"Ash Blossom & Joyous Spring",
+"Solemn Judgment",
+"Droll & Lock Bird",
+"Droll & Lock Bird"
+],
+"out": [
+"Lava Golem",
+"Lava Golem",
+"Lava Golem",
+"Jizukiru, the Star Destroying Kaiju",
+"Thunder King, the Lightningstrike Kaiju",
+"Lightning Storm"
+],
+"why": "Trade most of your tribute removal for Ash Blossom, Droll and Solemn Judgment so you can interrupt the Branded player before a board forms."
+},
+{
+"deck": "mikanko",
+"vs": "branded",
+"turn": "second",
+"in": [
+"Ash Blossom & Joyous Spring",
+"Ash Blossom & Joyous Spring",
+"Ash Blossom & Joyous Spring",
+"Evenly Matched",
+"Evenly Matched"
+],
+"out": [
+"Lightning Storm",
+"Harpie's Feather Duster",
+"Triple Tactics Thrust",
+"Triple Tactics Thrust",
+"Triple Tactics Talent"
+],
+"why": "Keep the Kaijus for isolated bosses and use Evenly Matched on a wider board before committing your Mikanko cards."
+},
+{
+"deck": "branded",
+"vs": "sky",
+"turn": "first",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Nadir Servant",
+"Nadir Servant"
+],
+"why": "Save Cosmic Cyclone for Multirole and keep Ghost Belle for Kagari's attempt to recover a Spell."
+},
+{
+"deck": "branded",
+"vs": "sky",
+"turn": "second",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion"
+],
+"out": [
+"Nadir Servant",
+"Nadir Servant",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit"
+],
+"why": "Make the Striker player spend their back-row answers before you commit Albaz, and use Ghost Belle to stop Kagari from getting a Spell back."
+},
+{
+"deck": "sky",
+"vs": "branded",
+"turn": "first",
+"in": [
+"Solemn Judgment",
+"Solemn Accusation",
+"Solemn Accusation",
+"Cosmic Cyclone"
+],
+"out": [
+"Sky Striker Maneuver - Afterburners!",
+"Sky Striker Maneuver - Afterburners!",
+"Forbidden Droplet",
+"Upstart Goblin"
+],
+"why": "Set a Counter Trap for Branded Fusion instead of relying on removal after the Fusion appears."
+},
+{
+"deck": "sky",
+"vs": "branded",
+"turn": "second",
+"in": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Evenly Matched",
+"Evenly Matched"
+],
+"out": [
+"Upstart Goblin",
+"Upstart Goblin",
+"Upstart Goblin",
+"Pot of Desires",
+"Pot of Desires"
+],
+"why": "Use Fuwalos before their Extra Deck summons and save Evenly Matched for a board with several cards worth clearing."
+},
+{
+"deck": "branded",
+"vs": "luna",
+"turn": "first",
+"in": [
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Cosmic Cyclone",
+"Cosmic Cyclone"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Ghost Ogre & Snow Rabbit",
+"Nadir Servant"
+],
+"why": "Stop Gold Leo from searching with Impermanence or remove Lunalight Wolf before its Pendulum effect can Fusion Summon."
+},
+{
+"deck": "branded",
+"vs": "luna",
+"turn": "second",
+"in": [
+"Nibiru, the Primal Being",
+"Nibiru, the Primal Being",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Cosmic Cyclone",
+"Cosmic Cyclone"
+],
+"out": [
+"Nadir Servant",
+"Nadir Servant",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit",
+"Super Polymerization",
+"Mulcharmy Fuwalos"
+],
+"why": "Count five successful summons for Nibiru and interrupt the setup before Liger Dancer arrives."
+},
+{
+"deck": "luna",
+"vs": "branded",
+"turn": "first",
+"in": [
+"D.D. Crow",
+"D.D. Crow",
+"D.D. Crow",
+"Droll & Lock Bird",
+"Droll & Lock Bird"
+],
+"out": [
+"Super Duper Polymerization",
+"Super Duper Polymerization",
+"Tri-Brigade Fraktall",
+"Foolish Burial",
+"Infinite Impermanence"
+],
+"why": "Use Droll after the first search and keep Crow for the Graveyard monster Branded is trying to bring back."
+},
+{
+"deck": "luna",
+"vs": "branded",
+"turn": "second",
+"in": [
+"D.D. Crow",
+"D.D. Crow",
+"D.D. Crow",
+"Evenly Matched",
+"Evenly Matched",
+"Evenly Matched"
+],
+"out": [
+"Super Duper Polymerization",
+"Super Duper Polymerization",
+"Tri-Brigade Fraktall",
+"Foolish Burial",
+"Infinite Impermanence",
+"Infinite Impermanence"
+],
+"why": "Use Evenly Matched to shrink a wide board and keep Crow for a key Graveyard target before starting your own Fusion line."
+},
+{
+"deck": "branded",
+"vs": "hero",
+"turn": "first",
+"in": [
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Nadir Servant",
+"Nadir Servant"
+],
+"why": "Use Impermanence on an early HERO starter and save Ghost Belle for Destroyer Phoenix Enforcer's Graveyard effect."
+},
+{
+"deck": "branded",
+"vs": "hero",
+"turn": "second",
+"in": [
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Nibiru, the Primal Being",
+"Nibiru, the Primal Being",
+"Nibiru, the Primal Being"
+],
+"out": [
+"Nadir Servant",
+"Nadir Servant",
+"Nadir Servant",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit"
+],
+"why": "Hold Impermanence for an important monster and count actual summons before committing Nibiru."
+},
+{
+"deck": "hero",
+"vs": "branded",
+"turn": "first",
+"in": [
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Miracle Fusion",
+"Miracle Ejector"
+],
+"why": "Use Impermanence to stop Aluber and keep Ghost Belle for a Graveyard revival."
+},
+{
+"deck": "hero",
+"vs": "branded",
+"turn": "second",
+"in": [
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Evenly Matched",
+"Evenly Matched",
+"Forbidden Crown"
+],
+"out": [
+"Miracle Ejector",
+"Miracle Ejector",
+"Neo-Spacian Aqua Dolphin",
+"Miracle Fusion",
+"EN Shuffle",
+"Favorite Contact"
+],
+"why": "Use Evenly Matched to thin the board or Forbidden Crown to blank Mirrorjade, but remember that Crown also protects it from your activated effects."
+},
+{
+"deck": "branded",
+"vs": "dtw",
+"turn": "first",
+"in": [
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Cosmic Cyclone",
+"Cosmic Cyclone"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit"
+],
+"why": "Use Trap or Spell interaction when possible so you do not give Izuna the hand-or-Graveyard monster effect it needs to jump in."
+},
+{
+"deck": "branded",
+"vs": "dtw",
+"turn": "second",
+"in": [
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Cosmic Cyclone",
+"Cosmic Cyclone"
+],
+"out": [
+"Nadir Servant",
+"Nadir Servant",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit"
+],
+"why": "Use Impermanence on the Xyz monster and clear threatening back row before making your big Fusion play."
+},
+{
+"deck": "dtw",
+"vs": "branded",
+"turn": "first",
+"in": [
+"Solemn Judgment",
+"Droll & Lock Bird",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mystical Space Typhoon",
+"Foolish Graverobber"
+],
+"why": "Set Solemn Judgment for Branded Fusion and consider Droll after their first search if they still need another add."
+},
+{
+"deck": "dtw",
+"vs": "branded",
+"turn": "second",
+"in": [
+"Forbidden Droplet",
+"Forbidden Droplet",
+"Lightning Storm",
+"Droll & Lock Bird"
+],
+"out": [
+"Reversal Box",
+"Foolish Graverobber",
+"Sleepy Scapegoats",
+"Mystical Space Typhoon"
+],
+"why": "Use Forbidden Droplet to blank a face-up Fusion or Lightning Storm to clear back row while your field has no face-up cards."
 }
 ]
 }
