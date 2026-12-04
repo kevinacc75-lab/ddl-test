@@ -1,0 +1,318 @@
+{
+"authoredBy": "Authored by ChatGPT - pending Seto/team fact check",
+"source": "CONTENT - Matchup Room - side plans.json + side plans r2.json (4 Dec 2026)",
+"plans": [
+{
+"deck": "branded",
+"vs": "toon",
+"turn": "first",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Infinite Impermanence",
+"Infinite Impermanence"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit"
+],
+"why": "Cosmic removes Kingdom before its protection starts. Imperm then covers Red-Eyes without spending the Branded starter."
+},
+{
+"deck": "branded",
+"vs": "toon",
+"turn": "second",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit",
+"Droll & Lock Bird"
+],
+"why": "Cosmic takes Kingdom off an established board; Imperm can then target Red-Eyes. Keep Aluber and the original Albaz available."
+},
+{
+"deck": "toon",
+"vs": "branded",
+"turn": "first",
+"in": [
+"Droll & Lock Bird",
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion",
+"D.D. Crow"
+],
+"out": [
+"Raigeki",
+"Shadow Toon",
+"Mimicat",
+"Triple Tactics Talent"
+],
+"why": "Droll cuts follow-up searches; Belle and Crow pressure the Graveyard without spending your Kingdom starter."
+},
+{
+"deck": "toon",
+"vs": "branded",
+"turn": "second",
+"in": [
+"Forbidden Droplet",
+"Forbidden Droplet",
+"Evenly Matched",
+"Evenly Matched"
+],
+"out": [
+"Raigeki",
+"Shadow Toon",
+"Mimicat",
+"Triple Tactics Talent"
+],
+"why": "Droplet can stop a live monster before Toons commit; Evenly helps when multiple cards are in the way."
+},
+{
+"deck": "branded",
+"vs": "toonfriend",
+"turn": "first",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Infinite Impermanence",
+"Infinite Impermanence"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit"
+],
+"why": "Cosmic denies Perfect Toon World and its escape. Imperm checks the next visible monster while the starter stays in hand."
+},
+{
+"deck": "branded",
+"vs": "toonfriend",
+"turn": "second",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit",
+"Droll & Lock Bird"
+],
+"why": "Cosmic bypasses Bookmark’s destruction replacement. Bring the third Imperm for a legal exposed monster, but do not force it."
+},
+{
+"deck": "toonfriend",
+"vs": "branded",
+"turn": "first",
+"in": [
+"Toon Harpie Lady",
+"Toon Harpie Lady"
+],
+"out": [
+"Mulcharmy Purulia",
+"Mulcharmy Purulia"
+],
+"why": "Harpie gives you another Toon to keep Toon Terror live after one monster goes. Purulia is harder to use once your field is built."
+},
+{
+"deck": "toonfriend",
+"vs": "branded",
+"turn": "second",
+"in": [
+"Toon Harpie Lady",
+"Toon Harpie Lady",
+"Mimicat"
+],
+"out": [
+"Mulcharmy Purulia",
+"Mulcharmy Purulia",
+"Toon Rollback"
+],
+"why": "Harpie pressures the back row, and Mimicat can borrow a monster from their Graveyard. Rollback matters less before the board is clear."
+},
+{
+"deck": "branded",
+"vs": "blueeyes",
+"turn": "first",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit",
+"Droll & Lock Bird"
+],
+"why": "Banish True Light or Lode, stop a face-up starter with Imperm, and save Belle for a real Graveyard summon."
+},
+{
+"deck": "branded",
+"vs": "blueeyes",
+"turn": "second",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion"
+],
+"out": [
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit",
+"Ghost Ogre & Snow Rabbit",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Nadir Servant",
+"Nadir Servant",
+"Droll & Lock Bird"
+],
+"why": "Take out a known back-row threat before using your engine. Belle handles Graveyard revival, not a direct Set."
+},
+{
+"deck": "blueeyes",
+"vs": "branded",
+"turn": "first",
+"in": [
+"Droll & Lock Bird",
+"Droll & Lock Bird",
+"Ghost Belle & Haunted Mansion"
+],
+"out": [
+"Ghost Mourner & Moonlit Chill",
+"Ghost Mourner & Moonlit Chill",
+"Mulcharmy Fuwalos"
+],
+"why": "Use Droll after the first add to stop follow-up searches. Belle also covers a live Graveyard Fusion effect."
+},
+{
+"deck": "blueeyes",
+"vs": "branded",
+"turn": "second",
+"in": [
+"Forbidden Droplet",
+"Forbidden Droplet",
+"Forbidden Droplet",
+"Harpie's Feather Duster"
+],
+"out": [
+"Ghost Mourner & Moonlit Chill",
+"Ghost Mourner & Moonlit Chill",
+"Dominus Purge",
+"Dominus Purge"
+],
+"why": "Send a monster for Droplet so Mirrorjade cannot chain its monster effect; Duster pressures established back row."
+},
+{
+"deck": "branded",
+"vs": "kashtira",
+"turn": "first",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Infinite Impermanence",
+"Infinite Impermanence"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Droll & Lock Bird",
+"Ghost Ogre & Snow Rabbit"
+],
+"why": "Set Imperm for Unicorn’s search and use Cosmic on known Macro or a follow-up Spell. Leave an unknown Waking alone."
+},
+{
+"deck": "branded",
+"vs": "kashtira",
+"turn": "second",
+"in": [
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Cosmic Cyclone",
+"Infinite Impermanence",
+"Infinite Impermanence",
+"Infinite Impermanence"
+],
+"out": [
+"Mulcharmy Fuwalos",
+"Mulcharmy Fuwalos",
+"Nadir Servant",
+"Nadir Servant",
+"Droll & Lock Bird",
+"Ghost Ogre & Snow Rabbit"
+],
+"why": "Clear revealed Macro before Graveyard costs, then use an empty-field Imperm on Fenrir or Unicorn before developing."
+},
+{
+"deck": "kashtira",
+"vs": "branded",
+"turn": "first",
+"in": [
+"Ghost Belle & Haunted Mansion",
+"Ghost Belle & Haunted Mansion",
+"D.D. Crow",
+"D.D. Crow"
+],
+"out": [
+"Interrupted Kaiju Slumber",
+"Interrupted Kaiju Slumber",
+"Interrupted Kaiju Slumber",
+"Sacred Sword of Seven Stars"
+],
+"why": "Belle or Crow contests Branded’s Graveyard while your Kashtira stays on board; don’t turn on Macro before using Belle."
+},
+{
+"deck": "kashtira",
+"vs": "branded",
+"turn": "second",
+"in": [
+"Evenly Matched",
+"Evenly Matched",
+"Forbidden Droplet",
+"Forbidden Droplet",
+"Forbidden Droplet"
+],
+"out": [
+"Macro Cosmos",
+"Macro Cosmos",
+"Macro Cosmos",
+"Sacred Sword of Seven Stars",
+"Sacred Sword of Seven Stars"
+],
+"why": "Evenly clears extra cards from an empty field; Droplet can stop a face-up monster before you commit."
+}
+]
+}

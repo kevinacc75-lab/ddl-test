@@ -1,0 +1,35 @@
+/* M4 Matchup Room (Claude, 4 Dec 2026) */
+.matchup-open{margin-right:6px}
+.mr-body{display:flex;flex-direction:column;gap:16px;padding:16px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left));max-width:920px;margin:0 auto;box-sizing:border-box;width:100%;overflow:auto}
+.mr-decks{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
+.mr-decks label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:#F2D48A;font-size:14px;min-width:0}
+.mr-decks select{min-height:48px;font-size:16px;border-radius:10px;padding:0 10px;max-width:100%}
+.mr-vs{font:900 22px/48px Cinzel,Georgia,serif;color:#ff9a8a;text-align:center}
+.mr-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mr-opts fieldset{border:1px solid #F2D48A55;border-radius:12px;padding:8px 12px 10px;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mr-opts legend{font:800 12px/1 Cinzel,Georgia,serif;letter-spacing:1px;color:#F2D48A;padding:0 6px}
+.mr-opts label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px}
+.mr-opts input{width:20px;height:20px}
+.mr-plans ul,.mr-side{margin:6px 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.45}
+.mr-plans .small{font-size:12.5px}
+.mr-warn{color:#ffb0a0;font-weight:700}
+.mr-go{min-height:54px;font-size:18px;font-weight:800;border-radius:14px}
+#mr-bar{position:fixed;z-index:120;top:10px;left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 150px));box-sizing:border-box;padding:8px 14px;border-radius:14px;border:1.5px solid #d4b976;background:rgba(9,15,36,.93);color:#eef2ff;box-shadow:0 8px 28px #0009}
+.mr-head{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.mr-eyebrow{font:800 11px/1 Cinzel,Georgia,serif;letter-spacing:1px;color:#F2D48A}
+.mr-score{font-size:15px}
+.mr-game{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--mint,#7ef0c8)}
+.mr-line{margin:4px 0;font-size:15px;line-height:1.35;min-height:1.35em}
+.mr-ctl{display:flex;gap:8px;justify-content:flex-end}
+.mr-ctl button{min-height:40px;padding:0 12px;font-size:13.5px;border-radius:999px}
+body.in-matchup #quick-pace,body.in-matchup .field-cue,body.in-matchup #spectator-tag{display:none!important}
+.mr-panel{max-width:min(640px,calc(100vw - 32px));width:100%;box-sizing:border-box;border:1.5px solid #d4b976;border-radius:16px;background:#0b1128;color:#eef2ff;padding:18px 20px;max-height:calc(100dvh - 32px);overflow:auto}
+.mr-panel::backdrop{background:#070b18cc}
+.mr-panel h2{margin:4px 0 6px;font-family:Cinzel,Georgia,serif;color:#F2D48A}
+.mr-panel h3{margin:14px 0 4px;font-size:16px;color:#F2D48A}
+.mr-big{font-size:22px;font-weight:800;margin:4px 0}
+.mr-games,.mr-key{padding-left:20px;line-height:1.5;font-size:14.5px}
+.mr-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mr-actions button{min-height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700}
+@media (max-width:900px) and (orientation:portrait){#mr-bar{width:calc(100vw - 150px)}.mr-opts{grid-template-columns:1fr 1fr}.mr-opts fieldset:last-child{grid-column:1/-1}}
+@media (max-width:600px){#mr-bar{width:calc(100vw - 24px);top:auto;bottom:10px}.mr-decks{grid-template-columns:1fr}.mr-vs{line-height:1}.mr-opts{grid-template-columns:1fr}}

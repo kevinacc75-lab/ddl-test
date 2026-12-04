@@ -1,7 +1,7 @@
 // 4 Dec 2026 (Kevy, live): "when you tap Study / Combos / Cards it takes you to a full screen, away from the deck select".
 // These three open as full-screen pages (CSS in card-binder.css) with a "← Back" button at the top left. Opening one adds a
 // browser history entry, so the tablet's own Back gesture closes the page instead of leaving the lab.
-const IDS=['branded-study','theatre-picker','card-binder'];
+const IDS=['branded-study','theatre-picker','card-binder','matchup-room'];
 export function installFullscreenPages(doc=document,win=window){
  let pushed=null;/* id of the page that owns the current history entry */
  const isOpen=d=>d&&(d.open||d.hasAttribute('open'));
