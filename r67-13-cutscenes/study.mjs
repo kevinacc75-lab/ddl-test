@@ -2,6 +2,7 @@
 // Ported from Claude's Branded Dojo v10 (16 Nov; content fact-checked by ChatGPT RELAY-249/250/252/254, pending Seto team).
 // Deck, Extra Deck, Combos (each with "Watch it" into Combo Theatre when the route is playable) and Side plans for the
 // CURRENT 15-card Side Deck (ChatGPT, 3 Dec). Display only: nothing here changes a deck or a duel.
+import PRACTICE_IDS0 from './theatre/practice-index.mjs';import {PRACTICE_489} from './theatre/routes-d489.mjs';const PRACTICE_IDS=[...PRACTICE_IDS0,...PRACTICE_489.map(r=>r.id)];/* 4 Dec 17:15: + dot's RELAY-489 answers *//* 4 Dec: Practice items with an engine-proven answer route (dot RELAY-486, re-run by Claude) */
 import {BRANDED_ROUTES} from './theatre/routes-branded.mjs';
 import {SIDE_SOURCE,SIDE_CARDS,SIDE_INTRO,MATCHUPS,SIDE_REMINDERS,SIDE_PLANS_PENDING} from './study/branded-side.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -126,13 +127,15 @@ ${f.map(([k,l])=>`<h4>${l}</h4><p>${esc(p[k])}</p>`).join('')}
 <h4>Common mistakes</h4><ul>${g.commonMistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${CREDIT}</section>`}
  const pill=t=>`<span class="st-pill">${esc(t)}</span>`;
  const cardsRow=cs=>cs?.length?`<p class="st-mini st-minirow">${cs.map(mini).join('')}</p>`:'';
+ /* 4 Dec 17:15: engine-proven play-around lines (dot's RELAY-489 C), one per turn order */
+ const paWatch=x=>{const id='pr-pa-'+x.id+(turn==='first'?'-1st':'-2nd');return PR_SET.has(id)?`<p class="st-cfoot"><button type="button" class="st-watch" data-watch="${esc(id)}">▶ Watch it played around</button><span class="st-ok">engine-proven</span></p>`:''};
  function playTab(){const P=prac?.playAround;if(!P?.length)return noExt;const list=P.filter(x=>x.opponent===paOpp).sort((a,b)=>b.severity-a.severity);const sev=['','Annoying','Dangerous','Can end your turn'];
   return `<p class="st-lead">The cards and plays from each opponent that hurt Branded most, and how to play around them. Pick a deck and turn order.</p>
 <div class="st-chips" role="group" aria-label="Opponent deck">${Object.entries(OPP).map(([k,n])=>`<button type="button" data-pa="${k}" aria-pressed="${k===paOpp}">${esc(n)} · ${P.filter(x=>x.opponent===k).length}</button>`).join('')}</div>
 <div class="st-chips" role="group" aria-label="Turn order"><button type="button" data-turn="first" aria-pressed="${turn==='first'}">Going first</button><button type="button" data-turn="second" aria-pressed="${turn==='second'}">Going second</button></div>
 ${gamePlan(paOpp)}<div class="st-combos">${list.map(x=>{const t=x[turn]||{};return `<article class="st-combo st-sev${x.severity}"><header><span class="st-belt">${esc(sev[x.severity]||'')}</span><h3>${esc(x.card)}</h3><p>${esc(x.threat)}</p></header>
 <h4>How to play around it · going ${turn}</h4><p>${esc(t.howTo)}</p>${t.bait?`<h4>Bait it with</h4><p>${esc(t.bait)}</p>`:''}${t.hold?`<h4>Hold back</h4><p>${esc(t.hold)}</p>`:''}
-<h4>The tell</h4><p>${esc(x.tell)}</p><h4>If it lands anyway</h4><p>${esc(x.ifItLands)}</p>
+<h4>The tell</h4><p>${esc(x.tell)}</p><h4>If it lands anyway</h4><p>${esc(x.ifItLands)}</p>${paWatch(x)}
 ${x.sideAnswer?.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).length?`<p class="st-board"><b>Side answer:</b> ${x.sideAnswer.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).map(([c,n])=>link(c)+(n>1?' ×'+n:'')).join(' · ')}</p>`:''}${cardsRow(x.cards)}</article>`}).join('')}</div>
 ${CREDIT}`}
  const showBtns=()=>`<div class="st-qnav"><button type="button" data-pstep="-1" ${pi===0?'disabled':''}>‹ Back</button>${reveal?'':'<button type="button" class="st-watch" data-reveal>Show answer</button>'}<button type="button" ${reveal?'class="st-watch"':''} data-pstep="1" ${pi===(prac[pk].length-1)?'disabled':''}>Next ›</button></div>`;
@@ -157,11 +160,13 @@ ${hint?`<p class="st-sensei"><b>Hint:</b> ${esc(x.hint)}</p>`:reveal?'':'<p><but
   if(pk==='synchro')return {q:`<p class="st-headline">Level 8 Synchro: Ecclesia and the Dark Dragon, The Three Champions of Swordsoul, or neither?</p><ul>${(x.saw||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${pi===0&&prac.synchroIntro?`<p class="muted small">${esc(prac.synchroIntro)}</p>`:''}`,
    a:`<p>${pill(x.answer)} ${esc(x.advice)}</p><p class="st-sensei"><b>Trade-off:</b> ${esc(x.tradeoff)}</p>`};/* 4 Dec: dot's Synchro decision guide (RELAY-471 Part A) */
   return {q:`<p class="st-headline">${esc(x.board)}</p><p><b>You're tempted to:</b> ${esc(x.wrong)}</p><p class="muted">What's wrong with that, and what's better?</p>${cardsRow(x.cards)}`,a:`<p>${esc(x.why)}</p><p class="st-sensei"><b>Better:</b> ${esc(x.right)}</p>`}}
+ const PR_PREFIX={hands:'pr-hand-',choke:'pr-choke-',drills:'pr-drill-',puzzles:'pr-puz-',mistakes:'pr-mis-',siderow:'pr-side-',synchro:'pr-syn-'},PR_SET=new Set(PRACTICE_IDS);
+ const watchAnswer=x=>{const id=PR_PREFIX[pk]&&PR_PREFIX[pk]+x.id;return id&&PR_SET.has(id)?`<p class="st-cfoot"><button type="button" class="st-watch" data-watch="${esc(id)}">▶ Watch the answer</button><span class="st-ok">engine-proven</span></p>`:''};
  function practiceTab(){if(!prac)return noExt;const L=prac[pk];if(!L?.length)return noExt;pi=Math.min(pi,L.length-1);const x=L[pi],it=practiceItem(x);
   return `<p class="st-lead">Try it yourself first, then tap <b>Show answer</b>. Nothing is saved.</p>
 <div class="st-chips" role="group" aria-label="Practice type">${PKINDS.map(([k,l])=>`<button type="button" data-pk="${k}" aria-pressed="${k===pk}">${l} · ${prac[k]?.length||0}</button>`).join('')}</div>
 <div class="st-qbar"><span title="${esc(x.id)}">${pi+1} of ${L.length}</span></div>
-<section class="st-q st-prac">${it.q}${reveal?`<div class="st-answer">${it.a}</div>`:''}${showBtns()}</section>
+<section class="st-q st-prac">${it.q}${reveal?`<div class="st-answer">${it.a}${watchAnswer(x)}</div>`:''}${showBtns()}</section>
 ${CREDIT}`}
  function pathTab(){const P=prac?.path;if(!P?.length)return noExt;const d=P[day];
   const go=s=>{if(s.what==='study'&&PATH_TAB[s.ref])return `<button type="button" class="st-link" data-go-tab="${PATH_TAB[s.ref]}">Open ${esc(s.ref)}</button>`;
@@ -228,7 +233,7 @@ ${CREDIT}`}
   const qs=t.closest?.('[data-qstep]');if(qs){qi=Math.max(0,Math.min((notes?.quiz?.length||1)-1,qi+Number(qs.dataset.qstep)));render();body.scrollTop=0;return}
   const qd=t.closest?.('[data-qi]');if(qd){qi=Number(qd.dataset.qi);render();return}
   if(t.closest?.('[data-qreset]')){answers=[];qi=0;render();body.scrollTop=0;return}
-  const w=t.closest?.('[data-watch]');if(w){if(theatre?.launch){close();theatre.launch('branded',w.dataset.watch)}return}
+  const w=t.closest?.('[data-watch]');if(w){if(theatre?.launch){close();theatre.launch(null,w.dataset.watch)}return}
   const c=t.closest?.('[data-code]');if(c){openSheet(Number(c.dataset.code));return}});
  dlg.addEventListener('cancel',e=>{if(!sheet.hidden){e.preventDefault();closeSheet()}});
  const close=()=>{closeSheet();try{dlg.close()}catch{dlg.removeAttribute('open')}};$('#st-close').onclick=close;
