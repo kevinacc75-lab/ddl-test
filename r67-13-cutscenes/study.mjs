@@ -13,7 +13,7 @@ const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['sy
 // 3 Dec 19:00: Play around (88), Practice (hand trainer r2 60, puzzles 40, board breakers 18, choke points r3 60, mistakes 40) and the
 // 7-day path = ChatGPT dot's RELAY-464/465/466 files, merged into study/practice.json. Pending Seto/team fact check.
 /* 4 Dec (Seto playtest): the player sees one plain credit line, not the build provenance (that stays in the JSON files). */
-const CREDIT='<p class="muted small st-credit">Written for your current list by ChatGPT (dot), your study coach. Not yet fact-checked by the play-testers.</p>';
+const CREDIT=''/* 4 Dec (Seto playtest + dot): authorship stays in the source files, not on the player's screen */;
 export const OPP={toon:'Ink Riot',toonfriend:'Toons (2026)',blueeyes:'Azure Sovereign',kashtira:'Sealed Horizon',mikanko:'Borrowed Bosses',sky:'Zero Protocol',luna:'Moonlit Hunt',hero:'HERO - Mask & Vision',dtw:'Time Typhoon'};
 export const PKINDS=[['hands','Opening hands'],['puzzles','Puzzles'],['drills','Board breakers'],['choke','Hand-trap timing'],['mistakes','Mistakes'],['siderow','Pick your Side'],['synchro','Dark Dragon or Champions?']];
 // 4 Dec 00:15: RELAY-471 (dot, new list) merged at build time: n471-* items first in each kind, Pick your Side rows, Side answers, 9 game plans,
@@ -66,7 +66,7 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
   const list=data.main.filter(m=>role==='all'||m.role===role).sort((a,b)=>ROLE_ORDER.indexOf(a.role)-ROLE_ORDER.indexOf(b.role));
   return `<p class="st-lead">30 engine cards + 10 flex slots (hand traps). Tap a card for what it does, why it's here and a sensei tip.</p>
 <div class="st-chips" role="group" aria-label="Card role"><button type="button" data-role="all" aria-pressed="${role==='all'}">All 40</button>${roles.map(r=>`<button type="button" data-role="${r}" aria-pressed="${role===r}">${esc(data.roles[r])} · ${data.main.filter(m=>m.role===r).reduce((a,m)=>a+m.count,0)}</button>`).join('')}</div>
-<div class="st-grid">${list.map(m=>`<button type="button" class="st-tile" data-code="${m.code}"><span class="st-art" style="background-image:url('${esc(crop(m.code))}')"></span><span class="st-tb">${tag(m.role)}<b>${esc(m.name)}</b><small>×${m.count}${m.tested?' · engine-tested':''}</small></span></button>`).join('')}</div>`}
+<div class="st-grid">${list.map(m=>`<button type="button" class="st-tile" data-code="${m.code}"><span class="st-art" style="background-image:url('${esc(crop(m.code))}')"></span><span class="st-tb">${tag(m.role)}<b>${esc(m.name)}</b><small>×${m.count}</small></span></button>`).join('')}</div>`}
  function extraTab(){return `<p class="st-lead">Your 15 Extra Deck cards: what goes in, how you make each one, and its job.</p>
 <div class="st-xlist">${data.extra.map(x=>`<button type="button" class="st-x" data-code="${x.code}"><span class="st-xart" style="background-image:url('${esc(crop(x.code))}')"></span><span class="st-tb"><b>${esc(x.name)}${x.count>1?' ×'+x.count:''}</b><small class="st-mats">${esc(x.materials)}</small><span>${esc(x.job)}</span></span></button>`).join('')}</div>`}
  function comboTab(){const enc=cset==='enc'&&ext?.encyclopedia?.length;
@@ -79,7 +79,7 @@ ${enc?`<p class="st-scope">${ext.encyclopedia.filter(c=>c.route).length} of ${ex
 <ol>${c.steps.map(([codes,t])=>`<li>${codes.length?`<span class="st-mini">${codes.slice(0,3).map(k=>`<button type="button" class="${fc(k)}" data-code="${k}" aria-label="${esc(nm(k))}" style="background-image:url('${esc(crop(k))}')"></button>`).join('')}</span>`:''}<span>${esc(t)}</span></li>`).join('')}</ol>
 ${c.board?.length?`<p class="st-board"><b>End board:</b> ${c.board.map(k=>`<button type="button" class="st-link" data-code="${k}">${esc(nm(k))}</button>`).join(' · ')}</p>`:''}${c.gy?`<p class="muted">${esc(c.gy)}</p>`:''}
 ${c.sensei?`<p class="st-sensei"><b>${c.theatreOnly?'Note':'Sensei'}:</b> ${esc(c.sensei)}</p>`:''}
-<div class="st-cfoot">${c.route?`<button type="button" class="st-watch" data-watch="${esc(c.route)}">▶ Watch it</button>`:'<span class="muted small">Not in Combo Theatre yet.</span>'}${c.tested?'<span class="st-ok">engine-tested</span>':''}</div></article>`).join('')}</div>`}
+<div class="st-cfoot">${c.route?`<button type="button" class="st-watch" data-watch="${esc(c.route)}">▶ Watch it</button>`:'<span class="muted small">Not in Combo Theatre yet.</span>'}</div></article>`).join('')}</div>`}
  function sideTab(){const m=MATCHUPS.find(x=>x.id===mu),p=m.plans.find(x=>x.turn===turn),cnt=sideCount(p,data.main);
   const row=x=>`<li class="st-io st-${x[0]}"><button type="button" class="st-ioart${fc(x[1])}" data-code="${x[1]}" style="background-image:url('${esc(crop(x[1]))}')" aria-label="${esc(nm(x[1]))}"></button><div><p><span class="st-pill">${x[0]==='in'?'IN':'OUT'} ×${x[2]}</span> <b>${esc(nm(x[1]))}</b></p><p>${esc(x[3])}</p></div></li>`;
   return `<p class="st-lead">${esc(SIDE_PLANS_PENDING||SIDE_INTRO)}</p>
@@ -91,7 +91,7 @@ ${SIDE_PLANS_PENDING?'':`<section class="st-plan"><h3>${esc(m.name)} <span class
 <ul class="st-iolist">${p.io.filter(x=>x[0]==='in').map(row).join('')}${p.io.filter(x=>x[0]==='out').map(row).join('')}</ul></section>`}
 ${gamePlan()}
 <section class="st-remind"><h3>Three reminders before you play</h3>${SIDE_REMINDERS.map(([h,t],i)=>`<p><b>${i+1}. ${esc(h)}</b> ${esc(t)}</p>`).join('')}</section>
-<p class="muted small st-credit">Written for your current list by ChatGPT (dot). Starting plans, not measured matchup results; not yet fact-checked by the play-testers.</p>`}
+<p class="muted small st-credit">These are starting plans. Adjust after you see what your opponent plays.</p>`}
  const mini=k=>`<button type="button" class="${fc(k)}" data-code="${k}" aria-label="${esc(nm(k))}" title="${esc(nm(k))}" style="background-image:url('${esc(crop(k))}')"></button>`;
  const link=k=>`<button type="button" class="st-link" data-code="${k}">${esc(nm(k))}</button>`;
  const noExt='<p class="st-empty">This part did not load. Check the connection and open Study again.</p>';
@@ -128,7 +128,7 @@ ${f.map(([k,l])=>`<h4>${l}</h4><p>${esc(p[k])}</p>`).join('')}
  const pill=t=>`<span class="st-pill">${esc(t)}</span>`;
  const cardsRow=cs=>cs?.length?`<p class="st-mini st-minirow">${cs.map(mini).join('')}</p>`:'';
  /* 4 Dec 17:15: engine-proven play-around lines (dot's RELAY-489 C), one per turn order */
- const paWatch=x=>{const id='pr-pa-'+x.id+(turn==='first'?'-1st':'-2nd');return PR_SET.has(id)?`<p class="st-cfoot"><button type="button" class="st-watch" data-watch="${esc(id)}">▶ Watch it played around</button><span class="st-ok">engine-proven</span></p>`:''};
+ const paWatch=x=>{const id='pr-pa-'+x.id+(turn==='first'?'-1st':'-2nd');return PR_SET.has(id)?`<p class="st-cfoot"><button type="button" class="st-watch" data-watch="${esc(id)}">▶ Watch it played around</button></p>`:''};
  function glossTab(){if(!gloss?.length)return noExt;const code=n=>Object.keys(names).find(k=>names[k]===n);
   const list=[...gloss].sort((a,b)=>a.term.localeCompare(b.term));let letter='';
   return `<p class="st-lead">Every word this lab uses, in plain English, with an example from your own deck. Type to filter.</p>
@@ -168,7 +168,7 @@ ${hint?`<p class="st-sensei"><b>Hint:</b> ${esc(x.hint)}</p>`:reveal?'':'<p><but
    a:`<p>${pill(x.answer)} ${esc(x.advice)}</p><p class="st-sensei"><b>Trade-off:</b> ${esc(x.tradeoff)}</p>`};/* 4 Dec: dot's Synchro decision guide (RELAY-471 Part A) */
   return {q:`<p class="st-headline">${esc(x.board)}</p><p><b>You're tempted to:</b> ${esc(x.wrong)}</p><p class="muted">What's wrong with that, and what's better?</p>${cardsRow(x.cards)}`,a:`<p>${esc(x.why)}</p><p class="st-sensei"><b>Better:</b> ${esc(x.right)}</p>`}}
  const PR_PREFIX={hands:'pr-hand-',choke:'pr-choke-',drills:'pr-drill-',puzzles:'pr-puz-',mistakes:'pr-mis-',siderow:'pr-side-',synchro:'pr-syn-'},PR_SET=new Set(PRACTICE_IDS);
- const watchAnswer=x=>{const id=PR_PREFIX[pk]&&PR_PREFIX[pk]+x.id;return id&&PR_SET.has(id)?`<p class="st-cfoot"><button type="button" class="st-watch" data-watch="${esc(id)}">▶ Watch the answer</button><span class="st-ok">engine-proven</span></p>`:''};
+ const watchAnswer=x=>{const id=PR_PREFIX[pk]&&PR_PREFIX[pk]+x.id;return id&&PR_SET.has(id)?`<p class="st-cfoot"><button type="button" class="st-watch" data-watch="${esc(id)}">▶ Watch the answer</button></p>`:''};
  function practiceTab(){if(!prac)return noExt;const L=prac[pk];if(!L?.length)return noExt;pi=Math.min(pi,L.length-1);const x=L[pi],it=practiceItem(x);
   return `<p class="st-lead">Try it yourself first, then tap <b>Show answer</b>. Nothing is saved.</p>
 <div class="st-chips" role="group" aria-label="Practice type">${PKINDS.map(([k,l])=>`<button type="button" data-pk="${k}" aria-pressed="${k===pk}">${l} · ${prac[k]?.length||0}</button>`).join('')}</div>
@@ -206,7 +206,7 @@ ${CREDIT}`}
  function openSheet(code){const m=data.main.find(x=>x.code===code),x=data.extra.find(y=>y.code===code),s=data.sideNotesV10?.[code];
   const side=SIDE_CARDS.find(([c])=>c===code);
   let h=`<button type="button" class="st-sclose" data-sheet-close aria-label="Close card notes">×</button><div class="st-sgrid"><img src="${esc(full(code))}" alt="${esc(nm(code))}" loading="lazy"><div>`;
-  if(m)h+=`${tag(m.role)}<h3>${esc(m.name)}</h3><p class="muted">${esc(m.typeline)} · ×${m.count}${m.tested?' · engine-tested':''}</p><h4>What it does</h4><p>${esc(m.does)}</p><h4>Why you play it</h4><p>${esc(m.why)}</p><h4>Sensei tip</h4><p class="st-sensei">${esc(m.tip)}</p>`;
+  if(m)h+=`${tag(m.role)}<h3>${esc(m.name)}</h3><p class="muted">${esc(m.typeline)} · ×${m.count}</p><h4>What it does</h4><p>${esc(m.does)}</p><h4>Why you play it</h4><p>${esc(m.why)}</p><h4>Sensei tip</h4><p class="st-sensei">${esc(m.tip)}</p>`;
   else if(x)h+=`<span class="st-tag st-extra">Extra Deck</span><h3>${esc(x.name)}${x.count>1?' ×'+x.count:''}</h3><p class="muted">Materials: ${esc(x.materials)}</p><h4>How you make it</h4><p>${esc(x.made)}</p><h4>What it does</h4><p>${esc(x.does)}</p><h4>Its job</h4><p>${esc(x.job)}</p><h4>Sensei tip</h4><p class="st-sensei">${esc(x.tip)}</p>`;
   else{h+=`<span class="st-tag st-side">${side?'Side Deck':'Card'}</span><h3>${esc(nm(code))}${side&&side[1]>1?' ×'+side[1]:''}</h3>`;
    const uses=MATCHUPS.flatMap(mm=>mm.plans.flatMap(p=>p.io.filter(i=>i[1]===code).map(i=>`<li><b>${esc(mm.name)}, going ${p.turn}:</b> ${i[0]==='in'?'IN':'OUT'} ×${i[2]}. ${esc(i[3])}</li>`)));

@@ -65,6 +65,8 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
   if(preferences){saved??={preset:preferences.preset,speed:$('#speed')?.value};applyPace()}
   globalThis.__ddlTheatre=route;document.body.classList.add('in-theatre');/* 4 Dec 15:15 (Seto): set before the opening events so their banners stay quiet */close();start.click()}
  dlg.addEventListener('click',e=>{const r=e.target.closest?.('[data-route]');if(r)launch(r.dataset.deck,r.dataset.route)});
+ /* 4 Dec (Seto playtest #2): a player's own Start / New matchup never re-launches the last combo (Replay / Watch again use rewind, not Start) */
+ document.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest?.('#start,#new,#controls-new'))globalThis.__ddlTheatre=null},true);
  // Caption bar (only while a Theatre route is loaded)
  const bar=document.createElement('section');bar.id='theatre-bar';bar.hidden=true;bar.setAttribute('aria-live','polite');
  bar.innerHTML=`<div class="tb-head"><span class="tb-eyebrow">COMBO THEATRE</span><b class="tb-title"></b><span class="tb-opp" hidden></span><span class="tb-step"></span></div><p class="tb-text"></p><p class="tb-next"></p><div class="tb-why" hidden></div>
@@ -82,7 +84,7 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
   if(b.dataset.th==='pace'){pace=pace==='brisk'?'slow':'brisk';try{localStorage.setItem('ddl-theatre-pace',pace)}catch{}applyPace();state(lastX);return}
   if(b.dataset.th==='replay'){rewind(0);return}
   if(b.dataset.th==='back'){const done=t.bounds.filter(x=>x<=t.at).length,onEdge=t.at===0||t.bounds.includes(t.at);const target=onEdge?(done>=2?t.bounds[done-2]:0):(done>=1?t.bounds[done-1]:0);rewind(target);return}
-  if(b.dataset.th==='exit'){bar.hidden=true;last=null;lastX=null;document.body.classList.remove('in-theatre');restore();($('#new')||$('#controls-new'))?.click()}});
+  if(b.dataset.th==='exit'){globalThis.__ddlTheatre=null;bar.hidden=true;last=null;lastX=null;document.body.classList.remove('in-theatre');restore();($('#new')||$('#controls-new'))?.click()}});
  /* 4 Dec 15:15 (Seto playtest): the bar covers the opponent's LP badge in portrait, so the bar shows it too */
  const oppLp=()=>{const o=bar.querySelector('.tb-opp'),v=$('#opp-lp .lp-value')?.textContent?.trim();o.hidden=!v;o.textContent=v?'Opponent '+v+' LP':''};
  {const n=$('#opp-lp');if(n&&window.MutationObserver)new MutationObserver(()=>{if(!bar.hidden)oppLp()}).observe(n,{subtree:true,childList:true,characterData:true})}
