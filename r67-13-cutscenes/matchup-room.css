@@ -33,3 +33,7 @@ body.in-matchup #quick-pace,body.in-matchup .field-cue,body.in-matchup #spectato
 .mr-actions button{min-height:48px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:700}
 @media (max-width:900px) and (orientation:portrait){#mr-bar{width:calc(100vw - 150px)}.mr-opts{grid-template-columns:1fr 1fr}.mr-opts fieldset:last-child{grid-column:1/-1}}
 @media (max-width:600px){#mr-bar{width:calc(100vw - 24px);top:auto;bottom:10px}.mr-decks{grid-template-columns:1fr}.mr-vs{line-height:1}.mr-opts{grid-template-columns:1fr}}
+/* 4 Dec 21:30: Watch a key moment (picker + match summary) */
+.mr-moments{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:8px}
+.mr-moments li{display:flex;flex-direction:column;gap:2px;font-size:13.5px;line-height:1.4}
+.mr-moments button{align-self:flex-start;max-width:100%;min-height:44px;padding:6px 14px;border-radius:12px;font-size:14.5px;font-weight:700;text-align:left;white-space:normal}

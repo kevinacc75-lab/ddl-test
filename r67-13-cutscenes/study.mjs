@@ -9,7 +9,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 // v10 combo scroll > Combo Theatre route (same line, same hand idea). Theatre-only routes are listed after these.
 export const WATCH={'c-aluber':'one-card-aluber','c-opening':'opening-quem','c-white':'white-dragon','c-sarc':'gold-sarc','c-spirits':'high-spirits','c-albaz2':'albaz-eats','c-ecclesia':'ecclesia-albaz'};
 const ROLE_ORDER=['starter','core','extender','fusion','interrupt','engine','removal','handtrap'];
-const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['synergy','Synergy'],['traps','Vs hand traps'],['costs','Discard for costs'],['side','Side & matchups'],['rules','Rules'],['tips','Tips'],['quiz','Quiz'],['odds','Opening odds'],['play','Play around'],['practice','Practice'],['path','7-day path'],['glossary','Glossary']];/* 4 Dec 18:45: dot's 100-term novice glossary (RELAY-491 E) */
+const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['synergy','Synergy'],['traps','Vs hand traps'],['costs','Discard for costs'],['side','Side & matchups'],['rules','Rules'],['tips','Tips'],['quiz','Quiz'],['odds','Opening odds'],['play','Play around'],['opponents','Know your opponent'],['practice','Practice'],['path','7-day path'],['glossary','Glossary']];/* 4 Dec 18:45: dot's 100-term novice glossary (RELAY-491 E) */
 // 3 Dec 19:00: Play around (88), Practice (hand trainer r2 60, puzzles 40, board breakers 18, choke points r3 60, mistakes 40) and the
 // 7-day path = ChatGPT dot's RELAY-464/465/466 files, merged into study/practice.json. Pending Seto/team fact check.
 /* 4 Dec (Seto playtest): the player sees one plain credit line, not the build provenance (that stays in the JSON files). */
@@ -50,12 +50,12 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
 <aside class="st-sheet" id="st-sheet" hidden aria-modal="false" aria-label="Card notes"></aside>`;
  document.body.append(dlg);
  const $=s=>dlg.querySelector(s),body=$('#st-body'),sheet=$('#st-sheet');
- let rulesDemos=null,openingOdds=null,gloss=null,prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='deck',role='all',mu='toon',turn='first',names={},qi=0,answers=[];
+ let opponentStudy=null,opponentPack='mikanko',rulesDemos=null,openingOdds=null,gloss=null,prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='deck',role='all',mu='toon',turn='first',names={},qi=0,answers=[];
  const full=c=>data?.img.full[c]||`art/${c}.jpg`,crop=c=>data?.img.art[c]||full(c);const fc=c=>data?.img.art[c]?'':' st-fc';/* no HD crop: show the full card's artwork box */
  const nm=c=>names[c]||String(c);
  async function ensure(){if(loading)return loading;loading=(async()=>{data=await fetchJson('study/branded.json');
    if(!data){body.innerHTML='<p class="st-empty">The study notes did not load. Check the connection and open Study again.</p>';loading=null;return}
-   notes=await fetchJson('study/notes.json');ext=await fetchJson('study/extra.json');prac=await fetchJson('study/practice.json');gloss=await fetchJson('study/glossary.json');openingOdds=await fetchJson('study/opening-odds.json');rulesDemos=await fetchJson('study/rules-demos.json');
+   notes=await fetchJson('study/notes.json');ext=await fetchJson('study/extra.json');prac=await fetchJson('study/practice.json');gloss=await fetchJson('study/glossary.json');openingOdds=await fetchJson('study/opening-odds.json');rulesDemos=await fetchJson('study/rules-demos.json');opponentStudy=await fetchJson('study/opponents-r2.json');
    for(const c of [...data.main,...data.extra])names[c.code]=c.name;
    const lib=await fetchJson('deck-cards.json');const cards=lib?.cards||{};for(const [c,_] of SIDE_CARDS)names[c]=cards[c]?.name||data.sideNotesV10?.[c]?.name||names[c]||String(c);
    for(const [k,v] of Object.entries(cards))names[k]??=v?.name;
@@ -208,8 +208,23 @@ ${CREDIT}`}
   const row=r=>`<li><b>${esc(r.list==='game1'?'Game 1':OPP[r.vs]+' after siding')} · ${r.handCards===5?'Opening five':'Six cards after first draw'}</b><br>Core starter ${pct(r,'coreStarter')}; no main combo start ${pct(r,'engineLineBrick')}; at least one hand trap ${pct(r,'handTrap')}.</li>`;
   return `<p class="st-lead">How often Branded opens a starter or an answer.</p><p class="st-scope">${esc(d.sampleDefinition)} Counts describe this list, not guaranteed plays.</p>
 <section class="st-plan"><h3>Game 1</h3><ul>${games.map(row).join('')}</ul><h3>After siding</h3><ul>${side.map(row).join('')}</ul><p><b>What counts:</b> ${esc(d.brickDefinition)}</p><ul>${d.takeaways.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>`;}
+ function opponentsTab(){
+  const all=opponentStudy?.matchups||[];if(!all.length)return '<p class="st-empty">Opponent notes did not load. Open Study again in a moment.</p>';
+  const g=all.find(x=>x.id===opponentPack)||all[0], list=a=>(a||[]).map(esc).join(' · ');
+  const watch=(id,label)=>id? `<button type="button" class="st-watch" data-watch="${esc(id)}">▶ ${esc(label)}</button>`:'';
+  return `<p class="st-lead">Learn how their first board works, then watch a Branded answer.</p>
+<div class="st-chips" role="group" aria-label="Opponent deck">${all.map(x=>`<button type="button" data-opp-pack="${esc(x.id)}" aria-pressed="${x.id===g.id}">${esc(x.name)}</button>`).join('')}</div>
+<section class="st-plan"><h3>${esc(g.name)}</h3><p>${esc(g.bigIdea)}</p>${g.variantNote?`<p class="muted">${esc(g.variantNote)}</p>`:''}
+${g.first?`<h4>Going first</h4><p>${esc(g.first.plan)}</p>${g.first.holdFor?`<p><b>Hold for:</b> ${esc(g.first.holdFor)}</p>`:''}${g.first.baitOut?`<p><b>Bait:</b> ${esc(g.first.baitOut)}</p>`:''}`:''}${g.second?`<h4>Going second</h4><p>${esc(g.second.plan)}</p>${g.second.breakers?`<p><b>Breakers:</b> ${esc(g.second.breakers)}</p>`:''}${g.second.order?`<p><b>Order:</b> ${esc(g.second.order)}</p>`:''}`:''}
+<h4>Cards to respect</h4><ul>${g.threats.map(x=>`<li><b>${esc(x.card)}:</b> ${esc(x.why)}</li>`).join('')}</ul>
+<h4>Mistakes to avoid</h4><ul>${g.commonMistakes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h4>Example opening boards</h4><p class="muted">${esc(opponentStudy.notes)}</p>
+${g.boards.map(b=>`<details><summary>${esc(b.title)}</summary><p>${esc(b.read)}</p>${b.monsters.length?`<p>Monsters: ${list(b.monsters)}</p>`:''}${b.faceUp.length?`<p>Face-up back row: ${list(b.faceUp)}</p>`:''}${b.set.length?`<p>Set in this example: ${list(b.set)}</p>`:''}<div class="st-cfoot">${watch(b.routeId,'Watch their opening')} ${watch(b.breakerId,'Watch the Branded answer')}</div></details>`).join('')}
+<h4>Card notes</h4><p class="muted">${g.cards.length} cards in the registered list.</p>
+${g.cards.map(c=>`<details><summary>${esc(c.card)}</summary><p class="muted">${esc(c.role)} · Threat level: ${['Low','Limited','Watch','High'][c.dangerToBranded]}</p><p>${esc(c.what)}</p>${c.tell?`<p><b>What to look for:</b> ${esc(c.tell)}</p>`:''}${c.answer?`<p><b>Branded answer:</b> ${esc(c.answer)}</p>`:''}</details>`).join('')}</section>`
+ }
  function render(){if(!data)return;dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
-  body.innerHTML=tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='glossary'?glossTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():tab==='odds'?oddsTab():sideTab()}
+  body.innerHTML=tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='opponents'?opponentsTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='glossary'?glossTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():tab==='odds'?oddsTab():sideTab()}
  function openSheet(code){const m=data.main.find(x=>x.code===code),x=data.extra.find(y=>y.code===code),s=data.sideNotesV10?.[code];
   const side=SIDE_CARDS.find(([c])=>c===code);
   let h=`<button type="button" class="st-sclose" data-sheet-close aria-label="Close card notes">×</button><div class="st-sgrid"><img src="${esc(full(code))}" alt="${esc(nm(code))}" loading="lazy"><div>`;
@@ -252,6 +267,7 @@ ${CREDIT}`}
   const qs=t.closest?.('[data-qstep]');if(qs){qi=Math.max(0,Math.min((notes?.quiz?.length||1)-1,qi+Number(qs.dataset.qstep)));render();body.scrollTop=0;return}
   const qd=t.closest?.('[data-qi]');if(qd){qi=Number(qd.dataset.qi);render();return}
   if(t.closest?.('[data-qreset]')){answers=[];qi=0;render();body.scrollTop=0;return}
+  const opp=t.closest?.('[data-opp-pack]');if(opp){opponentPack=opp.dataset.oppPack;render();dlg.querySelector('[data-opp-pack][aria-pressed="true"]')?.focus();return}
   const w=t.closest?.('[data-watch]');if(w){if(theatre?.launch){close();theatre.launch(null,w.dataset.watch)}return}
   const c=t.closest?.('[data-code]');if(c){openSheet(Number(c.dataset.code));return}});
  dlg.addEventListener('cancel',e=>{if(!sheet.hidden){e.preventDefault();closeSheet()}});

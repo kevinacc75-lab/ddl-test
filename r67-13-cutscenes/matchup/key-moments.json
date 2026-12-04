@@ -1,0 +1,206 @@
+{
+  "authoredBy": "Authored by ChatGPT - pending Seto/team fact check",
+  "base": "803914c",
+  "moments": {
+    "mr-blueeyes-01": {
+      "deck": "branded",
+      "opponent": "blueeyes",
+      "title": "Ash stops Sage’s first search",
+      "intro": "Watch Ash Blossom & Joyous Spring stop Sage’s search before Azure finds another Tuner.",
+      "matchup": [
+        "branded",
+        "blueeyes"
+      ]
+    },
+    "mr-blueeyes-02": {
+      "deck": "branded",
+      "opponent": "blueeyes",
+      "title": "Branded Opening is stopped; Albaz still works",
+      "intro": "Branded Opening gets stopped, but the original Albaz can still turn Sage into Fusion Material.",
+      "matchup": [
+        "branded",
+        "blueeyes"
+      ]
+    },
+    "mr-blueeyes-03": {
+      "deck": "branded",
+      "opponent": "blueeyes",
+      "title": "Alba-Lenatus clears two Spirit Dragons",
+      "intro": "Watch one summon use both Spirit Dragons even after Infinite Impermanence negates Albaz.",
+      "matchup": [
+        "branded",
+        "blueeyes"
+      ]
+    },
+    "mr-blueeyes-04": {
+      "deck": "branded",
+      "opponent": "blueeyes",
+      "title": "Garura turns two Dragons into direct pressure",
+      "intro": "Watch two LIGHT Dragons become Garura, then see what one direct hit is worth.",
+      "matchup": [
+        "branded",
+        "blueeyes"
+      ]
+    },
+    "mr-blueeyes-05": {
+      "deck": "branded",
+      "opponent": "blueeyes",
+      "title": "Veiler stops Aluber, but Branded still has Fusion",
+      "intro": "Effect Veiler stops Aluber first; watch what Branded can still do with the Spell it already holds.",
+      "matchup": [
+        "branded",
+        "blueeyes"
+      ]
+    },
+    "mr-kashtira-01": {
+      "deck": "branded",
+      "opponent": "kashtira",
+      "title": "Ash stops Theosis, but Unicorn takes a card",
+      "intro": "Stopping Theosis is only half the story if Unicorn stays face-up.",
+      "matchup": [
+        "branded",
+        "kashtira"
+      ]
+    },
+    "mr-kashtira-02": {
+      "deck": "branded",
+      "opponent": "kashtira",
+      "title": "Big Eye still takes Mirrorjade",
+      "intro": "Watch what happens to Mirrorjade after it banishes the Big Eye trying to take it.",
+      "matchup": [
+        "branded",
+        "kashtira"
+      ]
+    },
+    "mr-kashtira-03": {
+      "deck": "branded",
+      "opponent": "kashtira",
+      "title": "Remove Macro before the Graveyard payment",
+      "intro": "The order matters: remove Macro Cosmos before paying a cost that needs the Graveyard.",
+      "matchup": [
+        "branded",
+        "kashtira"
+      ]
+    },
+    "mr-kashtira-04": {
+      "deck": "branded",
+      "opponent": "kashtira",
+      "title": "Break two Rank 7s and leave no active Birth",
+      "intro": "Watch Branded answer two Rank 7s and a face-up Birth without relying on a single card.",
+      "matchup": [
+        "branded",
+        "kashtira"
+      ]
+    },
+    "mr-kashtira-05": {
+      "deck": "branded",
+      "opponent": "kashtira",
+      "title": "Turn three lethal after clearing Ascended",
+      "intro": "Can three direct attacks finish the duel once Mirrorjade clears the last blocker?",
+      "matchup": [
+        "branded",
+        "kashtira"
+      ]
+    },
+    "mr-toon-01": {
+      "deck": "branded",
+      "opponent": "toon",
+      "title": "Stop Black Stone before the first Toon arrives",
+      "intro": "Watch Ash stop the first Toon before it reaches the field, leaving room for Aluber.",
+      "matchup": [
+        "branded",
+        "toon"
+      ]
+    },
+    "mr-toon-02": {
+      "deck": "branded",
+      "opponent": "toon",
+      "title": "Break three Toons and attack for 5,500",
+      "intro": "Watch Branded clear three Toons and turn the open field into 5,500 damage.",
+      "matchup": [
+        "branded",
+        "toon"
+      ]
+    },
+    "mr-toon-03": {
+      "deck": "branded",
+      "opponent": "toon",
+      "title": "Spend a small threat to draw Infinity’s negate",
+      "intro": "See what Branded spends first to draw out Infinity’s negate before the real removal.",
+      "matchup": [
+        "branded",
+        "toon"
+      ]
+    },
+    "mr-toon-04": {
+      "deck": "branded",
+      "opponent": "toon",
+      "title": "Make I:P commit before you use Super Polymerization",
+      "intro": "Watch I:P make its move before Super Polymerization picks the new Fusion Material.",
+      "matchup": [
+        "branded",
+        "toon"
+      ]
+    },
+    "mr-toon-05": {
+      "deck": "branded",
+      "opponent": "toon",
+      "title": "Keep Mirrorjade when Comic Hand tries to take it",
+      "intro": "Watch a Set Quick-Play stop Comic Hand before it takes Mirrorjade.",
+      "matchup": [
+        "branded",
+        "toon"
+      ]
+    },
+    "mr-toonfriend-01": {
+      "deck": "branded",
+      "opponent": "toonfriend",
+      "title": "Make Toon Terror spend itself on Aluber",
+      "intro": "Aluber draws out Toon Terror, leaving a different way to reach Mirrorjade.",
+      "matchup": [
+        "branded",
+        "toonfriend"
+      ]
+    },
+    "mr-toonfriend-02": {
+      "deck": "branded",
+      "opponent": "toonfriend",
+      "title": "Use both Toon Dragons, then hit directly",
+      "intro": "Watch the original Albaz use both Toon Dragons, then see Alba-Lenatus attack directly.",
+      "matchup": [
+        "branded",
+        "toonfriend"
+      ]
+    },
+    "mr-toonfriend-03": {
+      "deck": "branded",
+      "opponent": "toonfriend",
+      "title": "Spend Terror, then fuse above Briefcase",
+      "intro": "Watch two Spells answer the World, then a third help Albaz get past Toon Briefcase.",
+      "matchup": [
+        "branded",
+        "toonfriend"
+      ]
+    },
+    "mr-toonfriend-04": {
+      "deck": "branded",
+      "opponent": "toonfriend",
+      "title": "Evil Box moves the cost but does not stop Mirrorjade",
+      "intro": "Look at what Evil Box moves and what Mirrorjade can still banish.",
+      "matchup": [
+        "branded",
+        "toonfriend"
+      ]
+    },
+    "mr-toonfriend-05": {
+      "deck": "branded",
+      "opponent": "toonfriend",
+      "title": "Removing Soldier does not stop its banish",
+      "intro": "The Soldier leaves the field, but its banish does not vanish with it.",
+      "matchup": [
+        "branded",
+        "toonfriend"
+      ]
+    }
+  }
+}

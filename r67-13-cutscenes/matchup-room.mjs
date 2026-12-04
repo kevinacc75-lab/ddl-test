@@ -73,9 +73,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=()=>{}}={}){
  if(document.getElementById('matchup-room'))return;
  if(!document.querySelector('link[href$="matchup-room.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='./matchup-room.css';document.head.append(l)}
- const $=s=>document.querySelector(s);let SIDES=null,TALK=null,HANDTRAPS=new Set();
+ const $=s=>document.querySelector(s);let SIDES=null,TALK=null,MOMENTS={},HANDTRAPS=new Set();
  let DECKS=[],CARDS={};const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
- const loadData=()=>Promise.all([get('matchup/side-plans.json'),get('matchup/commentary.json'),get('decks.json'),get('deck-cards.json')]).then(([s,t,d,c])=>{SIDES=s?.plans||[];TALK=t;DECKS=d?.decks||[];CARDS=c?.cards||{};if(!db)cardDb=CARDS;HANDTRAPS=new Set([...(t?.deckLines||[]),...(t?.matchups||[]).flatMap(m=>m.lines)].filter(l=>l.event==='handTrap'&&l.card).map(l=>l.card))});
+ const loadData=()=>Promise.all([get('matchup/side-plans.json'),get('matchup/commentary.json'),get('decks.json'),get('deck-cards.json'),get('matchup/key-moments.json')]).then(([s,t,d,c,k])=>{SIDES=s?.plans||[];MOMENTS=k?.moments||{};TALK=t;DECKS=d?.decks||[];CARDS=c?.cards||{};if(!db)cardDb=CARDS;HANDTRAPS=new Set([...(t?.deckLines||[]),...(t?.matchups||[]).flatMap(m=>m.lines)].filter(l=>l.event==='handTrap'&&l.card).map(l=>l.card))});
  let ready=null;const data=()=>ready??=loadData();
  let db=null,cardDb=null;window.addEventListener('duel-state',e=>{if(e.detail?.db)db=cardDb=e.detail.db},{passive:true});
  const deckList=()=>{const a=$('#deck-a');return a?[...a.options].map(o=>({id:o.value,name:o.textContent.trim()})):[]};
@@ -84,22 +84,28 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
  const deckObj=id=>presetFor(DECKS.find(d=>d.id===id),document.getElementById('banlist')?.value);
  const dname=id=>DECKS.find(d=>d.id===id)?.name||(deckList().find(d=>d.id===id)?.name||id).split(' · ')[0];
 
+ /* 4 Dec 21:30: dot's 20 key moments (RELAY-500 Package 2). Offered for the chosen pairing (either order); each opens the
+    moment in the Combo Theatre from the Branded player's side, after the match is left. */
+ const momentsFor=(a,b)=>Object.entries(MOMENTS).filter(([,m])=>Array.isArray(m.matchup)&&m.matchup.includes(a)&&m.matchup.includes(b)&&a!==b);
+ const momentList=(a,b)=>{const l=momentsFor(a,b);return l.length?`<h3>Watch a key moment</h3><ul class="mr-moments">${l.map(([id,m])=>`<li><button type="button" data-mr-moment="${esc(id)}">▶ ${esc(m.title)}</button><span class="muted">${esc(m.intro||'')}</span></li>`).join('')}</ul>`:''};
+ const watchMoment=id=>{if(!MOMENTS[id])return;try{dlg.close()}catch{}if(M)endMatch();document.dispatchEvent(new CustomEvent('ddl-dojo-watch',{detail:{id}}))};
  // Picker page
  const dlg=document.createElement('dialog');dlg.id='matchup-room';dlg.className='deck-viewer matchup-room';dlg.setAttribute('aria-labelledby','mr-title');
- dlg.innerHTML=`<header class="dv-head"><div><p class="eyebrow">MATCHUP ROOM</p><h2 id="mr-title">Deck vs deck, best of 3</h2><p class="muted">Pick two decks. The computer pilots play it out on the real duel field, with commentary, Side Deck swaps between games and a match summary at the end.</p></div><button type="button" class="dv-close" id="mr-close"><span aria-hidden="true">←</span> Back</button></header>
-<div class="dv-body mr-body"><div class="mr-decks"><label>First deck<select id="mr-a"></select></label><span class="mr-vs">VS</span><label>Second deck<select id="mr-b"></select></label></div>
+ dlg.innerHTML=`<header class="dv-head"><div><p class="eyebrow">MATCHUP ROOM</p><h2 id="mr-title">Matchup Room</h2><p class="muted">Pick two decks and watch them play one game or a best-of-three match, with commentary on the plays that matter.</p></div><button type="button" class="dv-close" id="mr-close"><span aria-hidden="true">←</span> Back</button></header>
+<div class="dv-body mr-body"><div class="mr-decks"><label>Deck A<select id="mr-a"></select></label><span class="mr-vs">VS</span><label>Deck B<select id="mr-b"></select></label></div>
 <div class="mr-opts"><fieldset><legend>Format</legend><label><input type="radio" name="mr-bo" value="3" checked> Best of 3</label><label><input type="radio" name="mr-bo" value="1"> One game</label></fieldset>
-<fieldset><legend>Pace</legend>${Object.entries(PACES).map(([k,p],i)=>`<label><input type="radio" name="mr-pace" value="${k}"${i===0?' checked':''}> ${p.label}</label>`).join('')}</fieldset>
-<fieldset><legend>Between games</legend><label><input type="checkbox" id="mr-side" checked> Side Deck swaps</label><label><input type="checkbox" id="mr-talk" checked> Commentary</label></fieldset></div>
-<div id="mr-plans" class="mr-plans"></div><button type="button" id="mr-go" class="primary mr-go">⚔ Start the match</button></div>`;
+<fieldset><legend>Watch pace</legend>${Object.entries(PACES).map(([k,p],i)=>`<label><input type="radio" name="mr-pace" value="${k}"${i===0?' checked':''}> ${p.label}</label>`).join('')}</fieldset>
+<fieldset><legend>Between games</legend><label><input type="checkbox" id="mr-side" checked> Side Deck swaps</label><label><input type="checkbox" id="mr-talk" checked> Live commentary</label></fieldset></div>
+<div id="mr-plans" class="mr-plans"></div><button type="button" id="mr-go" class="primary mr-go">⚔ Watch match</button></div>`;
  document.body.append(dlg);
  const close=()=>{try{dlg.close()}catch{dlg.removeAttribute('open')}};$('#mr-close').onclick=close;
  const fill=()=>{const list=deckList();for(const [id,def] of [['#mr-a','branded'],['#mr-b','toon']]){const s=$(id),keep=s.value;s.innerHTML=list.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');s.value=list.some(d=>d.id===keep)?keep:list.some(d=>d.id===def)?def:list[id==='#mr-a'?0:1]?.id}showPlans()};
  const planText=(deckId,vsId)=>{const d=deckObj(deckId);if(!d||!cardDb)return [];return [true,false].map(f=>{const r=sidePlanFor(SIDES,d,vsId,f,cardDb);return r.plan?`<li><b>${esc(dname(deckId))}, going ${f?'first':'second'}:</b> in ${esc(countList(r.plan.in))}; out ${esc(countList(r.plan.out))}. <span class="muted">${esc(r.why)}</span></li>`:''}).filter(Boolean)};
- function showPlans(){const a=$('#mr-a').value,b=$('#mr-b').value,box=$('#mr-plans');if(a===b){box.innerHTML='<p class="mr-warn">Pick two different decks.</p>';$('#mr-go').disabled=true;return}$('#mr-go').disabled=false;
-  if(!$('#mr-side').checked||!SIDES){box.innerHTML='<p class="muted">Both decks keep their Main Deck for every game.</p>';return}
-  const li=[...planText(a,b),...planText(b,a)];box.innerHTML=li.length?`<p class="eyebrow">SIDE PLANS FOR THIS MATCHUP</p><ul>${li.join('')}</ul><p class="muted small">Game 1 is always played with the Main Deck. Plans by ChatGPT, pending a fact check.</p>`:'<p class="muted">No Side plan for this pairing yet, so both decks keep their Main Deck for every game.</p>'}
+ function showPlans(){const a=$('#mr-a').value,b=$('#mr-b').value,box=$('#mr-plans');if(a===b){box.innerHTML='<p class="mr-warn">Choose a different deck for Deck B.</p>';$('#mr-go').disabled=true;return}$('#mr-go').disabled=false;
+  if(!$('#mr-side').checked||!SIDES){box.innerHTML='<p class="muted">Both decks keep their Main Deck in every game.</p>';return}
+  const li=[...planText(a,b),...planText(b,a)];box.innerHTML=(li.length?`<p class="eyebrow">SIDE PLANS FOR THIS MATCHUP</p><ul>${li.join('')}</ul><p class="muted small">Game 1 uses each Main Deck. Side Deck swaps can start in game 2.</p>`:'<p class="muted">No Side plan is set for this pairing, so both decks keep their lists.</p>')+momentList(a,b)}
  for(const id of ['#mr-a','#mr-b','#mr-side'])$(id).onchange=showPlans;
+ $('#mr-plans').addEventListener('click',e=>{const km=e.target.closest('[data-mr-moment]');if(km)watchMoment(km.dataset.mrMoment)});
  const open=()=>{data().then(()=>{fill()});fill();try{dlg.showModal()}catch{dlg.setAttribute('open','')}};
  const btn=document.createElement('button');btn.type='button';btn.id='matchup-open';btn.className='quiet binder-open matchup-open';btn.innerHTML='<span aria-hidden="true">⚔</span> Matchup';btn.onclick=open;
  const anchor=$('#theatre-open')||$('#binder-open')||$('header.topbar #sound');if(anchor)anchor.before(btn);
@@ -127,9 +133,9 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
   const sides=[null,null],sided=[null,null];
   if(M.side&&nx.index>0&&cardDb)for(const s of [0,1]){const r=sidePlanFor(SIDES,deckObj(ids[s]),ids[1-s],nx.first===s,cardDb);if(r.plan){sides[s]=r.plan;sided[s]={...r.plan,why:r.why}}}
   M.cur={index:nx.index,first:nx.first,sided,winner:null,turns:0,lp:null,hits:[],plays:[[],[]],used:new Set(),ctx:{name:c=>(db||cardDb)?.[c]?.name||null,chains:{},resolving:null,lastBoard:null,handTraps:HANDTRAPS},seen:false};
-  queue=[];const opening=nx.index===0?`Coin toss: ${n[nx.first]} goes first.`:`${n[nx.first]} lost the last game, so it goes first.`;
+  queue=[];const opening=nx.index===0?`Game 1 · ${n[nx.first]} wins the toss and goes first.`:`Game ${nx.index+1} · ${n[nx.first]} goes first.`;
   const a=$('#deck-a'),b=$('#deck-b'),mode=$('#mode'),first=$('#first'),seat=$('#seat'),seed=$('#game-seed');
-  if(!a||!$('#start')){notify('The duel room is not ready yet.',true);return}
+  if(!a||!$('#start')){notify('The match could not start; try again or choose a different matchup.',true);return}
   if(!$('#duel').hidden)($('#new')||$('#controls-new'))?.click();
   try{const v=$('#victory-scene');if(v?.open)v.close()}catch{}
   a.value=M.a;a.dispatchEvent(new Event('change'));b.value=M.b;b.dispatchEvent(new Event('change'));mode.value='watch';mode.dispatchEvent(new Event('change'));if(first)first.value=String(nx.first);if(seat){seat.value='0';seat.dispatchEvent(new Event('change'))}if(seed)seed.value='';
@@ -138,21 +144,22 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
 
  function finish(){const s=summarize(M,names());try{panel.close()}catch{}
   const g=s.games.map(x=>`<li><b>Game ${x.n}:</b> ${esc(x.winner)}${x.winner==='Draw'?'':' wins'} · ${esc(x.first)} went first · ${x.turns} turns · final LP ${x.lp?.join(' / ')||'?'}${x.reason?' · '+esc(x.reason):''}${(x.sided||[]).some(Boolean)?' · sided':''}</li>`).join('');
-  panel.innerHTML=`<p class="eyebrow">MATCH OVER</p><h2>${s.winnerName?esc(s.winnerName)+' wins the match':'The match is a draw'}</h2><p class="mr-big">${esc(names()[0])} ${s.score[0]} – ${s.score[1]} ${esc(names()[1])}</p><ol class="mr-games">${g}</ol>
-${s.turning?`<h3>Turning point</h3><p>Game ${s.turning.game}, turn ${s.turning.turn}: ${esc(s.winnerName)} hit for ${s.turning.amount} damage${s.turning.text?' — '+esc(s.turning.text.replace(/[.!]+$/,'')):''}.</p>`:''}
-${s.key.length?`<h3>Key cards for ${esc(s.winnerName)}</h3><ul class="mr-key">${s.key.map(k=>`<li>${esc(k.name)} <span class="muted">· played ${k.count}×</span></li>`).join('')}</ul>`:''}
-<div class="mr-actions"><button type="button" data-mr="again" class="primary">↺ Play the match again</button><button type="button" data-mr="room">⚔ New matchup</button><button type="button" data-mr="leave">Done</button></div>`;
+  panel.innerHTML=`<p class="eyebrow">MATCH SUMMARY</p><h2>${s.winnerName?esc(s.winnerName)+' wins the match':'The match ends in a draw'}</h2><p class="mr-big">${esc(names()[0])} ${s.score[0]} – ${s.score[1]} ${esc(names()[1])}</p><ol class="mr-games">${g}</ol>
+${s.turning?`<h3>Turning point</h3><p>Game ${s.turning.game}, turn ${s.turning.turn}: the largest recorded damage swing was ${s.turning.amount} LP${s.turning.text?' — '+esc(s.turning.text.replace(/[.!]+$/,'')):''}.</p>`:''}
+${s.key.length?`<h3>Most-played cards for ${esc(s.winnerName)}</h3><ul class="mr-key">${s.key.map(k=>`<li>${esc(k.name)} <span class="muted">· played ${k.count}×</span></li>`).join('')}</ul>`:''}
+<div class="mr-actions"><button type="button" data-mr="again" class="primary">↺ Watch the match again</button><button type="button" data-mr="room">⚔ New matchup</button><button type="button" data-mr="leave">Back</button></div>
+${momentList(M.a,M.b)}`;
   M.done=true;try{panel.showModal()}catch{panel.setAttribute('open','')}}
 
  function between(){const n=names(),g=M.cur,nx=nextGame(M);if(!nx)return finish();
-  const preview=[0,1].map(s=>{if(!M.side||!cardDb)return '';const r=sidePlanFor(SIDES,deckObj([M.a,M.b][s]),[M.a,M.b][1-s],nx.first===s,cardDb);return r.plan?`<li><b>${esc(n[s])} sides in ${r.plan.in.length} cards:</b> in ${esc(countList(r.plan.in))}; out ${esc(countList(r.plan.out))}. <span class="muted">${esc(r.why)}</span></li>`:`<li><b>${esc(n[s])}</b> keeps its Main Deck.</li>`}).join('');
-  panel.innerHTML=`<p class="eyebrow">GAME ${g.index+1} RESULT</p><h2>${g.unfinished?'Game '+(g.index+1)+' didn’t finish, so it is played again':g.winner==null?'Game '+(g.index+1)+' is a draw':esc(n[g.winner])+' takes game '+(g.index+1)}</h2><p class="mr-big">${esc(n[0])} ${M.score[0]} – ${M.score[1]} ${esc(n[1])}</p><p>${g.turns} turns · final LP ${g.lp?.join(' / ')}${g.reason?' · '+esc(g.reason):''}</p>
-<h3>Game ${nx.index+1}: ${esc(n[nx.first])} goes first</h3>${M.side?`<ul class="mr-side">${preview}</ul>`:''}<div class="mr-actions"><button type="button" data-mr="next" class="primary">▶ Start game ${nx.index+1} <span class="mr-count"></span></button><button type="button" data-mr="end">✕ End match</button></div>`;
+  const preview=[0,1].map(s=>{if(!M.side||!cardDb)return '';const r=sidePlanFor(SIDES,deckObj([M.a,M.b][s]),[M.a,M.b][1-s],nx.first===s,cardDb);return r.plan?`<li><b>${esc(n[s])} sides in ${r.plan.in.length+' '+(r.plan.in.length===1?'card':'cards')}:</b> in ${esc(countList(r.plan.in))}; out ${esc(countList(r.plan.out))}. <span class="muted">${esc(r.why)}</span></li>`:`<li><b>${esc(n[s])}</b> keeps its Main Deck for this game.</li>`}).join('');
+  panel.innerHTML=`<p class="eyebrow">GAME ${g.index+1} RESULT</p><h2>${g.unfinished?'Game '+(g.index+1)+' didn’t finish, so it is played again':g.winner==null?'Game '+(g.index+1)+' ends in a draw':esc(n[g.winner])+' wins game '+(g.index+1)}</h2><p class="mr-big">${esc(n[0])} ${M.score[0]} – ${M.score[1]} ${esc(n[1])}</p><p>${g.turns} turns · final LP ${g.lp?.join(' / ')}${g.reason?' · '+esc(g.reason):''}</p>
+<h3>Game ${nx.index+1}: ${esc(n[nx.first])} goes first</h3>${M.side?`<ul class="mr-side">${preview}</ul>`:''}<div class="mr-actions"><button type="button" data-mr="next" class="primary">▶ Watch game ${nx.index+1} <span class="mr-count"></span></button><button type="button" data-mr="end">✕ End match</button></div>`;
   try{panel.showModal()}catch{panel.setAttribute('open','')}
   let left=M.pace==='watch'?12:6;const c=panel.querySelector('.mr-count');const t=setInterval(()=>{if(!panel.open||M?.cur!==g){clearInterval(t);return}left--;if(c)c.textContent='('+left+')';if(left<=0){clearInterval(t);panel.close();launch()}},1000);if(c)c.textContent='('+left+')'}
 
  function endMatch(){M=null;queue=[];bar.hidden=true;document.body.classList.remove('in-matchup');globalThis.__ddlMatchup=null;restore();try{panel.close()}catch{}}
- panel.addEventListener('click',e=>{const b=e.target.closest('[data-mr]');if(!b)return;const k=b.dataset.mr;
+ panel.addEventListener('click',e=>{const km=e.target.closest('[data-mr-moment]');if(km){watchMoment(km.dataset.mrMoment);return}const b=e.target.closest('[data-mr]');if(!b)return;const k=b.dataset.mr;
   if(k==='next'){panel.close();launch()}
   else if(k==='again'){const keep={a:M.a,b:M.b,bestOf:M.bestOf,pace:M.pace,side:M.side,talk:M.talk};panel.close();M={...keep,score:[0,0],games:[],cur:null};launch()}
   else if(k==='room'){endMatch();($('#new')||$('#controls-new'))?.click();open()}
