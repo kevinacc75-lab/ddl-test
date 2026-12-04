@@ -115,6 +115,9 @@ export function installMatchupRoom({preferences,applyPreferences=()=>{},notify=(
  bar.innerHTML=`<div class="mr-head"><span class="mr-eyebrow">MATCHUP ROOM</span><b class="mr-score"></b><span class="mr-game"></span></div><p class="mr-line"></p><div class="mr-ctl"><button type="button" data-mr="pace"></button><button type="button" data-mr="end">✕ End match</button></div>`;
  document.body.append(bar);
  const panel=document.createElement('dialog');panel.id='mr-panel';panel.className='mr-panel';document.body.append(panel);
+ /* 4 Dec 21:55: the duel's victory scene can open after the between-games / summary panel (seen at 1180x820, Results only); while a match is on, it never covers the panel */
+ {const v=document.getElementById('victory-scene');if(v&&window.MutationObserver)new MutationObserver(()=>{if(v.open&&M&&panel.open){try{v.close()}catch{}}}).observe(v,{attributes:true,attributeFilter:['open']});
+  new MutationObserver(()=>{if(panel.open&&v?.open){try{v.close()}catch{}}}).observe(panel,{attributes:true,attributeFilter:['open']})}
 
  let M=null;/* the running match */let lastTouch=0;document.addEventListener('pointerdown',e=>{if(e.isTrusted&&!e.target.closest?.('#mr-bar,#mr-panel'))lastTouch=Date.now()},{capture:true,passive:true});let saved=null,lastLine=0,queue=[],tick=0;
  const setPace=k=>{const P=PACES[k];if(!P||!preferences)return;preferences.preset=P.preset;const sp=$('#speed');if(sp){sp.value=P.speed;sp.dispatchEvent(new Event('change'))}const lp=$('#lab-pace');if(lp){lp.value=P.preset;lp.dispatchEvent(new Event('change'))}else applyPreferences()};
