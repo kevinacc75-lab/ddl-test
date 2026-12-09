@@ -9,7 +9,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 // v10 combo scroll > Combo Theatre route (same line, same hand idea). Theatre-only routes are listed after these.
 export const WATCH={'c-aluber':'one-card-aluber','c-opening':'opening-quem','c-white':'white-dragon','c-sarc':'gold-sarc','c-spirits':'high-spirits','c-albaz2':'albaz-eats','c-ecclesia':'ecclesia-albaz'};
 const ROLE_ORDER=['starter','core','extender','fusion','interrupt','engine','removal','handtrap'];
-const TABS=[['deck','Main Deck'],['extra','Extra Deck'],['combos','Combos'],['synergy','Synergy'],['traps','Vs hand traps'],['costs','Discard for costs'],['side','Side & matchups'],['rules','Rules'],['tips','Tips'],['quiz','Quiz'],['odds','Opening odds'],['play','Play around'],['opponents','Know your opponent'],['practice','Practice'],['path','7-day path'],['glossary','Glossary']];/* 4 Dec 18:45: dot's 100-term novice glossary (RELAY-491 E) */
+const TABS=[['home','Study home'],['deck','Main Deck'],['extra','Extra Deck'],['combos','Combo Book'],['synergy','Synergy'],['traps','Vs hand traps'],['costs','Discard for costs'],['side','Side & matchups'],['rules','Rules'],['tips','Tips'],['quiz','Quiz'],['odds','Opening odds'],['play','Play around'],['opponents','Know your opponent'],['practice','Practice'],['path','7-day path'],['glossary','Glossary']];/* 4 Dec 18:45: dot's 100-term novice glossary (RELAY-491 E) */
 // 3 Dec 19:00: Play around (88), Practice (hand trainer r2 60, puzzles 40, board breakers 18, choke points r3 60, mistakes 40) and the
 // 7-day path = ChatGPT dot's RELAY-464/465/466 files, merged into study/practice.json. Pending Seto/team fact check.
 /* 4 Dec (Seto playtest): the player sees one plain credit line, not the build provenance (that stays in the JSON files). */
@@ -22,6 +22,8 @@ export const PKINDS=[['hands','Opening hands'],['puzzles','Puzzles'],['drills','
 // captions + Why, v10 Opening combo wording; h30, p03, m25, m28, m36, m39, m40 restored with the errata fixes (8 HOLD rows stay retired).
 const PATH_TAB={'Combos':'combos','Extra Deck':'extra','Discard for costs':'costs','Side & matchups':'side','Main Deck':'deck','Synergy':'synergy','Rules':'rules','Tips':'tips','Quiz':'quiz','Play around':'play','Practice':'practice','7-day path':'path'};
 const PATH_KIND={hand:'hands',puzzle:'puzzles',drill:'drills',choke:'choke',mistake:'mistakes'};
+/* 9 Dec (dot RELAY-529 D-6, Seto-checked mappings): player-facing names for the 7-day path's practice steps, keyed by stable ref (never by position). */
+const PATH_LABEL={'n471-m02':'Mistake 2','n471-h01':'Opening hand 1','n471-m04':'Mistake 4','n471-p10':'Puzzle 10','n471-m07':'Mistake 7','n471-m08':'Mistake 8','n471-m10':'Mistake 10','n471-choke-11':'Hand-trap timing 11','n471-m09':'Mistake 9','n471-m01':'Mistake 1'};
 // 3 Dec 18:15: Combo Encyclopedia (27), Synergy, Vs hand traps, Tips and matchup game plans = ChatGPT dot's RELAY-462/463 Study JSON,
 // merged into study/extra.json (codes checked against the 40/15/15 list, Watch it ids against the live routes). Pending Seto/team fact check.
 export const EDGE={searches:'searches',summons:'summons','sends-to-gy':'sends to GY','fusion-material':'is material for','gy-payoff':'pays off from GY for',protects:'protects',recycles:'recycles'};
@@ -34,8 +36,8 @@ const TIP_TAGS=[['all','All'],['combo','Combos'],['cost','Costs'],['rules','Rule
 export function sideCount(plan,main){const ins=plan.io.filter(x=>x[0]==='in').reduce((a,x)=>a+x[2],0),outs=plan.io.filter(x=>x[0]==='out').reduce((a,x)=>a+x[2],0);
  const bad=plan.io.filter(x=>x[0]==='out'&&!(main.find(m=>m.code===x[1])?.count>=x[2])).map(x=>x[1]);return {ins,outs,ok:ins===outs&&!bad.length,bad}}
 export function comboList(data,routes=BRANDED_ROUTES){const used=new Set();
- const v10=data.combos.map(c=>{const r=routes.find(x=>x.id===WATCH[c.id]);if(r)used.add(r.id);return {...c,route:r?.id||null}});
- const extra=routes.filter(r=>!used.has(r.id)&&r.group!=='enc').map(r=>({id:'t-'+r.id,title:r.title,belt:'Theatre combo',when:(r.first===false?'Going second. ':'Going first. ')+'Hand: '+r.hand.join(', ')+'.',steps:r.steps.map(s=>[[],s.caption]),board:[],gy:'',sensei:r.skipped||'',route:r.id,theatreOnly:true}));
+ const v10=data.combos.map(c=>{const r=routes.find(x=>x.id===WATCH[c.id]);if(r)used.add(r.id);return {...c,route:r&&!r.skipped?r.id:null}});
+ const extra=routes.filter(r=>!used.has(r.id)&&!r.skipped&&r.group!=='enc').map(r=>({id:'t-'+r.id,title:r.title,belt:'Theatre combo',when:(r.first===false?'Going second. ':'Going first. ')+'Hand: '+r.hand.join(', ')+'.',steps:r.steps.map(s=>[[],s.caption]),board:[],gy:'',sensei:r.skipped||'',route:r.id,theatreOnly:true}));
  return [...v10,...extra]}
 
 export function quizScore(quiz,answers){let right=0,done=0;quiz.forEach((q,i)=>{if(answers[i]!=null){done++;if(answers[i]===q.best)right++}});return {right,done,total:quiz.length}}
@@ -44,13 +46,14 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
  if(document.getElementById('branded-study'))return null;
  if(!document.querySelector('link[href$="study.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='./study.css';document.head.append(l)}
  const dlg=document.createElement('dialog');dlg.id='branded-study';dlg.className='deck-viewer study';dlg.setAttribute('aria-labelledby','st-title');
- dlg.innerHTML=`<header class="st-head"><div class="st-hero" aria-hidden="true"></div><div class="st-headtext"><p class="eyebrow">BRANDED STUDY</p><h2 id="st-title">Your Branded deck, card by card</h2><p class="muted" id="st-sub">Loading…</p></div><button type="button" class="dv-close" id="st-close" aria-label="Back to the duel room"><span aria-hidden="true">←</span> Back</button></header>
+ dlg.innerHTML=`<header class="st-head"><div class="st-hero" aria-hidden="true"></div><div class="st-headtext"><p class="eyebrow">BRANDED STUDY</p><h2 id="st-title"><span class="st-title-long">Your Branded deck, card by card</span><span class="st-title-compact">Branded Study</span></h2><p class="muted" id="st-sub">Loading…</p></div><button type="button" class="dv-close" id="st-close" aria-label="Back to the duel room"><span aria-hidden="true">←</span> Back</button></header>
 <nav class="st-tabs" role="tablist">${TABS.map(([k,l],i)=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${i===0}">${l}</button>`).join('')}</nav>
+<div class="st-compact-nav"><label for="st-section">Section</label><select id="st-section" aria-controls="st-body">${TABS.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select></div>
 <div class="st-body" id="st-body"><p class="muted">Loading…</p></div>
 <aside class="st-sheet" id="st-sheet" hidden aria-modal="false" aria-label="Card notes"></aside>`;
  document.body.append(dlg);
- const $=s=>dlg.querySelector(s),body=$('#st-body'),sheet=$('#st-sheet');
- let opponentStudy=null,opponentPack='mikanko',rulesDemos=null,openingOdds=null,gloss=null,prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='deck',role='all',mu='toon',turn='first',names={},qi=0,answers=[];
+ const $=s=>dlg.querySelector(s),body=$('#st-body'),sheet=$('#st-sheet'),section=$('#st-section');
+ let opponentStudy=null,opponentPack='mikanko',rulesDemos=null,openingOdds=null,gloss=null,prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='home',role='all',mu='toon',turn='first',names={},qi=0,answers=[];
  const full=c=>data?.img.full[c]||`art/${c}.jpg`,crop=c=>data?.img.art[c]||full(c);const fc=c=>data?.img.art[c]?'':' st-fc';/* no HD crop: show the full card's artwork box */
  const nm=c=>names[c]||String(c);
  async function ensure(){if(loading)return loading;loading=(async()=>{data=await fetchJson('study/branded.json');
@@ -69,17 +72,27 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
 <div class="st-grid">${list.map(m=>`<button type="button" class="st-tile" data-code="${m.code}"><span class="st-art" style="background-image:url('${esc(crop(m.code))}')"></span><span class="st-tb">${tag(m.role)}<b>${esc(m.name)}</b><small>×${m.count}</small></span></button>`).join('')}</div>`}
  function extraTab(){return `<p class="st-lead">Your 15 Extra Deck cards: what goes in, how you make each one, and its job.</p>
 <div class="st-xlist">${data.extra.map(x=>`<button type="button" class="st-x" data-code="${x.code}"><span class="st-xart" style="background-image:url('${esc(crop(x.code))}')"></span><span class="st-tb"><b>${esc(x.name)}${x.count>1?' ×'+x.count:''}</b><small class="st-mats">${esc(x.materials)}</small><span>${esc(x.job)}</span></span></button>`).join('')}</div>`}
+ function homeTab(){
+  const art=[62962630,44146295,68468459].map(c=>`<img src="${esc(crop(c))}" alt="" decoding="async">`).join('');
+  const tiles=[['deck','Card guide','What each card does and why it’s here.'],['side','Matchups','Know what to hold and what to side.'],['practice','Practice','Try a hand, puzzle or board breaker.'],['quiz','Quiz','Check what you remember.']];
+  return `<div class="st-home"><header class="st-lapis-hero"><div><span class="st-kicker">BRANDED / STUDY</span><h3>Learn your deck</h3><p>From your first summon to their turn.</p><p class="st-kicker">40 MAIN · 15 EXTRA · 15 SIDE</p></div><span class="st-crest" aria-hidden="true">${art}</span></header>
+  <section class="st-lapis-feature" aria-labelledby="st-feature"><span class="st-kicker">START HERE · CORE COMBO</span><h3 id="st-feature">One-card Aluber</h3><p>Follow your starter through to Mirrorjade.</p><div class="st-book-actions"><button type="button" class="st-watch" data-watch="one-card-aluber">▶ Watch the line</button><button type="button" class="st-read" data-read-combo="c-aluber">Read the steps ›</button></div></section>
+  <nav class="st-lapis-tiles" aria-label="Ways to study">${tiles.map(([k,h,p])=>`<button type="button" data-go-tab="${k}"><b>${h}</b><span>${p}</span></button>`).join('')}</nav></div>`;
+ }
  function comboTab(){const enc=cset==='enc'&&ext?.encyclopedia?.length;
-  const live=new Set(BRANDED_ROUTES.map(r=>r.id));
+  const live=new Set(BRANDED_ROUTES.filter(r=>!r.skipped).map(r=>r.id));
   const list=enc?ext.encyclopedia.map(c=>({...c,route:live.has(c.route)?c.route:null})):comboList(data);
   return `<p class="st-lead">${enc?'The Combo Encyclopedia: '+ext.encyclopedia.length+' Branded lines, starters first, then two-card and going-second lines.':'Every Branded line in your guide.'} <b>▶ Watch it</b> plays the combo on the real duel field, one captioned step at a time.</p>
 <div class="st-chips" role="group" aria-label="Combo list"><button type="button" data-cset="guide" aria-pressed="${!enc}">Your guide · ${comboList(data).length}</button>${ext?.encyclopedia?.length?`<button type="button" data-cset="enc" aria-pressed="${!!enc}">Encyclopedia · ${ext.encyclopedia.length}</button>`:''}</div>
 ${enc?`<p class="st-scope">${ext.encyclopedia.filter(c=>c.route).length} of ${ext.encyclopedia.length} lines are in Combo Theatre so far.</p>`:''}
-<div class="st-combos">${list.map(c=>`<article class="st-combo"><header><span class="st-belt">${esc(c.belt)}</span><h3>${esc(c.title)}</h3><p class="muted">${esc(c.when)}</p></header>
+<label class="st-book-find">Find a combo <input type="search" class="st-book-search" placeholder="Try Aluber, White Dragon or going second" autocomplete="off"></label><p class="st-book-empty" hidden>No matching lines.</p>
+<div class="st-combos st-book">${list.map((c,i)=>`<article class="st-combo" data-combo="${esc(c.id)}" data-find="${esc([c.title,c.belt,c.when].join(' ').toLowerCase())}"><header><span class="st-belt">${esc(c.belt)}</span><h3>${esc(c.title)}</h3><p class="muted">${esc(c.when)}</p></header>
+<div class="st-book-actions">${c.route?`<button type="button" class="st-watch" data-watch="${esc(c.route)}">▶ Watch it</button>`:'<span class="muted small">Read only</span>'}</div>
+<details class="st-book-line" ${i===0?'open':''}><summary>Read the steps <span aria-hidden="true">· ${c.steps.length}</span></summary>
 <ol>${c.steps.map(([codes,t])=>`<li>${codes.length?`<span class="st-mini">${codes.slice(0,3).map(k=>`<button type="button" class="${fc(k)}" data-code="${k}" aria-label="${esc(nm(k))}" style="background-image:url('${esc(crop(k))}')"></button>`).join('')}</span>`:''}<span>${esc(t)}</span></li>`).join('')}</ol>
 ${c.board?.length?`<p class="st-board"><b>End board:</b> ${c.board.map(k=>`<button type="button" class="st-link" data-code="${k}">${esc(nm(k))}</button>`).join(' · ')}</p>`:''}${c.gy?`<p class="muted">${esc(c.gy)}</p>`:''}
 ${c.sensei?`<p class="st-sensei"><b>${c.theatreOnly?'Note':'Sensei'}:</b> ${esc(c.sensei)}</p>`:''}
-<div class="st-cfoot">${c.route?`<button type="button" class="st-watch" data-watch="${esc(c.route)}">▶ Watch it</button>`:'<span class="muted small">Not in Combo Theatre yet.</span>'}</div></article>`).join('')}</div>`}
+</details></article>`).join('')}</div>`}
  function sideTab(){const m=MATCHUPS.find(x=>x.id===mu),p=m.plans.find(x=>x.turn===turn),cnt=sideCount(p,data.main);
   const row=x=>`<li class="st-io st-${x[0]}"><button type="button" class="st-ioart${fc(x[1])}" data-code="${x[1]}" style="background-image:url('${esc(crop(x[1]))}')" aria-label="${esc(nm(x[1]))}"></button><div><p><span class="st-pill">${x[0]==='in'?'IN':'OUT'} ×${x[2]}</span> <b>${esc(nm(x[1]))}</b></p><p>${esc(x[3])}</p></div></li>`;
   return `<p class="st-lead">${esc(SIDE_PLANS_PENDING||SIDE_INTRO)}</p>
@@ -108,7 +121,7 @@ ${g.locks.map(l=>`<p class="st-count st-warn"><b>Lock:</b> ${esc(l.text)}</p>`).
 ${CREDIT}`}
  function trapsTab(){const I=ext?.interrupts;if(!I?.length)return noExt;
   return `<p class="st-lead">Your main lines when the opponent has a hand trap: where it hits, what you lose, and how to keep going.</p>
-<div class="st-combos">${I.map(i=>{const r=BRANDED_ROUTES.find(x=>x.id===i.id);return `<article class="st-combo"><header><span class="st-belt">${esc(i.handTrap)}</span><h3>${esc(r?.title||i.id)}</h3></header>
+<div class="st-combos">${I.map(i=>{const r=BRANDED_ROUTES.find(x=>x.id===i.id&&!x.skipped);return `<article class="st-combo"><header><span class="st-belt">${esc(i.handTrap)}</span><h3>${esc(r?.title||i.id)}</h3></header>
 <p class="st-mini st-minirow">${i.cards.map(mini).join('')}</p>
 <h4>Where it hits</h4><p>${esc(i.whenItHits)}</p><h4>What you lose</h4><p>${esc(i.whatYouLose)}</p>
 <h4>How to keep going</h4><ul>${i.recover.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
@@ -179,7 +192,7 @@ ${CREDIT}`}
   const go=s=>{if(s.what==='study'&&PATH_TAB[s.ref])return `<button type="button" class="st-link" data-go-tab="${PATH_TAB[s.ref]}">Open ${esc(s.ref)}</button>`;
    if(s.what==='theatre'&&BRANDED_ROUTES.some(r=>r.id===s.ref))return `<button type="button" class="st-link" data-watch="${esc(s.ref)}">▶ Watch ${esc(BRANDED_ROUTES.find(r=>r.id===s.ref).title)}</button>`;
    if(s.what==='quiz')return `<button type="button" class="st-link" data-go-quiz="${Number(s.ref)-1}">Quiz question ${esc(s.ref)}</button>`;
-   const k=PATH_KIND[s.what];if(k){const i=prac[k]?.findIndex(x=>x.id===s.ref);if(i>=0)return `<button type="button" class="st-link" data-go-prac="${k}:${i}">Open ${esc(s.ref)}</button>`}
+   const k=PATH_KIND[s.what];if(k){const i=prac[k]?.findIndex(x=>x.id===s.ref);if(i>=0)return `<button type="button" class="st-link" data-go-prac="${k}:${i}">Open ${esc(PATH_LABEL[s.ref]||s.ref)}</button>`}
    if(s.what==='theatre')return `${esc(s.ref)} <span class="muted">(not in Combo Theatre yet)</span>`;
    if(s.what==='duel')return `<span class="muted">Close Study and start a duel: Branded vs ${esc(OPP[s.ref]||s.ref)}.</span>`;return esc(s.ref)};
   return `<p class="st-lead">Seven 25-minute sessions, from the main line to piloting against Toon, Blue-Eyes and Kashtira. Tap a step to open it.</p>
@@ -225,9 +238,10 @@ ${boards.map(b=>`<details><summary>${esc(b.title)}</summary><p>${esc(b.read)}</p
 <h4>Card notes</h4><p class="muted">${cards.length} cards in the registered list.</p>
 ${cards.map(c=>`<details><summary>${esc(c.card)}</summary><p class="muted">${esc(c.role)} · Threat level: ${['Low','Limited','Watch','High'][c.dangerToBranded]}</p><p>${esc(c.what)}</p>${c.tell?`<p><b>What to look for:</b> ${esc(c.tell)}</p>`:''}${c.answer?`<p><b>Branded answer:</b> ${esc(c.answer)}</p>`:''}</details>`).join('')}</section>`
  }
- function render(){if(!data)return;dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
-  body.innerHTML=tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='opponents'?opponentsTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='glossary'?glossTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():tab==='odds'?oddsTab():sideTab()}
- function openSheet(code){const m=data.main.find(x=>x.code===code),x=data.extra.find(y=>y.code===code),s=data.sideNotesV10?.[code];
+ function render(){section.value=tab;if(!data)return;dlg.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+  dlg.dataset.studyPage=tab;body.innerHTML=tab==='home'?homeTab():tab==='deck'?deckTab():tab==='extra'?extraTab():tab==='combos'?comboTab():tab==='synergy'?synergyTab():tab==='traps'?trapsTab():tab==='tips'?tipsTab():tab==='play'?playTab():tab==='opponents'?opponentsTab():tab==='practice'?practiceTab():tab==='path'?pathTab():tab==='glossary'?glossTab():tab==='costs'?notesTab('costs','What to pitch when Albaz, Lubellion, Super Polymerization, Opening or High Spirits asks for a discard, and what to keep.'):tab==='rules'?notesTab('rules','Twelve rules your Branded turns lean on, one at a time, each with an example from your own cards.'):tab==='quiz'?quizTab():tab==='odds'?oddsTab():sideTab()}
+ let sheetOrigin=null;
+ function openSheet(code,origin){sheetOrigin=origin;const m=data.main.find(x=>x.code===code),x=data.extra.find(y=>y.code===code),s=data.sideNotesV10?.[code];
   const side=SIDE_CARDS.find(([c])=>c===code);
   let h=`<button type="button" class="st-sclose" data-sheet-close aria-label="Close card notes">×</button><div class="st-sgrid"><img src="${esc(full(code))}" alt="${esc(nm(code))}" loading="lazy"><div>`;
   if(m)h+=`${tag(m.role)}<h3>${esc(m.name)}</h3><p class="muted">${esc(m.typeline)} · ×${m.count}</p><h4>What it does</h4><p>${esc(m.does)}</p><h4>Why you play it</h4><p>${esc(m.why)}</p><h4>Sensei tip</h4><p class="st-sensei">${esc(m.tip)}</p>`;
@@ -239,24 +253,27 @@ ${cards.map(c=>`<details><summary>${esc(c.card)}</summary><p class="muted">${esc
    else if(s)h+=`<h4>Sensei tip (v10)</h4><p class="st-sensei">${esc(s.watch)}</p>`}
   h+=`<p><button type="button" class="st-official" data-card="${code}">Official card text</button></p></div></div>`;
   sheet.innerHTML=h;sheet.hidden=false;sheet.scrollTop=0;sheet.querySelector('[data-sheet-close]').focus({preventScroll:true})}
- const closeSheet=()=>{sheet.hidden=true;sheet.innerHTML=''};
+ const closeSheet=(restore=false)=>{sheet.hidden=true;sheet.innerHTML='';if(restore&&sheetOrigin?.isConnected)sheetOrigin.focus({preventScroll:true});sheetOrigin=null};
+ function changeTab(key){if(!TABS.some(([k])=>k===key))return;tab=key;closeSheet();render();body.scrollTop=0}
+ section.addEventListener('change',()=>changeTab(section.value));
  /* glossary filter: hides non-matching terms in place, so the search box keeps focus */
- dlg.addEventListener('input',e=>{const q=e.target.closest?.('.st-gq');if(!q)return;const v=q.value.trim().toLowerCase();let n=0;
+ dlg.addEventListener('input',e=>{const f=e.target.closest?.('.st-book-search');if(f){const q=f.value.toLowerCase().trim();let n=0;dlg.querySelectorAll('[data-find]').forEach(el=>{el.hidden=!q.split(/\s+/).every(w=>el.dataset.find.includes(w));if(!el.hidden)n++});dlg.querySelector('.st-book-empty').hidden=!!n;return}const q=e.target.closest?.('.st-gq');if(!q)return;const v=q.value.trim().toLowerCase();let n=0;
   dlg.querySelectorAll('.st-gterm').forEach(el=>{const on=!v||el.dataset.key.includes(v);el.hidden=!on;if(on)n++});
   dlg.querySelectorAll('.st-gletter').forEach(h=>{let x=h.nextElementSibling,any=false;while(x&&!x.classList.contains('st-gletter')){if(!x.hidden)any=true;x=x.nextElementSibling}h.hidden=!any});
   const none=dlg.querySelector('.st-gnone');if(none)none.hidden=n>0});
  dlg.addEventListener('click',e=>{const t=e.target;
   if(t===dlg){close();return}
-  if(t.closest?.('[data-sheet-close]')){closeSheet();return}
+  if(t.closest?.('[data-sheet-close]')){closeSheet(true);return}
   if(t.closest?.('[data-card]'))return;/* app.mjs opens the official dossier */
-  const tb=t.closest?.('[data-tab]');if(tb){tab=tb.dataset.tab;closeSheet();render();body.scrollTop=0;return}
+  const tb=t.closest?.('[data-tab]');if(tb){changeTab(tb.dataset.tab);return}
   const pa=t.closest?.('[data-pa]');if(pa){paOpp=pa.dataset.pa;render();return}
   const pkb=t.closest?.('[data-pk]');if(pkb){pk=pkb.dataset.pk;pi=0;reveal=hint=false;render();return}
   const ps=t.closest?.('[data-pstep]');if(ps){pi=Math.max(0,pi+Number(ps.dataset.pstep));reveal=hint=false;render();body.scrollTop=0;return}
   if(t.closest?.('[data-reveal]')){reveal=true;render();return}
   if(t.closest?.('[data-hint]')){hint=true;render();return}
   const dy=t.closest?.('[data-day]');if(dy){day=Number(dy.dataset.day);render();return}
-  const gt=t.closest?.('[data-go-tab]');if(gt){tab=gt.dataset.goTab;render();body.scrollTop=0;return}
+  const rd=t.closest?.('[data-read-combo]');if(rd){cset='guide';changeTab('combos');const card=body.querySelector('[data-combo="c-aluber"]');if(card){card.querySelector('details').open=true;card.scrollIntoView({block:'nearest'});card.querySelector('summary').focus({preventScroll:true})}return}
+  const gt=t.closest?.('[data-go-tab]');if(gt){changeTab(gt.dataset.goTab);return}
   const gq=t.closest?.('[data-go-quiz]');if(gq){tab='quiz';qi=Math.max(0,Number(gq.dataset.goQuiz));render();body.scrollTop=0;return}
   const gp=t.closest?.('[data-go-prac]');if(gp){const [k,i]=gp.dataset.goPrac.split(':');tab='practice';pk=k;pi=Number(i);reveal=hint=false;render();body.scrollTop=0;return}
   const cs=t.closest?.('[data-cset]');if(cs){cset=cs.dataset.cset;render();return}
@@ -271,10 +288,13 @@ ${cards.map(c=>`<details><summary>${esc(c.card)}</summary><p class="muted">${esc
   if(t.closest?.('[data-qreset]')){answers=[];qi=0;render();body.scrollTop=0;return}
   const opp=t.closest?.('[data-opp-pack]');if(opp){opponentPack=opp.dataset.oppPack;render();dlg.querySelector('[data-opp-pack][aria-pressed="true"]')?.focus();return}
   const w=t.closest?.('[data-watch]');if(w){if(theatre?.launch){close();theatre.launch(null,w.dataset.watch)}return}
-  const c=t.closest?.('[data-code]');if(c){openSheet(Number(c.dataset.code));return}});
- dlg.addEventListener('cancel',e=>{if(!sheet.hidden){e.preventDefault();closeSheet()}});
+  const c=t.closest?.('[data-code]');if(c){openSheet(Number(c.dataset.code),c);return}});
+ dlg.addEventListener('cancel',e=>{if(!sheet.hidden){e.preventDefault();closeSheet(true)}});
+ /* 9 Dec (Seto RELAY-526 D-1 / dot 528): Chrome lets a second Escape skip a cancelled 'cancel' and close the dialog, so repeated Escape left Study.
+    Escape with a card note open is handled here, before the dialog sees it: it only closes the note. Escape with no note still exits Study. */
+ dlg.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){e.preventDefault();e.stopPropagation();closeSheet(true)}},true);
  const close=()=>{closeSheet();try{dlg.close()}catch{dlg.removeAttribute('open')}};$('#st-close').onclick=close;
- function open(opts={}){if(opts.tab)tab=opts.tab;if(!dlg.open){try{dlg.showModal()}catch{dlg.setAttribute('open','')}}ensure().then(render)}
+ function open(opts={}){if(!dlg.open){try{dlg.showModal()}catch{dlg.setAttribute('open','')}}if(data){if(opts.tab)changeTab(opts.tab);return}if(opts.tab)tab=opts.tab;ensure().then(render)}
  const btn=document.createElement('button');btn.type='button';btn.id='study-open';btn.className='quiet binder-open study-open';btn.innerHTML='<span aria-hidden="true">✦</span> Study';btn.onclick=()=>open();
  const anchor=document.getElementById('theatre-open')||document.getElementById('binder-open')||document.querySelector('header.topbar #sound');if(anchor)anchor.before(btn);
  return {open,close,dialog:dlg}}

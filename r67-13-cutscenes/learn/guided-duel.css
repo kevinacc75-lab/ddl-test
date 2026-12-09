@@ -1,7 +1,14 @@
-/* Guided Duel lesson panel (Claude, 5 Dec 2026). Same gold-on-navy family as the Combo Theatre bar; sits top centre on
-   tablets in landscape, bottom on portrait / narrow screens so the player's own hand and field stay visible. */
-#guided-panel{position:fixed;z-index:125;top:10px;left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 150px));max-height:calc(100vh - 140px);overflow:auto;box-sizing:border-box;padding:12px 16px;border-radius:14px;border:1.5px solid #d4b976;background:rgba(9,15,36,.96);color:#eef2ff;box-shadow:0 8px 28px #0009;font-size:15px;line-height:1.45}
+/* Guided Duel: landscape uses the side rail. Portrait reserves a separate
+   dock below the playable field instead of putting the coach over the hand. */
+/* 9 Dec (Claude): centred with auto margins, not translateX(-50%): the global reduced-motion rule (transform:none) pushed the panel half off-screen. */
+#guided-panel{position:fixed;z-index:125;top:10px;left:0;right:0;margin-inline:auto;transform:none;width:min(620px,calc(100vw - 150px));max-height:calc(100vh - 140px);overflow:auto;box-sizing:border-box;padding:12px 16px;border-radius:14px;border:1.5px solid #d4b976;background:rgba(9,15,36,.96);color:#eef2ff;box-shadow:0 8px 28px #0009;font-size:15px;line-height:1.45}
 #guided-panel[hidden]{display:none}
+/* 9 Dec 06:00 (dot RELAY-538): panel is a column - the lesson body scrolls, the Restart / Exit footer never does */
+#guided-panel:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
+#guided-panel .gd-head,#guided-panel>.ddl-learning-cues{flex:none}
+#guided-panel .gd-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#guided-panel .gd-foot{flex:none;display:flex;gap:8px;justify-content:flex-end;margin-top:6px;padding-top:6px;border-top:1px solid #ffffff1f}
+#guided-panel .gd-foot button{min-height:44px}
 #guided-panel .gd-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
 #guided-panel .gd-eyebrow{font-size:11px;letter-spacing:.12em;color:#F2D48A;font-weight:700;margin:0}
 #guided-panel .gd-head b{font-size:16px}
@@ -15,6 +22,7 @@
 #guided-panel button:disabled{opacity:.6;cursor:default}
 #guided-panel .gd-opt{text-align:left;border-color:#d4b976;font-weight:600}
 #guided-panel .gd-opt:hover:not(:disabled),#guided-panel .gd-opt:focus-visible{background:#22306a}
+#guided-panel button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #guided-panel .gd-main{background:#F2D48A;border-color:#F2D48A;color:#1B1205;font-weight:700;min-width:140px}
 #guided-panel .gd-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 #guided-panel .gd-spacer{flex:1 1 8px}
@@ -29,11 +37,81 @@
 #guided-panel .gd-recap{margin:4px 0 8px 18px;padding:0}
 #guided-panel .gd-recap li{margin:2px 0}
 /* Landscape tablet: dock right, below the opponent's LP badge, so the centre of the field (their Set card, your monster and back row) stays in view */
-@media (orientation:landscape) and (min-width:1000px){#guided-panel{top:128px;left:auto;right:78px;transform:none;width:min(340px,32vw);max-height:calc(100vh - 250px)}#guided-panel .gd-head b{flex-basis:100%}#guided-panel .gd-count{margin-left:0}}
-@media (orientation:portrait),(max-width:700px){#guided-panel{top:auto;bottom:8px;width:calc(100vw - 24px);max-height:42vh;padding:10px 14px}#guided-panel .gd-text{margin:2px 0 6px}}
+@media (orientation:landscape) and (min-width:1000px){#guided-panel{top:128px;left:auto;right:78px;transform:none;width:min(340px,32vw);max-height:calc(100vh - 305px)}/* 9 Dec 06:00: was -250px; a long Hint reached the hand at 1180x820 - the body now scrolls instead, footer stays */#guided-panel .gd-head b{flex-basis:100%}#guided-panel .gd-count{margin-left:0}}
+/* A phone rotated mid-lesson needs a side dock too, not a wide banner over
+   the whole board. Keep the scaled tablet board in the remaining column. */
+@media (orientation:landscape) and (min-width:701px) and (max-width:999px){
+ #guided-panel{top:12px;left:auto;right:12px;transform:none;width:240px;max-height:calc(100dvh - 24px);padding:10px 12px;overscroll-behavior:contain}
+ #guided-panel .gd-quiet{min-height:44px}
+ html body.in-duel.in-guided.tablet-stage:not(.portrait-overview) #duel{
+  left:calc((100vw - 264px)/2)!important;
+  transform:translate(-50%,-50%) scale(var(--gd-compact-scale,var(--stage-scale)))!important
+ }
+}
+@media (orientation:portrait),(max-width:700px){
+ #guided-panel{top:auto;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100vw - 24px);max-height:min(42dvh,max(104px,calc(100dvh - 294px)));padding:10px 14px;overscroll-behavior:contain;overflow-wrap:anywhere}
+ #guided-panel .gd-text{margin:2px 0 6px}
+ #guided-panel .gd-quiet{min-height:44px}
+ html body.in-duel.in-guided #duel{
+  --gd-hand-h:clamp(64px,10dvh,106px);
+  inset:0 0 auto!important;width:100%!important;height:calc(100dvh - var(--gd-dock,0px))!important;
+  transform:translateZ(0)!important; /* scope fixed field HUD to the shortened stage */
+  --touch-size:44px!important
+ }
+ html body.in-duel.in-guided #duel #arena-scroll{
+  inset:clamp(76px,12.6dvh,150px) 10px calc(var(--gd-hand-h) + 92px)!important
+ }
+ html body.in-duel.in-guided #duel .arena-surface{min-height:0;gap:5px!important}
+ html body.in-duel.in-guided #duel .player-bar.opponent{top:8px!important}
+ html body.in-duel.in-guided #duel .player-bar.own{bottom:calc(var(--gd-hand-h) + 12px)!important}
+ html body.in-duel.in-guided #duel .hand{
+  bottom:6px!important;left:5%!important;right:5%!important;height:var(--gd-hand-h)!important;
+  overflow-x:auto;overflow-y:hidden
+ }
+ html body.in-duel.in-guided #duel .hand-card{
+  height:calc(var(--gd-hand-h) - 4px)!important;
+  width:calc((var(--gd-hand-h) - 4px)*.69)!important;
+  flex-basis:calc((var(--gd-hand-h) - 4px)*.69)!important
+ }
+ html body.in-duel.in-guided #duel .hand.hand-expanded{
+  height:min(166px,30dvh)!important;z-index:28
+ }
+ html body.in-duel.in-guided #duel .hand.hand-expanded .hand-card{
+  height:calc(min(166px,30dvh) - 12px)!important
+ }
+ html body.in-duel.in-guided #duel .field-cue{bottom:calc(var(--gd-hand-h) + 14px)!important}
+ html body.in-duel.in-guided #duel .opponent-hand{top:42px!important}
+ html body.in-duel.in-guided:not(.ddl-polish-enabled) #duel #phase-display{display:inline!important}
+}
+@media (orientation:portrait),(max-width:700px){#guided-panel .gd-foot button{flex:1 1 0}}
+/* 9 Dec 06:00: on a phone, while a choice is open, the head takes two lines (eyebrow + count, then the title on one line) so the question, Hint and answers get the room */
+@media (max-width:599px){#guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-head{flex-wrap:wrap;gap:2px 10px;margin-bottom:4px}#guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-count{order:1;margin-left:auto}#guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-head b{order:2;flex-basis:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media (orientation:portrait) and (min-width:600px){#guided-panel .gd-opts{flex-direction:row}#guided-panel .gd-opt{flex:1 1 0}}
 @media (prefers-reduced-motion:no-preference){#guided-panel[data-mode=cue]{animation:gd-in .25s ease-out}@keyframes gd-in{from{opacity:.85}to{opacity:1}}}
 /* Learn > Guided Duel: lesson cards */
 .lr-guided .gd-lessons{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
 .lr-guided .gd-lesson{text-align:left;display:flex;flex-direction:column;gap:2px;min-height:56px}
 .lr-guided .gd-lesson small{opacity:.8}
+/* 9 Dec 12:00 (Claude, dot RELAY-542 C1/C2/E): short cue title on phone decision screens; Back to question; folded feedback when the hint and the first answer cannot both fit */
+#guided-panel .gd-ts{display:none}
+#guided-panel .gd-backq{margin:-7px 0 -7px auto;position:relative;min-height:30px;height:30px;padding:2px 10px;font-size:13px;border-radius:999px;border-color:#8ac7ff;background:transparent;color:#cfe8ff}
+#guided-panel .gd-backq::after{content:"";position:absolute;inset:-7px -4px}/* 44px tap area */
+#guided-panel .gd-backq[hidden],#guided-panel .gd-count[hidden]{display:none}
+#guided-panel .gd-q:focus{outline:none}
+#guided-panel .gd-clamp{position:relative;cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-right:64px;min-height:44px;box-sizing:border-box}
+#guided-panel .gd-clamp::after{content:"More ▾";position:absolute;right:8px;bottom:6px;font-size:13px;font-weight:700;color:#cfe8ff}
+#guided-panel .gd-clamp:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:599px){
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-brand,#guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-tl{display:none}
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-ts{display:inline}
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-backq{order:1}
+ #guided-panel .gd-move-fb{display:none}
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-hint,#guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-wrong{margin:4px 0;padding:6px 10px}
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-clamp{padding-right:64px}
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-opts{margin:4px 0 6px}
+ #guided-panel:is([data-mode=cue],[data-mode=sending])>.ddl-learning-cues{margin:0 0 4px}
+ #guided-panel:is([data-mode=cue],[data-mode=sending])>.ddl-learning-cues p{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #guided-panel:is([data-mode=cue],[data-mode=sending])>.ddl-learning-cues .ddl-cue-icon,#guided-panel:is([data-mode=cue],[data-mode=sending])>.ddl-learning-cues .ddl-cue-label{margin-right:.3rem}
+}
+/* Short phones only: while a Hint or wrong-answer note is open, the one-line chain status steps aside so the note and the first answer fit together (it returns with the next view; the board still shows the chain) */
+@media (max-width:599px) and (max-height:740px){#guided-panel:has(.gd-hint,.gd-wrong)>.ddl-learning-cues,#guided-panel.gd-rail-rest>.ddl-learning-cues{display:none!important}}

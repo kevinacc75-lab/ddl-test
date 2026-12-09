@@ -58,7 +58,7 @@ export function authorNote(l){const by=rulesChecked(l);return by?`Authored by Ch
 export function textHTML(t,open=true){const c=CARDS[t?.code];if(!c?.text)return '';const i=c.text.indexOf(t.hl);const body=i<0?esc(c.text):esc(c.text.slice(0,i))+'<mark>'+esc(t.hl)+'</mark>'+esc(c.text.slice(i+t.hl.length));
  return `<details class="lr-text"${open?' open':''}><summary><b>${esc(c.name)}</b> · card text</summary><div class="lr-text-head"><a href="https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=${c.cid}&amp;ope=2&amp;request_locale=en" target="_blank" rel="noopener">official text</a></div><p>${body.replace(/\n/g,'<br>')}</p></details>`}
 /* 5 Dec (dot's LEAD job): Guided Duel lessons on the real field (learn/guided-duel.mjs); only lessons built and checked are listed */
-const GUIDED_LESSONS=[{id:'guided-01',n:1,title:'Follow the turn phases',goal:'Summon, attack, then Set a Quick-Play Spell',minutes:4},{id:'guided-02',n:2,title:'Use a Normal Summon to start your turn',goal:'Normal Summon Aluber, use its search, Set your answer',minutes:4}];
+const GUIDED_LESSONS=[{id:'guided-01',n:1,title:'Follow the turn phases',goal:'Summon, attack, then Set a Quick-Play Spell',minutes:4},{id:'guided-02',n:2,title:'Use a Normal Summon to start your turn',goal:'Normal Summon Aluber, use its search, Set your answer',minutes:4},{id:'guided-03',n:3,title:'Special Summons leave your Normal Summon free',goal:'Special Summon White Dragon and Ecclesia, then Normal Summon Aluber',minutes:4}];
 const guidedDone=id=>{try{return !!JSON.parse(localStorage.getItem('ddl-guided-progress-v1')||'{}')?.[id]?.done}catch{return false}};
 export function installLearn(root=document){
  if(root.getElementById('learn'))return null;

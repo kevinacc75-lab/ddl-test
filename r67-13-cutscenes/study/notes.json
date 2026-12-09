@@ -52,8 +52,8 @@
       "section": "rules",
       "src": [
         {
-          "t": "Konami FAQ",
-          "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=22127&ope=4&request_locale=ja"
+          "t": "Konami card text (English): Fallen of the White Dragon",
+          "u": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22127&request_locale=en"
         }
       ]
     },
@@ -100,8 +100,8 @@
       "section": "rules",
       "src": [
         {
-          "t": "Konami FAQ",
-          "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=22127&ope=4&request_locale=ja"
+          "t": "Konami OCG Q&A (Japanese)",
+          "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=14540&request_locale=ja"
         }
       ]
     },
@@ -172,8 +172,8 @@
       "section": "rules",
       "src": [
         {
-          "t": "Konami FAQ",
-          "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=22144&ope=4&request_locale=ja"
+          "t": "Konami card text (English): Ecclesia and the Dark Dragon",
+          "u": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22144&request_locale=en"
         }
       ]
     },
@@ -196,8 +196,8 @@
       "section": "rules",
       "src": [
         {
-          "t": "Konami FAQ",
-          "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=22144&ope=4&request_locale=ja"
+          "t": "Konami card text (English): Ecclesia and the Dark Dragon",
+          "u": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=22144&request_locale=en"
         }
       ]
     },
@@ -244,7 +244,7 @@
       "section": "rules",
       "src": [
         {
-          "t": "Konami FAQ",
+          "t": "Konami OCG Q&A (Japanese)",
           "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=22144&ope=4&request_locale=ja"
         }
       ]
@@ -268,7 +268,7 @@
       "section": "rules",
       "src": [
         {
-          "t": "Konami FAQ",
+          "t": "Konami OCG Q&A (Japanese)",
           "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=22144&ope=4&request_locale=ja"
         }
       ]
@@ -484,8 +484,8 @@
       "section": "siding",
       "src": [
         {
-          "t": "Konami FAQ",
-          "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=17815&ope=4&request_locale=ja"
+          "t": "Konami OCG Q&A (Japanese)",
+          "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23215&request_locale=ja"
         }
       ]
     },
@@ -1760,11 +1760,11 @@
           "u": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf"
         },
         {
-          "t": "Konami card database",
-          "u": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en"
+          "t": "Konami card text (English): Alba-Lenatus the Abyss Dragon",
+          "u": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17146&request_locale=en"
         },
         {
-          "t": "Konami Q&A (Japanese): materials for Alba-Lenatus’s alternate procedure",
+          "t": "Konami OCG Q&A (Japanese)",
           "u": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=17146&ope=4&request_locale=ja"
         }
       ],

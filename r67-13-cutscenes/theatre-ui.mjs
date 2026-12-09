@@ -77,7 +77,7 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
  document.addEventListener('click',e=>{if(e.isTrusted&&e.target.closest?.('#start,#new,#controls-new'))globalThis.__ddlTheatre=null},true);
  // Caption bar (only while a Theatre route is loaded)
  const bar=document.createElement('section');bar.id='theatre-bar';bar.hidden=true;bar.setAttribute('aria-live','polite');
- bar.innerHTML=`<div class="tb-head"><span class="tb-eyebrow">COMBO THEATRE</span><b class="tb-title"></b><span class="tb-opp" hidden></span><span class="tb-step"></span></div><p class="tb-text"></p><p class="tb-next"></p><div class="tb-why" hidden></div>
+ bar.innerHTML=`<div class="tb-head"><span class="tb-eyebrow">COMBO THEATRE</span><b class="tb-title"></b><span class="tb-opp" hidden></span><span class="tb-step"></span></div><p class="tb-text"></p><div class="tb-next"><span class="tb-copy"></span></div><div class="tb-why" hidden></div>
 <div class="tb-controls"><button type="button" data-th="back">⏮ Back</button><button type="button" class="tb-whybtn" data-th="why" aria-pressed="false" hidden>💡 Why?</button><button type="button" class="tb-main" data-th="main">▶</button><button type="button" data-th="replay">↺ Replay</button><button type="button" class="tb-pace" data-th="pace"></button><button type="button" data-th="exit">✕ Exit</button></div>`;
  document.body.append(bar);
  let last=null,lastX=null,whyOn=false,WHY=null,busy=false,busyTimer=0;
@@ -101,7 +101,7 @@ export function installTheatre({preferences,applyPreferences=()=>{},rewind=()=>{
   if(!t){if(last||saved){bar.hidden=true;last=null;document.body.classList.remove('in-theatre','in-guided');restore()}return}
   last={theatre:t,paused:!!x.paused};if(t.guided){bar.hidden=true;document.body.classList.add('in-theatre','in-guided');return}/* 5 Dec: a Guided lesson has its own panel */let v=theatreView(t,!!x.paused);if(v.mode==='start'&&SETUP[t.id])v={...v,text:'Before you start: '+SETUP[t.id]};/* 4 Dec: dot's setup line */if(busy&&(v.mode==='done'||v.mode==='end'))v={...v,mode:'finishing',next:null,label:'… Finishing step '+v.step};bar.hidden=false;document.body.classList.add('in-theatre');
   bar.dataset.mode=v.mode;bar.querySelector('.tb-title').textContent=t.title;oppLp();bar.querySelector('.tb-step').textContent=v.step?`Step ${v.step} of ${v.of}`+(v.mode==='done'||v.mode==='end'?' ✓':''):'Ready';
-  bar.querySelector('.tb-text').textContent=v.text;const nx=bar.querySelector('.tb-next');nx.hidden=!v.next;nx.textContent=v.next?'Next: '+v.next:'';
+  bar.querySelector('.tb-text').textContent=v.text;const nx=bar.querySelector('.tb-next');nx.hidden=!v.next;nx.querySelector('.tb-copy').textContent=v.next?'Next: '+v.next:'';
   bar.querySelector('.tb-main').textContent=v.label;const pb=bar.querySelector('.tb-pace');pb.textContent=pace==='brisk'?'🐢 Slower':'⚡ Faster';pb.title=pace==='brisk'?'Play steps at the slower Learning pace, with route arrows':'Play steps at the brisk pace';bar.querySelector('[data-th=back]').disabled=t.at===0;
   const notes=WHY?.[t.id],w=notes&&v.step>0?notes[v.step-1]:null,wb=bar.querySelector('.tb-whybtn'),wd=bar.querySelector('.tb-why');
   wb.hidden=!notes;wb.setAttribute('aria-pressed',String(whyOn));wd.hidden=!(whyOn&&w);

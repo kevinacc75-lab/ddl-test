@@ -30,12 +30,16 @@
   "restartHeading": "Restart this lesson?",
   "restartBody": "You’ll go back to the start of this lesson.",
   "nextUnavailable": "The next Guided Duel isn’t available yet.",
-  "back": "Back to the Dojo"
+  "back": "Back to the Dojo",
+  "backToQuestion": "Back to question",
+  "readFullHint": "Read full hint",
+  "readFullFeedback": "Read full feedback"
  },
  "lessons": {
   "guided-01": {
    "lesson": 1,
    "title": "Follow the turn phases",
+   "shortTitle": "Follow the turn phases",
    "intro": "You’re going second. Watch your opponent set a card, then take your turn. You’ll summon, attack and set a Spell for later.",
    "goal": "Play through Main Phase 1, the Battle Phase and Main Phase 2.",
    "setup": "Your opponent has one face-down card and no monsters. You have Aluber and a Quick-Play Spell in hand.",
@@ -59,7 +63,7 @@
      "prompt": "Main Phase 1: Put Aluber on the field face-up.",
      "hint": "Choose Normal Summon, not Set monster.",
      "wrong": "Setting Aluber puts it face-down. That won’t trigger its search.",
-     "right": "Aluber is face-up. Its optional search is next.",
+     "right": "Summoning Aluber face-up gives you the choice to search.",
      "show": "Normal Summon Aluber."
     },
     {
@@ -70,10 +74,10 @@
       "No",
       "Yes"
      ],
-     "prompt": "Aluber can search. For this drill, can you leave that effect unused?",
+     "prompt": "For this drill, use Aluber's search now?",
      "hint": "Choose No. You already have a monster that can attack.",
      "wrong": "Yes is legal. In this drill, skip the search so you can practise moving to Battle.",
-     "right": "You left the search unused for this drill. In a real duel, you can choose to search.",
+     "right": "Skipping the search keeps this drill focused on attacking.",
      "show": "Choose No."
     },
     {
@@ -87,7 +91,7 @@
      "prompt": "You’ve summoned Aluber. Where can you go to attack?",
      "hint": "Look for Enter Battle Phase.",
      "wrong": "Ending your turn skips your chance to attack.",
-     "right": "You’re in the Battle Phase.",
+     "right": "You enter the Battle Phase because that’s where you can attack.",
      "show": "Enter the Battle Phase."
     },
     {
@@ -101,7 +105,7 @@
      "prompt": "Your opponent has no monsters. Attack with Aluber.",
      "hint": "Choose Attack for Aluber. The face-down card isn’t in a Monster Zone.",
      "wrong": "Going to Main Phase 2 would mean no attack this turn.",
-     "right": "Aluber’s direct attack dealt 1,800 damage.",
+     "right": "With no opposing monsters, Aluber attacked directly for 1,800 damage.",
      "show": "Use Aluber to attack directly."
     },
     {
@@ -115,7 +119,7 @@
      "prompt": "Aluber has attacked. Which phase lets you prepare for the next turn?",
      "hint": "Choose Enter Main Phase 2.",
      "wrong": "Ending your turn now skips your chance to Set the Spell.",
-     "right": "You’re in Main Phase 2. Set the Spell before ending your turn.",
+     "right": "Main Phase 2 lets you Set your Spell after attacking.",
      "show": "Enter Main Phase 2."
     },
     {
@@ -129,7 +133,7 @@
      "prompt": "Set The Fallen & The Virtuous for a later turn.",
      "hint": "Choose Set, not Activate.",
      "wrong": "Ending now leaves the Spell in your hand. You can’t use it from there on their turn.",
-     "right": "It’s Set. You can use it on a later turn when you meet its conditions.",
+     "right": "You Set the Spell now so it’s ready for a later turn.",
      "show": "Set The Fallen & The Virtuous."
     }
    ],
@@ -142,6 +146,7 @@
   "guided-02": {
    "lesson": 2,
    "title": "Use a Normal Summon to start your turn",
+   "shortTitle": "Start with Aluber",
    "intro": "You have Aluber and a Quick-Play Spell. Turn your Normal Summon into a search, then prepare for their turn.",
    "goal": "Normal Summon Aluber, use its separate search, and Set your answer for later.",
    "setup": null,
@@ -169,7 +174,7 @@
      "wrongBy": {
       "Set monster · Aluber the Jester of Despia": "That hides your starter and does not start its summon effect."
      },
-     "right": null,
+     "right": "Aluber is face-up, so the game can offer its search.",
      "show": "Choose Normal Summon: Aluber the Jester of Despia."
     },
     {
@@ -180,14 +185,14 @@
       "Yes",
       "No"
      ],
-     "prompt": "Use Aluber’s effect after the summon, then pick your next card for your next play.",
+     "prompt": "Use Aluber’s search now?",
      "hint": "The search is separate from the summon; choose Yes to use it.",
      "wrong": "Skipping the effect gives up the search you need for this play.",
      "wrongBy": {
       "No": "Skipping the effect gives up the search you need for this play."
      },
-     "right": null,
-     "show": "Use Aluber’s effect after the summon, then pick your next card for your next play."
+     "right": "You chose to search. The lesson picks Branded Fusion for you.",
+     "show": "Choose Yes. The lesson will add Branded Fusion to your hand."
     },
     {
      "at": 10,
@@ -203,10 +208,97 @@
      "wrongBy": {
       "End turn": "Passing now leaves the Quick-Play in hand, where it cannot answer their play."
      },
-     "right": null,
+     "right": "Your Spell is Set for their turn instead of sitting in your hand.",
      "show": "Choose Set: The Fallen & The Virtuous."
     }
    ]
+  },
+  "guided-03": {
+   "lesson": 3,
+   "title": "Special Summons leave your Normal Summon free",
+   "shortTitle": "Save your Normal Summon",
+   "intro": "You have White Dragon and Aluber. Get two monsters onto the field before you use your Normal Summon.",
+   "goal": "Special Summon White Dragon and Ecclesia, then use your Normal Summon on Aluber.",
+   "setup": "You’re going first with Fallen of the White Dragon and Aluber in hand.",
+   "choices": [
+    {
+     "at": 0,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Activate · Fallen of the White Dragon",
+     "options": [
+      "Activate · Fallen of the White Dragon",
+      "Normal Summon · Fallen of the White Dragon"
+     ],
+     "prompt": "How can you get White Dragon onto the field and save your Normal Summon?",
+     "hint": "Choose Activate on White Dragon in your hand.",
+     "wrong": "That spends your Normal Summon before you can use it on Aluber.",
+     "wrongBy": {
+      "Normal Summon · Fallen of the White Dragon": "That spends your Normal Summon before you can use it on Aluber."
+     },
+     "right": "White Dragon’s hand effect Special Summons it without spending your Normal Summon.",
+     "show": "Choose Activate. The lesson sends Titaniklad from your Extra Deck."
+    },
+    {
+     "at": 6,
+     "kind": "SELECT_EFFECTYN",
+     "answer": "Yes",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "prompt": "Use White Dragon’s effect to bring out Ecclesia?",
+     "hint": "Choose Yes to get another monster without using your Normal Summon.",
+     "wrong": "Skipping the effect leaves Ecclesia in the Deck in this drill.",
+     "wrongBy": {
+      "No": "Skipping the effect leaves Ecclesia in the Deck in this drill."
+     },
+     "right": "Ecclesia is Special Summoned too, so your Normal Summon is still free.",
+     "show": "Choose Yes. The lesson brings out Incredible Ecclesia for you."
+    },
+    {
+     "at": 14,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Normal Summon · Aluber the Jester of Despia",
+     "options": [
+      "Normal Summon · Aluber the Jester of Despia",
+      "Set monster · Aluber the Jester of Despia"
+     ],
+     "prompt": "Use the Normal Summon you saved to put Aluber face-up.",
+     "hint": "Choose Normal Summon for Aluber, not Set monster.",
+     "wrong": "Setting Aluber puts it face-down and does not start its search.",
+     "wrongBy": {
+      "Set monster · Aluber the Jester of Despia": "Setting Aluber puts it face-down and does not start its search."
+     },
+     "right": "Now Aluber is face-up and can offer its search.",
+     "show": "Choose Normal Summon for Aluber."
+    },
+    {
+     "at": 18,
+     "kind": "SELECT_EFFECTYN",
+     "answer": "Yes",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "prompt": "Use Aluber’s search now?",
+     "hint": "The summon is done. Choose Yes to use the separate search.",
+     "wrong": "Skipping the search leaves Branded Fusion in the Deck.",
+     "wrongBy": {
+      "No": "Skipping the search leaves Branded Fusion in the Deck."
+     },
+     "right": "Using the search adds Branded Fusion to your hand for a later play.",
+     "show": "Choose Yes. The lesson picks Branded Fusion for you."
+    }
+   ],
+   "recap": [
+    "White Dragon’s hand effect brought it out without using your Normal Summon.",
+    "White Dragon used a separate effect to bring out Ecclesia.",
+    "Your saved Normal Summon put Aluber on the field, and its search added Branded Fusion."
+   ],
+   "recapSummary": "You have White Dragon, Ecclesia and Aluber on the field, with Branded Fusion in hand.",
+   "readyWhen": "You can say which two monsters were Special Summoned and which one used your Normal Summon.",
+   "nextTeaser": "Next: Make your first Branded Fusion.",
+   "next": "guided-04"
   }
  }
 }
