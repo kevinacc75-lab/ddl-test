@@ -14,7 +14,7 @@
 .mr-plans .small{font-size:12.5px}
 .mr-warn{color:#ffb0a0;font-weight:700}
 .mr-go{min-height:54px;font-size:18px;font-weight:800;border-radius:14px}
-#mr-bar{position:fixed;z-index:120;top:10px;left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 150px));box-sizing:border-box;padding:8px 14px;border-radius:14px;border:1.5px solid #d4b976;background:rgba(9,15,36,.93);color:#eef2ff;box-shadow:0 8px 28px #0009}
+#mr-bar{position:fixed;z-index:120;top:10px;left:0;right:0;margin-inline:auto;transform:none;width:min(620px,calc(100vw - 150px));box-sizing:border-box;padding:8px 14px;border-radius:14px;border:1.5px solid #d4b976;background:rgba(9,15,36,.93);color:#eef2ff;box-shadow:0 8px 28px #0009}
 .mr-head{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
 .mr-eyebrow{font:800 11px/1 Cinzel,Georgia,serif;letter-spacing:1px;color:#F2D48A}
 .mr-score{font-size:15px}
@@ -39,6 +39,59 @@ body.in-matchup #quick-pace,body.in-matchup .field-cue,body.in-matchup #spectato
 .mr-moments button{align-self:flex-start;max-width:100%;min-height:44px;padding:6px 14px;border-radius:12px;font-size:14.5px;font-weight:700;text-align:left;white-space:normal}
 
 /* 5 Dec: covers game 1's board while game 2 is being set up (Seto RELAY-508 #1) */
-#mr-cover{position:fixed;inset:0;z-index:110;display:grid;place-items:center;background:rgba(6,10,26,.97);color:#f3e6bf;font:600 1.25rem/1.3 inherit;letter-spacing:.02em}#mr-cover[hidden]{display:none}
+#mr-cover{position:fixed;inset:0;z-index:110;display:grid;place-items:center;background:rgba(6,10,26,.97);color:#f3e6bf;font:600 1.25rem/1.3 inherit;letter-spacing:.02em}#mr-cover[hidden]{display:none}#mr-cover{align-content:center;gap:10px;padding:0 24px;text-align:center}#mr-cover small{font-size:1rem;font-weight:500;letter-spacing:0;color:#c9d3ee}
 /* 5 Dec 00:40: build name on the TEST badge only where the top bar has room (Help names it everywhere) */
 .test-badge .badge-build{letter-spacing:0}@media (max-width:1400px){.test-badge .badge-build{display:none}}
+/* 10 Dec 19:00 (Claude, found while fixing dot RELAY-571 row 1): on an upright phone the score bar lay over the learner's whole hand. The hand, LP strip and board now sit above it.
+   Pause / One action were under the bar and could not be tapped; Pause stays in Duel controls. */
+@media (max-width:600px) and (orientation:portrait){
+ #mr-bar:not([hidden]){height:168px;display:flex;flex-direction:column;overflow:hidden}
+ #mr-bar .mr-line{flex:1 1 auto;min-height:0;overflow:auto;margin:2px 0}#mr-bar .mr-head,#mr-bar .mr-ctl{flex:none}
+ body.in-duel.in-matchup:not(#_):not(#_):not(#_) #my-hand{bottom:184px!important;height:88px!important}
+ body.in-duel.in-matchup:not(#_):not(#_):not(#_) .player-bar.own{bottom:274px!important}
+ body.in-duel.in-matchup:not(#_):not(#_):not(#_) #skip-fx{bottom:274px!important}
+ body.in-duel.in-matchup:not(#_):not(#_):not(#_) #arena-scroll{bottom:322px!important}
+ body.in-duel.in-matchup:not(#_):not(#_):not(#_) .field-cue{display:none!important}
+ body.in-duel.in-matchup:not(#_):not(#_):not(#_) #duel-quickbar{display:none!important}
+}
+
+/* 10 Dec 23:15 (Claude): on a phone held sideways the score bar lay over the opponent's whole board. It is a column on the right now, like the Theatre bar, with the stage beside it (--side-scale, app-shell.mjs). */
+@media (orientation:landscape) and (max-height:599px),(orientation:landscape) and (max-width:999px){
+ #mr-bar:not([hidden]){display:flex;flex-direction:column;top:8px;bottom:8px;left:auto;right:max(8px,env(safe-area-inset-right));width:244px;padding:10px 12px;background:#090f24;overflow:hidden}
+ #mr-bar .mr-head,#mr-bar .mr-ctl{flex:none}
+ #mr-bar .mr-game{margin-left:0}
+ #mr-bar .mr-line{flex:1 1 auto;min-height:0;overflow:auto}
+ #mr-bar .mr-ctl{justify-content:stretch}
+ #mr-bar .mr-ctl button{flex:1 1 0;min-height:44px;padding:0 4px;white-space:nowrap}
+ html body.in-duel.in-matchup:not(.in-theatre).tablet-stage:not(.portrait-overview):not(#_) #duel{left:calc((100vw - 260px)/2)!important;transform:translate(-50%,-50%) scale(var(--side-scale,var(--stage-scale)))!important}
+ body.in-duel.in-matchup:not(.in-theatre):not(#_):not(#_) #event-stage{right:260px!important}
+ body.in-duel.in-matchup:not(.in-theatre):not(#_):not(#_) #event-stage .event-copy{min-width:0!important;max-width:100%!important}
+ body.in-duel.in-matchup:not(.in-theatre):not(#_):not(#_) #event-stage #event-title{font-size:20px!important;overflow-wrap:anywhere}
+}
+
+/* 11 Dec 01:00 (Claude): on a tablet the score bar lay over the opponent's LP strip and open hand. It has its own space now, like the Theatre bar.
+   Landscape: one slim row along the top. The stage moves down into the empty band below it, and only shrinks (--strip-scale, app-shell.mjs) where there is no such band. */
+@media (orientation:landscape) and (min-width:1000px) and (min-height:600px){
+ #mr-bar:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 16px;top:8px;left:8px;right:136px;margin:0;width:auto;height:56px;padding:4px 8px 4px 14px;background:#090f24}
+ #mr-bar .mr-head{flex-direction:column;flex-wrap:nowrap;gap:3px;align-items:flex-start;max-width:34vw}
+ #mr-bar .mr-eyebrow{display:none}
+ #mr-bar .mr-score,#mr-bar .mr-game{margin:0;max-width:100%;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mr-bar .mr-line{margin:0;max-height:46px;overflow:auto;font-size:15px;line-height:1.3;border-left:1px solid #d4b97655;padding-left:16px}
+ #mr-bar .mr-ctl button{min-height:44px;white-space:nowrap}
+ html body.in-duel.in-matchup:not(.in-theatre).tablet-stage:not(.portrait-overview):not(#_) #duel{top:calc(50% + 36px)!important;transform:translate(-50%,-50%) scale(var(--strip-scale,var(--stage-scale)))!important}
+ body.in-duel.in-matchup:not(.in-theatre):not(#_):not(#_) #event-stage{top:68px!important;height:auto!important}
+ body.in-duel.in-matchup:not(.in-theatre):not(#_):not(#_) #binder-duel{top:16px!important;right:74px!important} /* beside the gear: under it, Cards lay on the opponent's LP */
+}
+/* Upright: the bar takes the top, and the opponent's LP strip and hand share the row under it. The board keeps its full size. */
+@media (min-width:601px) and (orientation:portrait){
+ #mr-bar:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;top:8px;left:8px;right:74px;margin:0;width:auto;height:84px;padding:5px 8px 5px 14px;background:#090f24}
+ #mr-bar .mr-head{grid-column:1/-1;flex-wrap:nowrap;gap:0 12px}
+ #mr-bar .mr-eyebrow{display:none}
+ #mr-bar .mr-score{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mr-bar .mr-game{flex:none}
+ #mr-bar .mr-line{margin:0;max-height:42px;overflow:auto;font-size:15px;line-height:1.35}
+ #mr-bar .mr-ctl button{min-height:44px;white-space:nowrap}
+ body.in-duel.in-matchup:not(.in-theatre):not(#_):not(#_):not(#_) .player-bar.opponent{top:102px!important}
+ body.in-duel.in-matchup:not(.in-theatre):not(#_):not(#_):not(#_) #opp-hand{top:96px!important;left:346px!important;right:100px!important;width:auto!important;height:92px!important;transform:none!important}
+ body.in-duel.in-matchup:not(.in-theatre):not(#_):not(#_) #event-stage{top:98px!important;height:auto!important}
+}

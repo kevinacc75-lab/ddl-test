@@ -8,7 +8,7 @@
 .th-route span{font-size:13.5px;color:var(--muted,#9fb0d0)}
 .th-route .th-note{font-size:12.5px;font-style:italic;color:#c9b98a}
 .th-route:hover,.th-route:focus-visible{border-color:#F2D48A;outline:none}
-#theatre-bar{position:fixed;z-index:120;top:10px;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 150px));box-sizing:border-box;padding:12px 16px 12px;border-radius:14px;border:1.5px solid #d4b976;background:rgba(9,15,36,.95);color:#eef2ff;box-shadow:0 8px 28px #0009}
+#theatre-bar{position:fixed;z-index:120;top:10px;left:0;right:0;margin-inline:auto;transform:none;width:min(760px,calc(100vw - 150px));box-sizing:border-box;padding:12px 16px 12px;border-radius:14px;border:1.5px solid #d4b976;background:rgba(9,15,36,.95);color:#eef2ff;box-shadow:0 8px 28px #0009}
 #theatre-bar[hidden]{display:none}
 .tb-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .tb-eyebrow{font:800 11px/1 Cinzel,Georgia,serif;letter-spacing:1px;color:#F2D48A}
@@ -48,3 +48,105 @@ body.in-theatre #quick-pace,body.in-theatre #duel-quickbar,body.in-theatre .fiel
 #theatre-bar .tb-opp[hidden]{display:none!important}
 @media (max-width:900px) and (orientation:portrait){#theatre-bar .tb-opp{display:inline-block;margin-left:auto}#theatre-bar .tb-opp+.tb-step{margin-left:8px}}
 body.in-theatre #notice:not(.error){display:none!important}
+
+/* 10 Dec (Claude, dot RELAY-559): the bar is centred with left/right 0 + auto margins, not a transform, so the
+   global Reduce-motion rule (style.css: transform:none) can no longer push it half off screen and hide Exit. */
+/* 10 Dec (Claude, Theatre B-F1): on phones the bar sat at the bottom at 240 px wide (the portrait width rule beat the
+   phone rule) and covered most of the learner's own field and hand. On phones it now runs full width over the
+   opponent's half, like on tablets (the opponent never acts in a Theatre route; the bar shows opponent LP). */
+@media (max-width:600px){#theatre-bar{width:calc(100vw - 16px);top:6px;bottom:auto;padding:8px 10px}#theatre-bar .tb-controls{gap:6px}#theatre-bar .tb-why{max-height:22vh}}
+
+/* 10 Dec 04:00 (Claude, dot RELAY-562 rows 3 and 4): phones only. The bar never reaches the phase line (--tb-max is measured in
+   theatre-ui.mjs); the caption, Next and Why? scroll inside it and the buttons stay put. One steady line shows the Chain as it plays. */
+.tb-live{display:none}
+@media (max-width:600px){
+ #theatre-bar:not([hidden]){display:flex;flex-direction:column;max-height:var(--tb-max,280px)}
+ #theatre-bar .tb-eyebrow{display:none}
+ #theatre-bar .tb-head,#theatre-bar .tb-controls{flex:none}
+ #theatre-bar .tb-scroll{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #theatre-bar .tb-why{max-height:none;margin-bottom:0}
+ #theatre-bar.why-open .tb-next{display:none} /* the open note gets the room; Next comes back when it closes */
+}
+@media (max-width:600px) and (orientation:portrait){
+ #theatre-bar .tb-live{display:block;flex:none;min-height:24px;margin-top:4px}
+ #theatre-bar .tb-live>.ddl-learning-cues{display:block;margin:0;font-size:.8rem}
+ #theatre-bar .tb-live p{padding:.1rem .35rem;white-space:nowrap}
+ #theatre-bar .tb-live .ddl-cue-detail{overflow:hidden;text-overflow:ellipsis}
+ #theatre-bar .tb-live>.ddl-learning-cues:has(>p:first-child:not([hidden]))>p:nth-child(2){display:none}
+ #theatre-bar.why-open .tb-live{display:none}
+}
+
+/* 10 Dec 04:15 (Claude): hover/focus must not widen the main button in portrait (150 px beat the 120 px rule), or on narrow phones
+   (360 px) it wrapped to the next row under the pointer, flickered and lost the tap. */
+@media (max-width:900px) and (orientation:portrait){#theatre-bar .tb-controls .tb-main:is(:hover,:focus){min-width:120px}}
+
+/* 10 Dec (dot RELAY-566): phones preview the next step in one short line; the full words come at the step itself. */
+#theatre-bar .tb-short{display:none}
+@media (max-width:600px){#theatre-bar .tb-next.has-short .tb-copy{display:none}#theatre-bar .tb-next.has-short .tb-short{display:inline}}
+
+/* 10 Dec 19:00 (Claude, dot RELAY-571 row 1): the bar has its own space and never covers a card zone. The board starts below it, and its height never passes the
+   board's measured top edge (--tb-max, theatre-ui.mjs): the caption, Next and Why? scroll inside it, the title and the buttons stay put. */
+@media (min-height:600px){
+ #theatre-bar:not([hidden]){display:flex;flex-direction:column;max-height:var(--tb-max,178px)}
+ #theatre-bar .tb-head,#theatre-bar .tb-controls{flex:none}
+ #theatre-bar .tb-scroll{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #theatre-bar .tb-why{max-height:none;margin:2px 0 0}
+ #theatre-bar.why-open .tb-next{display:none} /* the open note gets the room */
+ #theatre-bar .tb-scroll.tb-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),#0005);mask-image:linear-gradient(#000 calc(100% - 18px),#0005)} /* more words below */
+}
+/* Landscape tablet: the stage is scaled, so the offset is worked out in real pixels. Without a bar the board is unchanged. */
+@media (orientation:landscape) and (min-width:1000px) and (min-height:600px){
+ #theatre-bar{padding:9px 16px 10px}
+ #theatre-bar .tb-text{margin:6px 0 2px;line-height:1.35}
+ html body.in-duel.in-theatre:not(.in-guided).tablet-stage:not(.portrait-overview):not(#_) #duel #arena-scroll{top:max(115px,calc((178px - 50vh) / var(--stage-scale) + 500px))!important}
+}
+/* Phone held upright: a fixed-height bar, then the whole board, own LP strip and a smaller hand (same sizes as a Guided lesson). The old "Why this choice?" button
+   under the hand is gone: the bar has Why?. The bar's first line shows the title and the opponent's LP before step 1, then their LP and the step. */
+@media (max-width:600px) and (orientation:portrait) and (min-height:600px){
+ #theatre-bar:not([hidden]){--tb-h:clamp(226px,30dvh,252px);height:var(--tb-h);max-height:var(--tb-h)}
+ #theatre-bar .tb-head{flex-wrap:nowrap;align-items:center;min-height:24px}
+ #theatre-bar .tb-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #theatre-bar:not([data-mode=start]) .tb-title{display:none}
+ #theatre-bar[data-mode=start] .tb-opp{flex:none;margin-left:auto!important} /* 10 Dec 22:30 (dot RELAY-577 row 1): the bar covers the opponent's LP strip, so Ready shows their LP too; "Ready" itself steps aside */
+ #theatre-bar[data-mode=start] .tb-step{display:none}
+ #theatre-bar .tb-opp{margin-left:0!important}
+ #theatre-bar .tb-step{margin-left:auto!important;white-space:nowrap}
+ #theatre-bar .tb-text{font-size:15px;line-height:1.35}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_):not(#_) #arena-scroll{top:calc(clamp(226px,30dvh,252px) - 8px)!important;bottom:150px!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_):not(#_) #my-hand{bottom:6px!important;height:92px!important;padding:4px 8px!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_):not(#_) #my-hand .hand-card{flex:0 0 57px!important;width:57px!important;min-width:57px!important;max-width:57px!important;height:83px!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_):not(#_) .player-bar.own{bottom:102px!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_):not(#_) .field-cue{display:none!important}
+}
+
+/* 10 Dec 22:00 (Claude): a phone held sideways (and any short or narrow landscape window). The bar is a column on the right, like the lesson panel, and the whole
+   stage sits left of it (--th-compact-scale, theatre-ui.mjs), so it covers no zone, hand or LP. Words scroll; the six buttons stay put in pairs. */
+@media (orientation:landscape) and (max-height:599px),(orientation:landscape) and (max-width:999px){
+ #theatre-bar:not([hidden]){display:flex;flex-direction:column;top:8px;bottom:8px;left:auto;right:max(8px,env(safe-area-inset-right));width:244px;height:auto;max-height:none;padding:8px 10px;background:#090f24}
+ #theatre-bar .tb-head,#theatre-bar .tb-controls{flex:none}
+ #theatre-bar .tb-head{flex-wrap:nowrap;align-items:center;min-height:22px}
+ #theatre-bar .tb-eyebrow,#theatre-bar .tb-live,#theatre-bar:not([data-mode=start]) .tb-title{display:none}
+ #theatre-bar[data-mode=start] .tb-step{display:none}
+ #theatre-bar .tb-title{font-size:14px;line-height:1.25}
+ #theatre-bar .tb-step{margin-left:0}
+ #theatre-bar .tb-scroll{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #theatre-bar .tb-text{margin:4px 0 4px;font-size:15px;line-height:1.35}
+ #theatre-bar .tb-next{margin:0 0 2px;font-size:13px}
+ #theatre-bar .tb-next.has-short .tb-copy{display:none}
+ #theatre-bar .tb-next.has-short .tb-short{display:inline}
+ #theatre-bar .tb-why{max-height:none;margin:2px 0 0}
+ #theatre-bar.why-open .tb-next{display:none}
+ #theatre-bar .tb-controls{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:5px}
+ #theatre-bar .tb-controls button{grid-column:span 2}
+ #theatre-bar .tb-controls [data-th=exit]{order:1}
+ #theatre-bar .tb-controls :is([data-th=replay],[data-th=pace]){grid-column:span 3;order:2}
+ #theatre-bar .tb-controls button,#theatre-bar .tb-controls .tb-main,#theatre-bar .tb-controls .tb-main:is(:hover,:focus){min-width:0;min-height:44px;padding:0 3px;font-size:13.5px;white-space:nowrap}
+ #theatre-bar .tb-controls .tb-main{grid-column:1/-1;order:-1}
+ html body.in-duel.in-theatre:not(.in-guided).tablet-stage:not(.portrait-overview):not(#_) #duel{left:calc((100vw - 260px)/2)!important;transform:translate(-50%,-50%) scale(var(--th-compact-scale,var(--stage-scale)))!important}
+ #theatre-bar .tb-scroll .ddl-learning-cues p{display:block;font-size:12.5px;overflow-wrap:break-word}
+ #theatre-bar .tb-scroll .ddl-cue-label{margin-right:.3rem}
+ /* card scenes and banners stay left of the bar */
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage{right:260px!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage .event-copy{min-width:0!important;max-width:100%!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage #event-title{font-size:20px!important;overflow-wrap:anywhere}
+}

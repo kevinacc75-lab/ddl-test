@@ -2,7 +2,7 @@ import {Determinizations} from './ai/determinize.mjs';
 import {searchInfoSet,MACROS} from './ai/info-set.mjs';
 import {poolFor,duelIdentity,POOL_SIZE} from './ai/world-pool.mjs';
 import {safeView} from './ai/knowledge.mjs';
-import {armReplayToken} from './ai/battle-retarget.mjs';/* r67.7 */
+import {armReplayToken,replayGuard} from './ai/battle-retarget.mjs';/* r67.7; r67.13 replayGuard */
 import {encodeResponse,remapResponse} from './ai/semantic.mjs';
 import {guardSelect, harmfulOwn, hashPublicState} from './ai/guard.mjs';
 import {seedHash,randomStream} from './random.mjs';
@@ -165,6 +165,7 @@ export class OptimalPilot extends ProceduralPilot{
   if(bookTag){if(bookTag.kind!=='hold'||JSON.stringify(plan.response)!==JSON.stringify(r))plan={...buildPlan(d,r,{rule:bookTag.rule,reason:bookTag.reason,kind:plan.kind}),alternatives:plan.alternatives,battle:plan.battle};plan={...plan,response:r,book:bookTag,bookAlt}}
   {const bt=endToBattle(d,seat,plan.response)||v4EndToBattle(d,seat,plan.response)/* r45 v4: from turn 2 */;if(bt){plan={...buildPlan(d,bt,{rule:'Attack before ending the turn',reason:'The visible-board planner has a damaging attack line; enter the Battle Phase instead of ending the turn.',kind:'phase'}),alternatives:plan.alternatives,battle:plan.battle,book:plan.book,bookAlt:plan.bookAlt};if(log)this.midgameStats.bpInsteadOfEnd++}}/* r36 Arm B */
   if(rmIntent&&JSON.stringify(plan.response)===JSON.stringify(rmIntent.activation))plan={...plan,removalIntent:rmIntent};
+  {const g=replayGuard(this,d,seat,m,plan.response);if(g){plan={...buildPlan(d,g.response,{rule:g.rule,reason:g.reason,kind:plan.kind}),alternatives:plan.alternatives,battle:plan.battle};if(log)this.block(d,g.rule)}}/* r67.13 (FINDING seed 518518): no attacking into a wall after a battle replay */
   armReplayToken(this,d,seat,m,plan.response);/* r67.7 BR-MID-BATTLE-01 v2: arm only on our own Yes to a proven replay question */
   return plan;
  }

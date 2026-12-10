@@ -175,7 +175,7 @@ const SHEET=`
 @keyframes bossClipTag{from{opacity:0;transform:translateY(8px)}}
 @keyframes bossClipName{from{opacity:0;letter-spacing:.4em;transform:translateY(10px)}}
 @keyframes bossClipRule{from{transform:scaleX(0)}}
-@media (orientation:landscape) and (max-height:520px){.boss-clip{flex-direction:row;padding:12px 64px}.boss-clip-frame{width:calc(100dvh - 24px)}.boss-clip-caption{max-width:36vw}}
+@media (orientation:landscape) and (max-height:520px){.boss-clip{flex-direction:row;padding:12px max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left))}.boss-clip-frame{width:min(calc(100dvh - 24px),50vw)}.boss-clip-caption{flex:0 1 auto;min-width:0;max-width:44vw}.boss-clip-name{font-size:clamp(20px,3.7vw,34px);max-width:100%;overflow-wrap:break-word}.boss-clip-rule{width:100%}}
 `;
 const CSS={
  skip:"position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-width:96px;min-height:48px;padding:0 18px;border:2px solid rgba(255,214,120,.9);border-radius:24px;background:rgba(0,0,0,.55);color:#ffe7a8;font:800 16px/1 'Duel UI',Inter,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer",

@@ -70,7 +70,7 @@ test('(R67.8-6) N6 the formerly preferred target removed: a current legal pick f
 test('(R67.8-7) K1 response equality: across 11001, every Branded attack target except i248 gets the SAME response with or without the adapter',async()=>{
  const {loadBuild,db:cdb,scripts}=await import('./lib/engine-scenario.mjs');const {createOptimalPilots}=await import('../dist/optimal-pilot.mjs');const {safeView}=await import('../dist/ai/knowledge.mjs');
  const build=await loadBuild(true),{Duel}=build;const rp=JSON.parse(fs.readFileSync('tests/fixtures/r677-replay-11001.json'));const d=new Duel(build.live.core,cdb,scripts);q(()=>d.start(rp.decks,{seed:rp.seed,first:rp.first}));
- const seat=rp.decks.findIndex(x=>x.id==='branded');const A=createOptimalPilots({seed:rp.seed,searchEnabled:false})[seat],B=createOptimalPilots({seed:rp.seed,searchEnabled:false})[seat];Object.defineProperty(B,'replayToken',{get:()=>null,set:()=>{}});
+ const seat=rp.decks.findIndex(x=>x.id==='branded');const A=createOptimalPilots({seed:rp.seed,searchEnabled:false})[seat],B=createOptimalPilots({seed:rp.seed,searchEnabled:false})[seat];Object.defineProperty(B,'replayToken',{get:()=>null,set:()=>{}});B.replayGuardOff=true;/* r67.13-adapted: the adapter-off baseline is also the pre-replay-guard baseline */
  const diff=[],t7=[];q(()=>{for(let i=0;i<rp.responses.length&&d.prompt&&!d.finished;i++){const m=d.prompt;if(m.seat===seat){const ra=A.base(safeView(d,seat)),rb=B.base(safeView(d,seat));
   if(m.type===build.M.SELECT_CARD&&d.hint===549){if(d.turn===7)t7.push(i);if(JSON.stringify(ra.response)!==JSON.stringify(rb.response))diff.push(i)}}d.respond(rp.responses[i])}});
  d.stop();assert.ok(t7.length>=1);assert.deepEqual(diff,[248],'only the replay target differs from the adapter-off baseline');

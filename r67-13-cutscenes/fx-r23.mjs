@@ -59,7 +59,7 @@ export function createFx({layer,point,db,view=()=>0,timingScale=1,skipSummon=()=
  function moves(batch,ms,color){let deckIn=false,deckOut=false;const deckNodes=new Map();
   for(const m of batch.slice(0,8)){if(!m.from||!m.to)continue;const a=point(m.from),b=point(m.to);if(m.from.location!==1)flare(a,'zone-flare',color,ms);if(m.to.location!==1)flare(b,'zone-flare',color,ms);
    if(m.to.location===1){deckIn=true;deckNodes.set('in:'+m.to.controller,b)}if(m.from.location===1){deckOut=true;deckNodes.set('out:'+m.from.controller,a)}}
-  for(const [k,node] of deckNodes){const dir=k.startsWith('in')?'in':'out',draw=dir==='out'&&batch.every(m=>m.from?.location!==1||m.to?.location===2&&!m.code);deckSwirl(node,dir,ms,color,dir==='in'?'TO DECK':draw?'DRAW':'FROM DECK',k)}
+  for(const [k,node] of deckNodes){const dir=k.startsWith('in')?'in':'out',draw=dir==='out'&&batch.every(m=>m.from?.location!==1||m.draw===true)/* 11 Dec 04:00: only a real draw says DRAW; a searched card can be face-down too */;deckSwirl(node,dir,ms,color,dir==='in'?'TO DECK':draw?'DRAW':'FROM DECK',k)}
   return {deckIn,deckOut}}
  // r24 cutscenes (Kevy, 21 Oct: "more display when banishing, special summoning or paying a cost").
  const SUMMON_KIND={fusion:['FUSION SUMMON','#a855f7'],synchro:['SYNCHRO SUMMON','#e2e8f0'],xyz:['XYZ SUMMON','#f59e0b'],link:['LINK SUMMON','#3b82f6'],ritual:['RITUAL SUMMON','#22d3ee'],pendulum:['PENDULUM SUMMON','#34d399'],special:['SPECIAL SUMMON','#fbbf24']};

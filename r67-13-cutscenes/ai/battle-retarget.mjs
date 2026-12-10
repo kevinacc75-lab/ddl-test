@@ -111,3 +111,52 @@ export function replayRetarget(d,p,m,pilot,battleOutcome,context,enemy){
  }}
  return log({attacker,targets});
 }
+
+// r67.13 replay guard (Claude, 9 Dec 2026; FINDING seed 518518, dot RELAY-552 row 8). Self-checked, pending dot/Seto review.
+// After a battle replay the adapter above abstains whenever battle text is on the board (Maiden of White, Lunar Rabbit ...). The
+// baseline then answered Yes to "continue this attack?" and its threat ranking picked the strongest defender: Cocatorium 1300
+// and Fallen of the White Dragon 1800 attacked a 4000 DEF Blue-Eyes Ultimate Spirit Dragon (4900 self-damage, the game).
+// This guard only uses the public board and printed/current stats. It never adds an attack; it can only
+//  A. answer No to the replay question when EVERY opposing monster is a face-up sure loss for the proven attacker, or
+//  B. on the target prompt right after our replay Yes, swap a sure-loss pick for a candidate that is not a sure loss.
+// A sure loss = target in Attack with ATK above ours, or in Defence with DEF above our ATK. Face-down or unknown targets are never
+// a sure loss. Attackers whose own text changes battle (Mikanko reflection, piercing, direct attack, damage calculation ...) are
+// left alone, as are attackers the attack proof can't identify.
+const DIRECT=/attack directly|attack your opponent directly/i;
+const lossOf=(a,t)=>{if(!t||t.unknown||!faceUp(t))return null;const atk=a.attack||0;if(t.position&1)return (t.attack||0)>atk?{lp:(t.attack||0)-atk}:{lp:0,destroy:(t.attack||0)<atk,dmg:atk-(t.attack||0)};return (t.defense||0)>atk?{lp:(t.defense||0)-atk}:{lp:0,destroy:true,dmg:0}};
+const plainAttacker=(d,a)=>{const n=d.db?.[a.code]?.name||'',t=text(d,a);return !MODELLED.test(n)&&!CALC.test(t)&&!DIRECT.test(t)};
+// The AI's search worker only gets a sanitized public snapshot (no event list, no response history), so it can't run attackProof.
+// The main thread therefore exports this public fact with the seat context (ai/knowledge.mjs exportSeatContext): at the replay
+// question, or at the target prompt straight after a Yes, which of our monsters is attacking. Attack declarations are public.
+export function replayAttackFact(d,p){
+ const m=d.prompt;if(!m||(m.seat!==undefined&&m.seat!==p))return null;
+ const hist=d.responseHistory||[],last=hist.at(-1);
+ const kind=m.type===M.SELECT_YESNO&&String(m.description)===REPLAY_DESC?'question':m.type===M.SELECT_CARD&&d.hint===549&&last?.type===R.SELECT_YESNO&&last.yes===true?'target':null;
+ if(!kind)return null;const proof=attackProof(d,p);
+ return proof.card?{kind,seat:p,sequence:proof.event.from.sequence,code:proof.card.code,turn:d.turn,actionIndex:hist.length}:null;
+}
+const replayAttacker=(d,p,kind)=>{
+ const f=d.replayAttack??replayAttackFact(d,p);
+ if(!f||f.kind!==kind||f.seat!==p||f.turn!==d.turn||f.actionIndex!==(d.responseHistory||[]).length||!BATTLE_PHASES.has(d.phase))return null;
+ const card=(d.zone(p,MZONE)||[])[f.sequence];return faceUp(card)&&card.code===f.code?card:null;
+};
+export function replayGuard(pilot,d,p,m,response){
+ if(pilot?.replayGuardOff)return null;/* tests only: the pre-r67.13 baseline */
+ if(m?.type===M.SELECT_YESNO&&String(m.description)===REPLAY_DESC&&response?.type===R.SELECT_YESNO&&response.yes===true&&(m.seat??p)===p){
+  const a=replayAttacker(d,p,'question');if(!a||!plainAttacker(d,a))return null;
+  const foes=(d.zone(1-p,MZONE)||[]).filter(Boolean);if(!foes.length)return null;
+  const out=foes.map(t=>lossOf(a,t));if(out.some(x=>!x||!x.lp))return null;
+  const name=d.db?.[a.code]?.name||String(a.code);
+  return {response:{type:R.SELECT_YESNO,yes:false},rule:'Call off the attack',reason:`The attack can be replayed, but every opposing monster would cost us LP to attack. The pilot calls it off.`};
+ }
+ if(m?.type===M.SELECT_CARD&&d.hint===549&&m.min===1&&m.max===1){
+  const a=replayAttacker(d,p,'target');if(!a||!plainAttacker(d,a))return null;
+  const cands=(m.selects||[]).map((c,i)=>{const tg=c.location===MZONE&&d.fromEngine(c.controller)===1-p?(d.zone(1-p,MZONE)||[])[c.sequence]:null;return {i,tg,o:tg?lossOf(a,tg):null}});
+  const pick=(response?.indicies||[])[0];const cur=cands.find(x=>x.i===pick);if(!cur||!cur.o||!cur.o.lp)return null;
+  const ok=cands.filter(x=>!x.o||!x.o.lp);if(!ok.length)return null;
+  ok.sort((x,y)=>((y.o?.destroy?1000:0)+(y.o?.dmg||0))-((x.o?.destroy?1000:0)+(x.o?.dmg||0)));
+  const name=c=>d.db?.[c?.code]?.name||'that monster';
+  return {response:{type:R.SELECT_CARD,indicies:[ok[0].i]},rule:'Pick a different target',reason:`Attacking ${name(cur.tg)} would cost us ${cur.o.lp} LP. The pilot attacks ${name(ok[0].tg)} instead.`};
+ }
+ return null;
+}

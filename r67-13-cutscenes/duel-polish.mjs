@@ -23,7 +23,7 @@ export function createDuelPolish({options=()=>({}),doc=document,win=window}={}){
   const host=doc.querySelector(`[data-slot="${s.controller}:${s.location}:${s.sequence}"][data-card="${e.code}"]`);
   if(!host||host.dataset.cardType==='hidden')return; // Never guess a private card, a name or another copy's position.
   const prior=rings.get(e.chain);if(prior){prior.remove();nodes.delete(prior)}if(rings.size>=8){const [id,node]=rings.entries().next().value;node.remove();nodes.delete(node);rings.delete(id)}
-  const halo=doc.createElement('span');halo.className='ddl-chain-halo';halo.dataset.slot=[s.controller,s.location,s.sequence].join(':');halo.setAttribute('aria-hidden','true');
+  const halo=doc.createElement('span');halo.className='ddl-chain-halo';halo.dataset.ringSlot=[s.controller,s.location,s.sequence].join(':');/* 10 Dec (Seto B-F2): not data-slot - that is the board's own zone key, and a ring carrying it made the board redraw replace the ring instead of the card, so a card that had left its zone stayed drawn */halo.setAttribute('aria-hidden','true');
   const number=doc.createElement('i');number.textContent=String(e.chain);halo.append(number);host.append(halo);rings.set(e.chain,halo);nodes.add(halo);
   animate(halo,[{opacity:.35,transform:'scale(.94)'},{opacity:1,transform:'scale(1.045)',offset:.3},{opacity:.5,transform:'scale(1)',offset:.55},{opacity:1,transform:'scale(1.045)',offset:.8},{opacity:.8,transform:'scale(1)'}],760);
  }
@@ -33,7 +33,7 @@ export function createDuelPolish({options=()=>({}),doc=document,win=window}={}){
   if(e.type==='activate'){const gen=generation;queueMicrotask(()=>{if(ready&&!disposed&&gen===generation)ring(e)})}
   if(e.type==='negate'){const n=rings.get(e.chain);if(n)n.classList.add('is-negated')}
   if(e.type==='chainEnd'){generation++;clearRings();if(!p.instant)clearPill=setTimeout(()=>{pill.textContent='No active chain';delete pill.dataset.stage},Math.round(900*p.scale));else {pill.textContent='No active chain';delete pill.dataset.stage}}
-  if(e.type==='move'){generation++;const hit=[e.from,e.to].filter(Boolean).map(s=>[s.controller,s.location,s.sequence].join(':'));for(const [id,n]of rings)if(hit.includes(n.dataset.slot)){n.remove();nodes.delete(n);rings.delete(id)}}
+  if(e.type==='move'){generation++;const hit=[e.from,e.to].filter(Boolean).map(s=>[s.controller,s.location,s.sequence].join(':'));for(const [id,n]of rings)if(hit.includes(n.dataset.ringSlot)){n.remove();nodes.delete(n);rings.delete(id)}}
   if(e.type==='turn'||e.type==='win'){generation++;clearRings();clearTimeout(clearPill);pill.textContent='No active chain';delete pill.dataset.stage;if(e.type==='win'){terminal=true;lastPhase='';phase.textContent='Duel complete';delete phase.dataset.battle;stage('')}}
  }
  function onLp({detail:d}){if(!ready||disposed||d?.type!=='start')return;const p=policy(),e=d.event;if(!p.enabled||p.instant||!e||![0,1].includes(e.player))return;

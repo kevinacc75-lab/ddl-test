@@ -53,7 +53,7 @@ export function installStudy({theatre=null,fetchJson=u=>fetch(u,{cache:'no-cache
 <aside class="st-sheet" id="st-sheet" hidden aria-modal="false" aria-label="Card notes"></aside>`;
  document.body.append(dlg);
  const $=s=>dlg.querySelector(s),body=$('#st-body'),sheet=$('#st-sheet'),section=$('#st-section');
- let opponentStudy=null,opponentPack='mikanko',rulesDemos=null,openingOdds=null,gloss=null,prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='home',role='all',mu='toon',turn='first',names={},qi=0,answers=[];
+ let opponentStudy=null,opponentPack='mikanko',rulesDemos=null,openingOdds=null,gloss=null,prac=null,paOpp='toon',pk='hands',pi=0,reveal=false,hint=false,day=0,ext=null,cset='guide',syn=62962630,tipTag='all',data=null,notes=null,loading=null,tab='home',role='all',mu='toon',turn='first',names={},qi=0,answers=[],qmenu=false,qask=false;/* 10 Dec (dot 528 D-3/D-4): the question comes first; the number grid and Restart sit in one menu under it */
  const full=c=>data?.img.full[c]||`art/${c}.jpg`,crop=c=>data?.img.art[c]||full(c);const fc=c=>data?.img.art[c]?'':' st-fc';/* no HD crop: show the full card's artwork box */
  const nm=c=>names[c]||String(c);
  async function ensure(){if(loading)return loading;loading=(async()=>{data=await fetchJson('study/branded.json');
@@ -112,7 +112,7 @@ ${gamePlan()}
   const gname={starter:'Starters',extender:'Extenders',core:'Core',interrupt:'Interruptions',extra:'Extra Deck'};
   const row=(e,dir)=>`<li class="${e.core?'st-core':''}"><span class="st-mini">${mini(dir==='out'?e.to:e.from)}</span><span><b>${esc(nm(dir==='out'?e.to:e.from))}</b> <span class="st-kind">${esc(EDGE[e.kind]||e.kind)}</span>${e.core?' <span class="st-ok">main line</span>':''}<br><span class="muted">${esc(e.label)}</span></span></li>`;
   return `<p class="st-lead">How your cards feed each other. Tap a card to see what it gets you and what gets it to you. Gold = part of the main line.</p>
-${groups.map(gr=>{const ns=S.nodes.filter(n=>n.group===gr);return ns.length?`<div class="st-syngroup"><h4>${gname[gr]||gr}</h4><div class="st-synrow">${ns.map(n=>`<button type="button" class="st-synnode${fc(n.code)}" data-syn="${n.code}" aria-pressed="${n.code===syn}" style="background-image:url('${esc(crop(n.code))}')"><small>${esc(nm(n.code))}</small></button>`).join('')}</div></div>`:''}).join('')}
+${groups.map(gr=>{const ns=S.nodes.filter(n=>n.group===gr);return ns.length?`<div class="st-syngroup"><h4>${gname[gr]||gr}</h4><div class="st-synrow">${ns.map(n=>`<button type="button" class="st-synnode${fc(n.code)}" data-syn="${n.code}" aria-pressed="${n.code===syn}" aria-label="${esc(nm(n.code))}" title="${esc(nm(n.code))}" style="background-image:url('${esc(crop(n.code))}')"><small>${esc(nm(n.code))}</small></button>`).join('')}</div></div>`:''}).join('')}
 <section class="st-plan st-synpanel"><h3 class="st-synhead"><button type="button" class="st-synart${fc(syn)}" data-code="${syn}" aria-label="Card notes: ${esc(nm(syn))}" style="background-image:url('${esc(crop(syn))}')"></button>${link(syn)}</h3>
 ${g.locks.map(l=>`<p class="st-count st-warn"><b>Lock:</b> ${esc(l.text)}</p>`).join('')}
 <h4>What it gets you · ${g.out.length}</h4>${g.out.length?`<ul class="st-synlist">${g.out.map(e=>row(e,'out')).join('')}</ul>`:'<p class="muted">Nothing it fetches on its own: it is a payoff.</p>'}
@@ -152,8 +152,8 @@ ${f.map(([k,l])=>`<h4>${l}</h4><p>${esc(p[k])}</p>`).join('')}
  function playTab(){const P=prac?.playAround;if(!P?.length)return noExt;const list=P.filter(x=>x.opponent===paOpp).sort((a,b)=>b.severity-a.severity);const sev=['','Annoying','Dangerous','Can end your turn'];
   return `<p class="st-lead">The cards and plays from each opponent that hurt Branded most, and how to play around them. Pick a deck and turn order.</p>
 <div class="st-chips" role="group" aria-label="Opponent deck">${Object.entries(OPP).map(([k,n])=>`<button type="button" data-pa="${k}" aria-pressed="${k===paOpp}">${esc(n)} · ${P.filter(x=>x.opponent===k).length}</button>`).join('')}</div>
-<div class="st-chips" role="group" aria-label="Turn order"><button type="button" data-turn="first" aria-pressed="${turn==='first'}">Going first</button><button type="button" data-turn="second" aria-pressed="${turn==='second'}">Going second</button></div>
-${gamePlan(paOpp)}<div class="st-combos">${list.map(x=>{const t=x[turn]||{};return `<article class="st-combo st-sev${x.severity}"><header><span class="st-belt">${esc(sev[x.severity]||'')}</span><h3>${esc(x.card)}</h3><p>${esc(x.threat)}</p></header>
+<div class="st-chips" role="group" aria-label="Turn order"><button type="button" data-turn="first" aria-pressed="${turn==='first'}">Going first</button><button type="button" data-turn="second" aria-pressed="${turn==='second'}">Going second</button><button type="button" class="st-tothreats" data-threats>↓ Jump to threats</button></div>
+${gamePlan(paOpp)}<div class="st-combos" id="st-threats" tabindex="-1" aria-label="Threats">${list.map(x=>{const t=x[turn]||{};return `<article class="st-combo st-sev${x.severity}"><header><span class="st-belt">${esc(sev[x.severity]||'')}</span><h3>${esc(x.card)}</h3><p>${esc(x.threat)}</p></header>
 <h4>How to play around it · going ${turn}</h4><p>${esc(t.howTo)}</p>${t.bait?`<h4>Bait it with</h4><p>${esc(t.bait)}</p>`:''}${t.hold?`<h4>Hold back</h4><p>${esc(t.hold)}</p>`:''}
 <h4>The tell</h4><p>${esc(x.tell)}</p><h4>If it lands anyway</h4><p>${esc(x.ifItLands)}</p>${paWatch(x)}
 ${x.sideAnswer?.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).length?`<p class="st-board"><b>Side answer:</b> ${x.sideAnswer.filter(([c])=>SIDE_CARDS.some(([k])=>k===c)).map(([c,n])=>link(c)+(n>1?' ×'+n:'')).join(' · ')}</p>`:''}${cardsRow(x.cards)}</article>`}).join('')}</div>
@@ -206,13 +206,13 @@ ${CREDIT}`}
   return `<p class="st-lead">${intro}</p><p class="st-scope">${n.lead}</p><div class="st-md">${n.html}</div>${k==='rules'&&rulesDemos?.routes?.length?`<section class="st-plan"><h3>Watch a rule on the field</h3><ul>${rulesDemos.routes.map(r=>`<li><button type="button" class="st-link" data-watch="${esc(r.id)}">▶ ${esc(r.title)}</button><p>${esc(r.lesson)}</p></li>`).join('')}</ul></section>`:''}${CREDIT}`}
  function quizTab(){const Q=notes?.quiz;if(!Q?.length)return noNotes;const q=Q[qi],a=answers[qi],sc=quizScore(Q,answers);
   const letter=i=>String.fromCharCode(65+i);
-  return `<p class="st-lead">${Q.length} short scenarios from your own deck. Pick the best play; you'll see why each answer is right or wrong.</p>
+  return `${sc.done?'':`<p class="st-lead">${Q.length} short scenarios from your own deck. Pick the best play; you'll see why each answer is right or wrong.</p>`}
 <div class="st-qbar"><span>Question ${qi+1} of ${Q.length} · <span class="st-qsec">${esc(q.section)}</span></span><span class="st-qscore" aria-live="polite">${sc.right} / ${sc.done} right</span></div>
-<div class="st-qdots" role="group" aria-label="Jump to question">${Q.map((x,i)=>`<button type="button" data-qi="${i}" aria-label="Question ${i+1}" aria-current="${i===qi}" class="${answers[i]==null?'':answers[i]===x.best?'ok':'no'}">${i+1}</button>`).join('')}</div>
-<section class="st-q"><p class="st-qtext">${esc(q.q)}</p><div class="st-qchoices">${q.choices.map((c,i)=>{const st=a==null?'':i===q.best?' st-right':i===a?' st-wrong':' st-dim';
+<section class="st-q"><p class="st-qtext" tabindex="-1">${esc(q.q)}</p><div class="st-qchoices">${q.choices.map((c,i)=>{const st=a==null?'':i===q.best?' st-right':i===a?' st-wrong':' st-dim';
   return `<button type="button" class="st-qc${st}" data-qa="${i}" ${a!=null?'aria-disabled="true"':''}><b>${letter(i)}</b><span>${esc(c)}${a!=null?`<small>${esc(i===q.best?q.why:q.wrong[i])}</small>`:''}</span></button>`}).join('')}</div>
 ${a!=null?`<p class="st-qres ${a===q.best?'ok':'no'}">${a===q.best?'Right!':'Not quite.'} Best: ${letter(q.best)}. ${esc(q.why)}</p>${q.src?.length?`<p class="muted small">Sources: ${q.src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`).join(' · ')}</p>`:''}`:''}
-<div class="st-qnav"><button type="button" data-qstep="-1" ${qi===0?'disabled':''}>‹ Back</button>${sc.done===Q.length?'<button type="button" data-qreset>Start again</button>':''}<button type="button" class="st-watch" data-qstep="1" ${qi===Q.length-1?'disabled':''}>Next ›</button></div></section>
+<div class="st-qnav"><button type="button" data-qstep="-1" ${qi===0?'disabled':''}>‹ Back</button><button type="button" class="st-watch" data-qstep="1" ${qi===Q.length-1?'disabled':''}>Next ›</button></div></section>
+<details class="st-qjump"${qmenu?' open':''}><summary>Jump to a question${sc.done?' or restart':''}</summary>${sc.done?`<div class="st-qrestart">${qask?`<p>Clear your ${sc.done===1?'answer':sc.done+' answers'} and go back to question 1?</p><button type="button" data-qreset="yes">Yes, restart</button><button type="button" data-qreset="no">Keep my answers</button>`:'<button type="button" data-qreset="ask">Restart quiz</button>'}</div>`:''}<div class="st-qdots" role="group" aria-label="Jump to question">${Q.map((x,i)=>`<button type="button" data-qi="${i}" aria-label="Question ${i+1}${answers[i]==null?'':answers[i]===x.best?', right':', wrong'}" aria-current="${i===qi}" class="${answers[i]==null?'':answers[i]===x.best?'ok':'no'}">${i+1}</button>`).join('')}</div></details>
 ${CREDIT}`}
  function oddsTab(){const d=openingOdds;if(!d?.rows?.length)return noNotes;
   const games=d.rows.filter(r=>r.list==='game1');
@@ -267,6 +267,7 @@ ${cards.map(c=>`<details><summary>${esc(c.card)}</summary><p class="muted">${esc
   if(t.closest?.('[data-card]'))return;/* app.mjs opens the official dossier */
   const tb=t.closest?.('[data-tab]');if(tb){changeTab(tb.dataset.tab);return}
   const pa=t.closest?.('[data-pa]');if(pa){paOpp=pa.dataset.pa;render();return}
+  if(t.closest?.('[data-threats]')){const l=body.querySelector('#st-threats');l?.scrollIntoView({block:'start'});l?.focus({preventScroll:true});return}
   const pkb=t.closest?.('[data-pk]');if(pkb){pk=pkb.dataset.pk;pi=0;reveal=hint=false;render();return}
   const ps=t.closest?.('[data-pstep]');if(ps){pi=Math.max(0,pi+Number(ps.dataset.pstep));reveal=hint=false;render();body.scrollTop=0;return}
   if(t.closest?.('[data-reveal]')){reveal=true;render();return}
@@ -282,12 +283,12 @@ ${cards.map(c=>`<details><summary>${esc(c.card)}</summary><p class="muted">${esc
   const r=t.closest?.('[data-role]');if(r){role=r.dataset.role;render();return}
   const m=t.closest?.('[data-mu]');if(m){mu=m.dataset.mu;render();return}
   const tu=t.closest?.('[data-turn]');if(tu){turn=tu.dataset.turn;render();return}
-  const qa=t.closest?.('[data-qa]');if(qa){if(answers[qi]==null){answers[qi]=Number(qa.dataset.qa);render()}return}
-  const qs=t.closest?.('[data-qstep]');if(qs){qi=Math.max(0,Math.min((notes?.quiz?.length||1)-1,qi+Number(qs.dataset.qstep)));render();body.scrollTop=0;return}
-  const qd=t.closest?.('[data-qi]');if(qd){qi=Number(qd.dataset.qi);render();return}
-  if(t.closest?.('[data-qreset]')){answers=[];qi=0;render();body.scrollTop=0;return}
+  const qa=t.closest?.('[data-qa]');if(qa){if(answers[qi]==null){qmenu=qask=false;answers[qi]=Number(qa.dataset.qa);render()}return}
+  const qs=t.closest?.('[data-qstep]');if(qs){qmenu=qask=false;qi=Math.max(0,Math.min((notes?.quiz?.length||1)-1,qi+Number(qs.dataset.qstep)));render();body.scrollTop=0;return}
+  const qd=t.closest?.('[data-qi]');if(qd){qi=Number(qd.dataset.qi);qmenu=qask=false;render();body.scrollTop=0;body.querySelector('.st-qtext')?.focus({preventScroll:true});return}
+  const qr=t.closest?.('[data-qreset]');if(qr){const k=qr.dataset.qreset;if(k==='yes'){answers=[];qi=0;qmenu=qask=false;render();body.scrollTop=0;body.querySelector('.st-qtext')?.focus({preventScroll:true});return}qmenu=true;qask=k==='ask';render();const f=body.querySelector(qask?'[data-qreset=no]':'[data-qreset=ask]');f?.scrollIntoView({block:'nearest'});f?.focus({preventScroll:true});return}
   const opp=t.closest?.('[data-opp-pack]');if(opp){opponentPack=opp.dataset.oppPack;render();dlg.querySelector('[data-opp-pack][aria-pressed="true"]')?.focus();return}
-  const w=t.closest?.('[data-watch]');if(w){if(theatre?.launch){close();theatre.launch(null,w.dataset.watch)}return}
+  const w=t.closest?.('[data-watch]');if(w){if(theatre?.launch){const at=body.scrollTop;close();if(theatre.launch(null,w.dataset.watch,'study'))back={at,el:w};else open()}return}
   const c=t.closest?.('[data-code]');if(c){openSheet(Number(c.dataset.code),c);return}});
  dlg.addEventListener('cancel',e=>{if(!sheet.hidden){e.preventDefault();closeSheet(true)}});
  /* 9 Dec (Seto RELAY-526 D-1 / dot 528): Chrome lets a second Escape skip a cancelled 'cancel' and close the dialog, so repeated Escape left Study.
@@ -295,6 +296,8 @@ ${cards.map(c=>`<details><summary>${esc(c.card)}</summary><p class="muted">${esc
  dlg.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){e.preventDefault();e.stopPropagation();closeSheet(true)}},true);
  const close=()=>{closeSheet();try{dlg.close()}catch{dlg.removeAttribute('open')}};$('#st-close').onclick=close;
  function open(opts={}){if(!dlg.open){try{dlg.showModal()}catch{dlg.setAttribute('open','')}}if(data){if(opts.tab)changeTab(opts.tab);return}if(opts.tab)tab=opts.tab;ensure().then(render)}
+ /* 10 Dec (dot 528 D-2): Exit from a replay that Study opened comes back to the same place in Study. A replay opened from the Theatre keeps its own exit. */
+ let back=null;document.addEventListener('ddl-theatre-exit',e=>{const b=back;back=null;if(!b||e.detail?.from!=='study')return;open();body.scrollTop=b.at;if(b.el.isConnected)b.el.focus({preventScroll:true})});
  const btn=document.createElement('button');btn.type='button';btn.id='study-open';btn.className='quiet binder-open study-open';btn.innerHTML='<span aria-hidden="true">✦</span> Study';btn.onclick=()=>open();
  const anchor=document.getElementById('theatre-open')||document.getElementById('binder-open')||document.querySelector('header.topbar #sound');if(anchor)anchor.before(btn);
  return {open,close,dialog:dlg}}

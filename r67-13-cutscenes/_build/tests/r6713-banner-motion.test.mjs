@@ -1,0 +1,9 @@
+// r67.13 (Claude, 10 Dec 2026): source pins for build 1600. Behaviour is checked in a browser (stay.cjs, chainb.cjs, coin.cjs, rmaudit.cjs in Handover). Self-checked, not independent.
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const src=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8');
+test('a finished event banner is gone: hidden beats the display rules with !important',()=>assert.match(src('css/base.css'),/#event-stage\[hidden\]:not\(#_\):not\(#_\)\{display:none!important\}/));
+test('Reduce motion keeps the transforms that place things or carry a result (coin and dice faces)',()=>{const m=src('css/base.css').match(/\*:where\(:not\(([^{]*)\)\)\{transform:none!important\}/);assert.ok(m);const keep=m[1].split(',');
+ for(const s of ['#duel','.decision-column','.coin-body','.coin-face','.coin-rim','.die','.die-face','.on-field-clause','.card-stats','.dlfx-pillar','.dlfx-burst'])assert.ok(keep.includes(s),s)});
+test('portrait: the Chain banner drops the tablet side gaps',()=>assert.match(src('css/r49-mobile.css'),/#event-stage\[data-compact=true\]\{left:0!important;right:0!important/));
+test('Guided Lesson 5 is registered, saved for offline use, and its cues match the route',async()=>{const D=new URL('../dist/',import.meta.url);assert.match(src('learn/guided-duel.mjs'),/'guided-04','guided-05'/);assert.match(src('learn/learn.mjs'),/id:'guided-05',n:5/);assert.ok(JSON.parse(src('offline-assets.json')).includes('./theatre/routes-guided-05.mjs'));
+ const [r]=(await import(new URL('theatre/routes-guided-05.mjs',D))).default,L=JSON.parse(src('learn/guided-copy.json')).lessons['guided-05'];assert.deepEqual(r.steps.filter(s=>s.choiceAt).map(s=>[s.choiceAt.responseIndex,s.choiceAt.prompt,s.choiceAt.match.label]),L.choices.map(c=>[c.at,c.kind,c.answer]));assert.deepEqual(r.guided.end,L.end)});

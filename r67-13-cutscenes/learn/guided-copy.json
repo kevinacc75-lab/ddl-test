@@ -299,6 +299,463 @@
    "readyWhen": "You can say which two monsters were Special Summoned and which one used your Normal Summon.",
    "nextTeaser": "Next: Make your first Branded Fusion.",
    "next": "guided-04"
+  },
+  "guided-04": {
+   "lesson": 4,
+   "title": "Your first Branded Fusion",
+   "shortTitle": "Your first Branded Fusion",
+   "intro": "Branded Fusion is already in your hand. Use it to make Lubellion, then turn Lubellion into Mirrorjade.",
+   "goal": "Use Deck materials, then put Mirrorjade on the field.",
+   "setup": "You’re going first with Branded Fusion. Azure Sovereign won’t interrupt this practice line.",
+   "choices": [
+    {
+     "at": 0,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Activate · Branded Fusion",
+     "options": [
+      "Activate · Branded Fusion",
+      "Set · Branded Fusion"
+     ],
+     "prompt": "Which action starts a Fusion Summon using monsters from your Deck?",
+     "hint": "Choose Activate. Branded Fusion can use monsters still in your Main Deck.",
+     "wrong": "Setting it won’t start a Fusion Summon.",
+     "wrongBy": {
+      "Set · Branded Fusion": "Setting it puts it face-down. It won’t Fusion Summon until you activate it."
+     },
+     "right": "Branded Fusion can use two monsters from your Deck. You don’t need to put them on the field first.",
+     "show": "Choose Activate. The lesson picks Lubellion from your Extra Deck."
+    },
+    {
+     "at": 5,
+     "kind": "SELECT_UNSELECT_CARD",
+     "answer": "Use · Fallen of Albaz",
+     "options": [
+      "Use · Fallen of Albaz",
+      "Use · Springans Kitt"
+     ],
+     "prompt": "The lesson picks Lubellion. Which original monster do you use from your Deck?",
+     "hint": "Pick Fallen of Albaz, not Fallen of the White Dragon.",
+     "wrong": "Look for the exact name Fallen of Albaz.",
+     "wrongBy": {
+      "Use · Springans Kitt": "Kitt isn’t the Albaz material. Pick Fallen of Albaz for that role."
+     },
+     "right": "Lubellion comes from your Extra Deck. The lesson picks Aluber as the other material from your Deck.",
+     "show": "Pick Fallen of Albaz. The lesson picks Aluber as the second material."
+    },
+    {
+     "at": 9,
+     "kind": "SELECT_EFFECTYN",
+     "answer": "Yes",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "prompt": "Use Lubellion’s effect to make another Fusion Monster?",
+     "hint": "Branded Fusion limits your Extra Deck summons to Fusions this turn. Mirrorjade is a Fusion.",
+     "wrong": "If you skip, this lesson won’t reach Mirrorjade.",
+     "wrongBy": {
+      "No": "Skipping leaves Lubellion on the field and doesn’t make Mirrorjade in this drill."
+     },
+     "right": "Mirrorjade is a Fusion, so it fits Branded Fusion’s restriction.",
+     "show": "Choose Yes. The lesson picks the discard, Mirrorjade and its Fusion materials."
+    },
+    {
+     "at": 20,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Set · The Fallen & The Virtuous",
+     "options": [
+      "Set · The Fallen & The Virtuous",
+      "Normal Summon · Ash Blossom & Joyous Spring"
+     ],
+     "prompt": "Mirrorjade is out. How do you prepare your Quick-Play Spell for their turn?",
+     "hint": "Set The Fallen & The Virtuous. Keep Ash Blossom in your hand.",
+     "wrong": "Set your Quick-Play Spell so it’s ready for their turn.",
+     "wrongBy": {
+      "Normal Summon · Ash Blossom & Joyous Spring": "That’s legal, but you’d spend Ash now instead of keeping it to answer their turn."
+     },
+     "right": "Your Spell is Set for their turn, and Ash stays in your hand.",
+     "show": "Choose Set on The Fallen & The Virtuous. The lesson picks the zone."
+    }
+   ],
+   "recap": [
+    "Branded Fusion used Fallen of Albaz and Aluber from the Main Deck.",
+    "Lubellion came from the Extra Deck. Its effect shuffled Albaz and Lubellion back to make Mirrorjade.",
+    "The turn you activate Branded Fusion, you can only Special Summon Fusion Monsters from the Extra Deck. That includes earlier in the turn."
+   ],
+   "recapSummary": "Mirrorjade is face-up, The Fallen & The Virtuous is Set, and Ash Blossom is still in your hand.",
+   "readyWhen": "You can say where the materials came from and what Branded Fusion lets you summon from the Extra Deck that turn.",
+   "nextTeaser": "Next: Build a Chain and read it backwards.",
+   "next": "guided-05",
+   "end": {
+    "monsterFaceUp": "Mirrorjade the Iceblade Dragon",
+    "spellSet": "The Fallen & The Virtuous",
+    "damage": 0
+   },
+   "_credit": "Authored by ChatGPT - pending Seto/team fact check"
+  },
+  "guided-05": {
+   "lesson": 5,
+   "title": "Build a Chain and read it backwards",
+   "shortTitle": "Build a Chain",
+   "intro": "Albaz starts the chain. Their Phoenix Enforcer responds. You answer with Super Polymerization and watch the three links resolve in reverse order.",
+   "goal": "Add a response, then follow the chain from the last link back to the first.",
+   "setup": "You’re going second. The HERO player uses Fusion Destiny to put Phoenix Enforcer on the field.",
+   "choices": [
+    {
+     "at": 19,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Normal Summon · Fallen of Albaz",
+     "options": [
+      "Normal Summon · Fallen of Albaz",
+      "Set monster · Fallen of Albaz"
+     ],
+     "prompt": "Phoenix Enforcer is out. How do you put Albaz face-up for his summon effect?",
+     "hint": "Pick Normal Summon. The lesson places Albaz in a monster zone.",
+     "wrong": "Setting Albaz face-down does not offer his summon effect.",
+     "wrongBy": {
+      "Set monster · Fallen of Albaz": "Setting Albaz face-down does not offer his summon effect."
+     },
+     "right": "A face-up Normal Summon offers Albaz’s effect.",
+     "show": "Normal Summon Fallen of Albaz."
+    },
+    {
+     "at": 23,
+     "kind": "SELECT_EFFECTYN",
+     "answer": "Yes",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "prompt": "Use Albaz’s effect to start Chain Link 1?",
+     "hint": "Choose Yes. The lesson discards Ash Blossom as the cost.",
+     "wrong": "No skips Albaz’s effect. You need that first link for this drill.",
+     "wrongBy": {
+      "No": "No skips Albaz’s effect. You need that first link for this drill."
+     },
+     "right": "Albaz is Link 1. The opponent gets a chance to respond and adds Phoenix Enforcer as Link 2.",
+     "show": "Choose Yes. You pay the discard now, but the effect has not resolved."
+    },
+    {
+     "at": 26,
+     "kind": "SELECT_CHAIN",
+     "answer": "Chain · Super Polymerization",
+     "options": [
+      "Chain · Super Polymerization",
+      "Do not chain"
+     ],
+     "prompt": "Phoenix Enforcer is Link 2. What can you add as Link 3?",
+     "hint": "Chain Super Polymerization. The lesson discards Ghost Ogre and picks Mirrorjade.",
+     "wrong": "Passing gives up this chance to turn their Phoenix Enforcer into Fusion material.",
+     "wrongBy": {
+      "Do not chain": "Passing gives up this chance to turn their Phoenix Enforcer into Fusion material."
+     },
+     "right": "Both sides had a chance to respond. Super Polymerization closes this chain: neither player can respond to it.",
+     "show": "Chain Super Polymerization. It will resolve before the first two links."
+    },
+    {
+     "at": 32,
+     "kind": "SELECT_UNSELECT_CARD",
+     "answer": "Use · Fallen of Albaz",
+     "options": [
+      "Use · Fallen of Albaz",
+      "Cancel"
+     ],
+     "prompt": "Link 3 resolves first. Choose Albaz as one of Mirrorjade’s materials.",
+     "hint": "Pick Fallen of Albaz. The lesson picks Phoenix Enforcer as the other material.",
+     "wrong": "Cancel backs out of this material pick; keep going with the Fusion Summon.",
+     "wrongBy": {
+      "Cancel": "Cancel backs out of this material pick; keep going with the Fusion Summon."
+     },
+     "right": "Mirrorjade arrives first. Phoenix Enforcer was used as material, not destroyed.",
+     "show": "Choose Fallen of Albaz. The lesson completes Mirrorjade using their Phoenix Enforcer."
+    },
+    {
+     "at": 38,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Set · The Fallen & The Virtuous",
+     "options": [
+      "Set · The Fallen & The Virtuous",
+      "Activate · The Fallen & The Virtuous"
+     ],
+     "prompt": "The chain is over. How do you save your Quick-Play Spell for their turn?",
+     "hint": "Choose Set on The Fallen & The Virtuous.",
+     "wrong": "That’s legal, but the drill keeps the Spell ready for their turn.",
+     "wrongBy": {
+      "Activate · The Fallen & The Virtuous": "That’s legal, but the drill keeps the Spell ready for their turn."
+     },
+     "right": "Your Spell is Set. You didn’t spend another effect while the chain was resolving.",
+     "show": "Set The Fallen & The Virtuous. The lesson picks its zone."
+    }
+   ],
+   "recap": [
+    "Albaz was Link 1. Phoenix Enforcer answered at Link 2, and your Super Polymerization became Link 3.",
+    "The two players can add legal responses before resolution begins. No one can respond to Super Polymerization.",
+    "Link 3 made Mirrorjade first. Link 2 had no card left on the HERO side to destroy. Link 1 couldn’t use Albaz, now in the Graveyard."
+   ],
+   "recapSummary": "Your Mirrorjade is face-up, your Quick-Play Spell is Set, and both players still have 8000 LP.",
+   "chainStrip": {"from": 27, "to": 38, "label": "Resolving order", "links": [[3, "Super Polymerization"], [2, "Phoenix Enforcer"], [1, "Fallen of Albaz"]]},
+   "readyWhen": "You can call the chain in activation order (1 → 2 → 3) and resolution order (3 → 2 → 1).",
+   "nextTeaser": "Next: practise another response window.",
+   "next": "guided-06",
+   "end": {
+    "monsterFaceUp": "Mirrorjade the Iceblade Dragon",
+    "spellSet": "The Fallen & The Virtuous",
+    "damage": 0
+   },
+   "_credit": "Authored by ChatGPT - pending Seto/team fact check"
+  },
+  "guided-06": {
+   "lesson": 6,
+   "title": "Save Ash for the play that matters",
+   "shortTitle": "Save Ash",
+   "intro": "You have one Ash Blossom. Their Sage searches first, but their next play can put Blue-Eyes White Dragon on the field.",
+   "goal": "Hold Ash for Roar, then set up your own turn.",
+   "setup": "You’re going second against Azure Sovereign. This practice hand tells you Roar is coming; a real duel won’t.",
+   "choices": [
+    {
+     "at": 7,
+     "kind": "SELECT_CHAIN",
+     "answer": "Do not chain",
+     "options": [
+      "Do not chain",
+      "Chain · Ash Blossom & Joyous Spring"
+     ],
+     "prompt": "Sage is searching. Spend Ash on it, or wait for their next play?",
+     "hint": "In this drill, you know Roar is coming. Save Ash to stop the Dragon itself.",
+     "wrong": "Ash can stop Sage, but that spends it before the summon you are saving it for.",
+     "wrongBy": {
+      "Chain · Ash Blossom & Joyous Spring": "Ash can stop Sage, but that spends it before the summon you are saving it for."
+     },
+     "right": "Let Sage search. Stopping Roar keeps Blue-Eyes White Dragon off the field in this line.",
+     "show": "Choose Do not chain. Sage adds Effect Veiler."
+    },
+    {
+     "at": 14,
+     "kind": "SELECT_CHAIN",
+     "answer": "Chain · Ash Blossom & Joyous Spring",
+     "options": [
+      "Chain · Ash Blossom & Joyous Spring",
+      "Do not chain"
+     ],
+     "prompt": "They activated Roar of the Blue-Eyed Dragons. Is this your chance to use Ash?",
+     "hint": "Roar can summon from the Deck. Chain Ash before Roar resolves.",
+     "wrong": "If you let Roar resolve, it can summon a Dragon before you can use Ash.",
+     "wrongBy": {
+      "Do not chain": "If you let Roar resolve, it can summon a Dragon before you can use Ash."
+     },
+     "right": "Ash stops Roar’s effect. Wait until the card is activated, not until the Dragon appears.",
+     "show": "Chain Ash Blossom. It is discarded, and Roar’s effect is negated."
+    },
+    {
+     "at": 26,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Normal Summon · Aluber the Jester of Despia",
+     "options": [
+      "Normal Summon · Aluber the Jester of Despia",
+      "Set monster · Aluber the Jester of Despia"
+     ],
+     "prompt": "They’ve passed. Which action puts Aluber face-up and offers its search?",
+     "hint": "Choose Normal Summon, not Set monster.",
+     "wrong": "Setting Aluber won’t offer its summon effect.",
+     "wrongBy": {
+      "Set monster · Aluber the Jester of Despia": "Setting Aluber won’t offer its summon effect."
+     },
+     "right": "You get Aluber’s search by summoning it face-up.",
+     "show": "Normal Summon Aluber. The lesson picks the zone."
+    },
+    {
+     "at": 30,
+     "kind": "SELECT_EFFECTYN",
+     "answer": "Yes",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "prompt": "Use Aluber’s effect to find a Branded Spell or Trap?",
+     "hint": "Choose Yes. They do not use the Effect Veiler they searched in this drill.",
+     "wrong": "No keeps Aluber on the board but skips the spell search.",
+     "wrongBy": {
+      "No": "No keeps Aluber on the board but skips the spell search."
+     },
+     "right": "Aluber adds Branded Fusion. In a real game, remember the Veiler you let them search.",
+     "show": "Choose Yes. The lesson picks Branded Fusion."
+    },
+    {
+     "at": 36,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Set · The Fallen & The Virtuous",
+     "options": [
+      "Set · The Fallen & The Virtuous",
+      "Activate · The Fallen & The Virtuous"
+     ],
+     "prompt": "Keep Branded Fusion in hand. How do you prepare your Quick-Play Spell for their turn?",
+     "hint": "Choose Set on The Fallen & The Virtuous.",
+     "wrong": "Activating it would use your answer now. For this drill, save it for their turn.",
+     "wrongBy": {
+      "Activate · The Fallen & The Virtuous": "Activating it would use your answer now. For this drill, save it for their turn."
+     },
+     "right": "You have a Branded starter in hand and an answer Set for their turn.",
+     "show": "Set The Fallen & The Virtuous. The lesson picks its zone."
+    }
+   ],
+   "recap": [
+    "Sage’s search and Roar’s summon can both be stopped by Ash. In this line, Roar is the better place to use it.",
+    "Chain Ash while Roar is still on the chain. Once Roar resolves, it’s too late.",
+    "Passing on Sage has a cost: the opponent gets Effect Veiler. Watch for it on your turn in a real game."
+   ],
+   "recapSummary": "They didn’t summon Blue-Eyes White Dragon. You have Aluber, a Set Quick-Play Spell and Branded Fusion in hand.",
+   "readyWhen": "You can name which effect to stop in this hand and what you gave up by waiting.",
+   "nextTeaser": "Next: keep practising your timing.",
+   "next": "guided-07",
+   "end": {
+    "monsterFaceUp": "Aluber the Jester of Despia",
+    "spellSet": "The Fallen & The Virtuous",
+    "damage": 0
+   },
+   "_credit": "Authored by ChatGPT - pending Seto/team fact check"
+  },
+  "guided-07": {
+   "lesson": 7,
+   "title": "Set a Quick-Play for their turn",
+   "shortTitle": "Set it for later",
+   "intro": "Prepare a Quick-Play Spell on your turn, then use it to answer Azure Sovereign on theirs.",
+   "goal": "Set your Spell, end your turn and chain it to Lordly Lode.",
+   "setup": "You are going first. This drill skips other legal plays so you can practise one timing rule.",
+   "choices": [
+    {
+     "at": 0,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Set · The Fallen & The Virtuous",
+     "options": [
+      "Set · The Fallen & The Virtuous",
+      "End turn"
+     ],
+     "prompt": "How do you prepare your Quick-Play Spell for their turn?",
+     "hint": "A Quick-Play Spell must already be face-down on your field to use it on their turn.",
+     "wrong": "Passing leaves it in your hand, where it can’t be activated on their turn.",
+     "wrongBy": {
+      "End turn": "Passing leaves it in your hand, where it can’t be activated on their turn."
+     },
+     "right": "Set it now. You can’t activate it this turn, but you can use it on their turn.",
+     "show": "Choose Set. The lesson picks the Spell & Trap Zone."
+    },
+    {
+     "at": 4,
+     "kind": "SELECT_IDLECMD",
+     "answer": "End turn",
+     "options": [
+      "End turn",
+      "Normal Summon · Aluber the Jester of Despia"
+     ],
+     "prompt": "Your Quick-Play Spell is Set. How do you make it ready for their turn?",
+     "hint": "You can’t activate it the turn you Set it. End your turn to practise the timing.",
+     "wrong": "Normal Summoning is legal, but it doesn’t change when your Set Spell can be used.",
+     "wrongBy": {
+      "Normal Summon · Aluber the Jester of Despia": "Normal Summoning is legal, but it doesn’t change when your Set Spell can be used."
+     },
+     "right": "End your turn. The Set Quick-Play can now respond to a legal play on their turn.",
+     "show": "Choose End turn. Watch for their next Spell."
+    },
+    {
+     "at": 10,
+     "kind": "SELECT_CHAIN",
+     "answer": "Chain · The Fallen & The Virtuous",
+     "options": [
+      "Chain · The Fallen & The Virtuous",
+      "Do not chain"
+     ],
+     "prompt": "They activated Primite Lordly Lode. Use your Set Spell now or pass?",
+     "hint": "It’s their turn now. Chain the Spell you Set last turn while Lode is still on the Chain.",
+     "wrong": "Passing lets the search resolve. This is the response window you Set the Spell for.",
+     "wrongBy": {
+      "Do not chain": "Passing lets the search resolve. This is the response window you Set the Spell for."
+     },
+     "right": "The Spell was Set on your turn. You can chain it now to destroy Lode before it resolves.",
+     "show": "Chain The Fallen & The Virtuous. The lesson picks the cost and target."
+    }
+   ],
+   "recap": [
+    "You can’t activate a Quick-Play Spell on the turn you Set it.",
+    "You can activate it from your field on a later turn, including your opponent’s turn, when its activation is legal.",
+    "In this drill you chained your Set Spell to Lordly Lode before its search could resolve."
+   ],
+   "recapSummary": "Lordly Lode is gone and didn’t add a card. You kept Ash Blossom in hand.",
+   "readyWhen": "You can say which turn you Set your Spell and why it was legal to chain it later.",
+   "nextTeaser": "Next: practise choosing an attack.",
+   "next": "guided-08",
+   "end": {},
+   "_credit": "Authored by ChatGPT - pending Seto/team fact check"
+  },
+  "guided-08": {
+   "lesson": 8,
+   "title": "Choose an attack that deals damage",
+   "shortTitle": "Battle damage",
+   "intro": "Two monsters, two battle positions. Only one takes damage off your opponent’s LP here.",
+   "goal": "Read their battle positions, use Mirrorjade to deal 1,400 damage, then enter Main Phase 2.",
+   "setup": "You go second against Azure Sovereign. The drill shows the Fusion setup and picks the attack target.",
+   "choices": [
+    {
+     "at": 48,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Enter Battle Phase",
+     "options": [
+      "Enter Battle Phase",
+      "End turn"
+     ],
+     "prompt": "Mirrorjade is ready. Which phase lets you attack this turn?",
+     "hint": "Check both monsters: Beryl has 1,600 ATK; Blue-Eyes is in Defense with 2,500 DEF.",
+     "wrong": "Ending the turn skips your chance to attack. Go to Battle Phase instead.",
+     "wrongBy": {
+      "End turn": "Ending the turn skips your chance to attack. Go to Battle Phase instead."
+     },
+     "right": "Enter Battle Phase. Compare Mirrorjade’s 3,000 ATK to the value that matters for each target.",
+     "show": "Choose Enter Battle Phase. Look for the monster in Attack Position."
+    },
+    {
+     "at": 51,
+     "kind": "SELECT_BATTLECMD",
+     "answer": "Attack · Mirrorjade the Iceblade Dragon",
+     "options": [
+      "Attack · Mirrorjade the Iceblade Dragon",
+      "Enter Main Phase 2"
+     ],
+     "prompt": "Say which target deals damage. Then choose the action that starts Mirrorjade’s attack.",
+     "hint": "Beryl is in Attack Position. Mirrorjade’s 3,000 ATK minus Beryl’s 1,600 ATK is 1,400.",
+     "wrong": "Main Phase 2 ends your chance to attack this turn. Beryl is still an open target.",
+     "wrongBy": {
+      "Enter Main Phase 2": "Main Phase 2 ends your chance to attack this turn. Beryl is still an open target."
+     },
+     "right": "Declare the attack. Watch Beryl leave the field and their LP drop by 1,400.",
+     "show": "Choose Attack with Mirrorjade. The drill attacks Ether Beryl for you."
+    },
+    {
+     "at": 67,
+     "kind": "SELECT_BATTLECMD",
+     "answer": "Enter Main Phase 2",
+     "options": [
+      "Enter Main Phase 2",
+      "End turn"
+     ],
+     "prompt": "Beryl is down. Which action lets you finish your plays before ending the turn?",
+     "hint": "Mirrorjade has already attacked. Main Phase 2 lets you continue your turn.",
+     "wrong": "End turn skips your chance to make more plays. Use Main Phase 2 to stop and review the board.",
+     "wrongBy": {
+      "End turn": "End turn skips your chance to make more plays. Use Main Phase 2 to stop and review the board."
+     },
+     "right": "Enter Main Phase 2. Blue-Eyes is still there, but the opponent has lost 1,400 LP.",
+     "show": "Choose Enter Main Phase 2 to review the result."
+    }
+   ],
+   "recap": [
+    "Against an Attack Position monster, compare your attacker’s ATK with its ATK.",
+    "Against a Defense Position monster, compare your attacker’s ATK with its DEF. Mirrorjade can destroy this Blue-Eyes, but it doesn’t deal piercing damage.",
+    "Ether Beryl was in Attack Position: 3,000 − 1,600 = 1,400 damage."
+   ],
+   "recapSummary": "Your opponent is on 6,600 LP. Blue-Eyes is still in Defense Position.",
+   "readyWhen": "You can explain why attacking Beryl dealt damage but attacking this Blue-Eyes wouldn’t.",
+   "nextTeaser": "Next: keep practising battle decisions.",
+   "end": {},
+   "_credit": "Authored by ChatGPT - pending Seto/team fact check"
   }
  }
 }

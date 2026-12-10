@@ -117,15 +117,17 @@ export function installLearningDuelCues(getDb){
   // Use its existing Next line at paused boundaries, retaining the title and teaching caption.
   // Otherwise the native chain display and verified field marks do the work on compact screens.
   if(host.id==='theatre-bar'&&compact.matches){
-   const slot=host.querySelector('.tb-next:not([hidden])');
+   // 10 Dec (dot RELAY-562 row 4): phones have their own line for this, so who responded stays readable while the Chain plays.
+   const slot=phone.matches&&host.querySelector('.tb-live')||host.querySelector('.tb-next:not([hidden])');
    if(slot&&rail.parentElement!==slot)slot.append(rail);else if(!slot)rail.remove();
    return
   }
-  if(rail.parentElement===host)return;
   const anchor=host.querySelector(host.id==='guided-panel'?'.gd-head':'.tb-text');
+  if(rail.parentElement===(anchor?.parentElement||host))return;
   if(anchor)anchor.after(rail);else host.prepend(rail)
  }
- compact.addEventListener?.('change',place);
+ const phone=window.matchMedia('(max-width:600px) and (orientation:portrait)');
+ compact.addEventListener?.('change',place);phone.addEventListener?.('change',place);
  const observer=new MutationObserver(place);
  function clearMarks(){for(const n of marked)n.removeAttribute('data-ddl-cue-mark');marked=[]}
  function show(n,cue,previous=false){

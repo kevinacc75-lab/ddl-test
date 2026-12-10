@@ -1,0 +1,12 @@
+// 11 Dec 2026 04:00 (Claude): Lesson complete waits for the last scene; labels stay off a scene's effect text; a search is not a draw.
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const D=new URL('../dist/',import.meta.url),{recapWait,RECAP_SETTLE,RECAP_MAX}=await import(new URL('learn/guided-duel.mjs',D)),{labelTop}=await import(new URL('presentation.mjs',D));
+test('the recap waits while a scene plays, then 350 ms, and never longer than 20 s without scene news',()=>{
+ assert.equal(recapWait(1000,{busy:false,since:0,first:1000}),RECAP_SETTLE);assert.equal(recapWait(1350,{busy:false,since:0,first:1000}),0);
+ assert.ok(recapWait(6000,{busy:true,since:5000,first:1000})>0);assert.equal(recapWait(6600,{busy:false,since:6500,first:1000}),250);assert.equal(recapWait(5000+RECAP_MAX,{busy:true,since:5000,first:1000}),0)});
+test('a flight label on the effect box moves just below it; elsewhere it stays',()=>{const box={left:20,right:380,top:230,bottom:410};
+ assert.deepEqual(labelTop({top:345,height:56,left:90,right:300},box,844),{top:416,oneLine:false});assert.deepEqual(labelTop({top:500,height:56,left:90,right:300},box,844),{top:500,oneLine:false});assert.deepEqual(labelTop({top:300,height:56,left:400,right:500},box,844),{top:300,oneLine:false});
+ assert.equal(labelTop({top:300,height:56,left:90,right:300},{...box,bottom:343},390).oneLine,true)});
+test('only a real draw is labelled DRAW',()=>{const fx=readFileSync(new URL('fx-r23.mjs',D),'utf8'),p=readFileSync(new URL('presentation.mjs',D),'utf8');assert.match(fx,/m\.draw===true/);assert.equal(p.split("type:'move',draw:true").length,3)});
+test('Guided Lesson 8 is registered, saved for offline use, follows Lesson 7, and its cues match the route',async()=>{const src=f=>readFileSync(new URL(f,D),'utf8');assert.match(src('learn/guided-duel.mjs'),/routes-guided-08\.mjs/);assert.match(src('learn/learn.mjs'),/id:'guided-08',n:8/);assert.ok(JSON.parse(src('offline-assets.json')).includes('./theatre/routes-guided-08.mjs'));
+ const all=JSON.parse(src('learn/guided-copy.json')).lessons,L=all['guided-08'],[r]=(await import(new URL('theatre/routes-guided-08.mjs',D))).default;assert.equal(all['guided-07'].next,'guided-08');assert.deepEqual(L.choices.map(c=>[c.at,c.kind,c.answer]),r.steps.filter(s=>s.choiceAt).map(s=>[s.choiceAt.responseIndex,s.choiceAt.prompt,s.choiceAt.match.label]))});

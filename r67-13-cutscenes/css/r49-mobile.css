@@ -122,3 +122,91 @@ body.in-duel #duel .pile-col.field-side .pile{height:35%}
  body.in-duel:not(#_):not(#_):not(#_) #duel .pile-col.field-side>.zone{flex:2 1 0!important;height:auto!important;width:100%!important}
  body.in-duel:not(#_):not(#_):not(#_) #duel .bridge-mark{display:none!important}
 }
+
+/* 10 Dec 16:00 (Claude): the Chain banner ("CHAIN LINK 1 ...") kept the tablet's side gaps (115 px for the chain column, 80 px for the phase column) and a
+   650 px minimum width in portrait, where those columns do not exist, so every activation was cut off on the right. Portrait: full width, card and words side by side. */
+@media (max-width:900px) and (orientation:portrait){
+ body.in-duel:not(#_) #event-stage[data-compact=true]{left:0!important;right:0!important;padding:12px!important;gap:10px}
+ body.in-duel:not(#_) #event-stage[data-compact=true] .event-copy{flex:0 1 420px!important;width:auto!important;min-width:0!important;max-width:none!important}
+ body.in-duel:not(#_) #event-stage[data-compact=true] .event-card-wrap{flex:none!important}
+}
+@media (max-width:600px) and (orientation:portrait){
+ body.in-duel:not(#_) #event-stage[data-compact=true] .event-card-wrap{width:96px!important}
+ body.in-duel:not(#_) #event-stage[data-compact=true] .event-copy{padding:12px!important}
+ body.in-duel:not(#_) #event-stage[data-compact=true] #event-title{font-size:22px!important;overflow-wrap:anywhere}
+}
+
+/* 10 Dec 19:00 (Claude, dot RELAY-571 row 1): phone Watch. The opponent's open hand was 112 px tall (touch minimum) and hung over their back row, Pause / One action
+   lay across the learner's hand, "Why this choice?" was under the pace buttons, and Skip FX sat on the hand or on "View actions". Each has its own place now. */
+@media (max-width:600px) and (orientation:portrait){
+ body.in-duel:not([data-pc-play]):not(#_):not(#_) #opp-hand:has(>button){left:8px!important;right:72px!important;width:auto!important;height:62px!important;transform:none!important;display:flex!important;justify-content:center;gap:3px!important;padding:0!important}
+ body.in-duel:not([data-pc-play]):not(#_):not(#_) #opp-hand>button{flex:0 1 43px!important;width:43px!important;min-width:0!important;height:62px!important;min-height:0!important;margin:0!important;padding:0!important}
+ body.in-duel:not([data-pc-play]):not(#_):not(#_) #opp-hand>button img{width:100%!important;height:100%!important;object-fit:cover}
+ body.in-duel:not([data-pc-play]):not(#_):not(#_) #spectator-tag{display:none!important} /* the hand itself is face up */
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #my-hand{bottom:calc(114px + env(safe-area-inset-bottom))!important;height:88px!important}
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #my-hand .hand-card{flex:0 0 55px!important;width:55px!important;min-width:55px!important;max-width:55px!important;height:80px!important}
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #duel-quickbar{left:8px!important;right:auto!important;bottom:calc(63px + env(safe-area-inset-bottom))!important}
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) .field-cue{left:auto!important;right:8px!important;bottom:calc(61px + env(safe-area-inset-bottom))!important;padding:0!important}
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) .field-cue>div{display:none!important}
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) .field-cue #cue-open{min-height:46px;height:46px;max-width:calc(100vw - 232px);padding:0 10px!important;font-size:13px;white-space:normal!important;line-height:1.1}
+ /* Skip FX: the free corner at the end of your LP strip, in every mode */
+ body.in-duel:not(#_):not(#_) #skip-fx{inset:auto 3px calc(204px + env(safe-area-inset-bottom)) auto!important;transform:none!important;width:48px!important;min-width:0!important;height:44px!important;min-height:44px!important;padding:2px!important;font-size:11px!important;line-height:1.15;white-space:normal;text-align:center}
+ body.in-duel:not(#_):not(#_):is(.in-theatre,.in-guided) #skip-fx{bottom:calc(102px + var(--gd-dock,0px))!important}
+ body.in-duel:not(#_):not(#_) .player-bar.own{max-width:calc(100vw - 60px)!important}
+}
+/* Tablet held upright, Watch: the same controls lay across the learner's hand. Pace goes to the free strip at the top, Skip FX and Pause / One action beside the learner's LP. */
+@media (min-width:601px) and (orientation:portrait){
+ html body.in-duel.tablet-stage:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) .quick-pace{left:auto!important;right:82px!important;top:10px!important;bottom:auto!important}
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #spectator-tag{left:auto!important;right:82px!important;transform:none!important;top:64px!important}
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #duel-quickbar{left:auto!important;right:12px!important;top:auto!important;bottom:134px!important}
+ body.in-duel:not(.in-guided):not(#_):not(#_) #skip-fx{inset:auto 228px 134px auto!important;transform:none!important}
+}
+/* Landscape tablet, Watch: they overlapped the lower edge of the learner's hand by 15 px; the corner right of the hand is free. */
+@media (min-width:1000px) and (orientation:landscape) and (min-height:600px){
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #duel-quickbar{left:auto!important;right:40px!important;top:auto!important;bottom:28px!important}
+ body.in-duel:not(.in-guided):not(#_):not(#_) #skip-fx{inset:auto 40px 80px auto!important;transform:none!important}
+ body.in-duel[data-pc-play]:not(.in-guided):not(#_):not(#_) #skip-fx{right:70px!important;bottom:calc(50vh - min(31.25vw,50vh) + 126px)!important} /* Play: just above the "Your decision" box (the stage is 1600 x 1000, scaled) */
+}
+/* Learn pace's "Continue" button keeps clear of the moved controls too. */
+@media (max-width:600px) and (orientation:portrait){body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #continue-effect{left:auto!important;right:8px!important;bottom:calc(61px + env(safe-area-inset-bottom))!important;min-height:46px;max-width:calc(100vw - 232px)}}
+@media (min-width:1000px) and (orientation:landscape) and (min-height:600px){body.in-duel:not([data-pc-play]):not(#_):not(#_) #continue-effect{right:40px!important;bottom:132px!important}}
+/* 10 Dec 22:00 (Claude): phone held sideways. The gear and Cards buttons sat on the right, over the "Close" button and the first line of the choice panel in Play, and under
+   the Theatre bar or the lesson panel. The left margin is free: they go there. In Theatre and lessons the stage starts at the left edge, so they share the top row. */
+@media (orientation:landscape) and (max-height:599px) and (max-width:999px){
+ body.in-duel:not(#_):not(#_) #duel-controls-toggle{left:max(8px,env(safe-area-inset-left))!important;right:auto!important;top:8px!important;bottom:auto!important}
+ body.in-duel:not(#_):not(#_) #binder-duel{left:max(8px,env(safe-area-inset-left))!important;right:auto!important;top:62px!important;bottom:auto!important}
+ /* Skip FX sat on the hand; "Chain: Ask me" covered the LP strip on narrower phones. */
+ body.in-duel:not(#_):not(#_) #skip-fx{inset:auto max(8px,env(safe-area-inset-right)) 8px auto!important;transform:none!important}
+ body.in-duel:not(#_):not(#_) #pc-chain{max-width:max(72px,calc((100vw - 160vh)/2 - 10px));white-space:normal;line-height:1.15;padding:4px 8px;border-radius:14px}
+ /* Watch: the four pace buttons shrank with the stage to about 25 px wide (and on narrower phones lay over the LP strip). Full size, one under the other, in the free right margin
+    (app-shell.mjs moves them out of the scaled stage while the phone is sideways). */
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(.in-matchup):not(#_):not(#_)>#quick-pace{display:flex!important;flex-direction:column!important;box-sizing:border-box;width:min(92px,calc((100vw - 160vh)/2 - 12px))!important;min-width:62px;height:auto!important;inset:62px max(6px,env(safe-area-inset-right)) auto auto!important;transform:none!important;padding:3px!important}
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(.in-matchup):not(#_):not(#_)>#quick-pace button{min-width:0!important;width:100%!important;min-height:44px!important;padding:0 2px!important;font-size:11px!important}
+}
+body:not(.in-duel)>#quick-pace{display:none!important}
+/* Theatre bar or lesson panel on the right (same screens as theatre.css and learn/guided-duel.css): gear and Cards side by side top left, Skip FX just left of the panel. */
+@media (orientation:landscape) and (max-height:599px),(orientation:landscape) and (max-width:999px){
+ body.in-duel:is(.in-theatre,.in-matchup):not(.in-guided):not(#_):not(#_):not(#_) :is(#duel-controls-toggle,#binder-duel){left:max(8px,env(safe-area-inset-left))!important;right:auto!important;top:4px!important;bottom:auto!important}
+ body.in-duel:is(.in-theatre,.in-matchup):not(.in-guided):not(#_):not(#_):not(#_) #binder-duel{left:calc(max(8px,env(safe-area-inset-left)) + 58px)!important}
+ body.in-duel:is(.in-theatre,.in-matchup):not(.in-guided):not(#_):not(#_):not(#_) #skip-fx{inset:auto 270px 8px auto!important;transform:none!important}
+}
+@media (orientation:landscape) and (min-width:701px) and (max-width:999px){
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) :is(#duel-controls-toggle,#binder-duel){left:max(8px,env(safe-area-inset-left))!important;right:auto!important;top:4px!important;bottom:auto!important}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #binder-duel{left:calc(max(8px,env(safe-area-inset-left)) + 58px)!important}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #skip-fx{inset:auto 270px 8px auto!important;transform:none!important}
+}
+
+/* 11 Dec 01:00 (Claude, dot RELAY-580 row 3): landscape Play, phone and tablet. The choice panel has the right-hand column; the hand now ends beside it, as the board does, instead of running under it. */
+@media (orientation:landscape){
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand{--rail-w:clamp(280px,30vw,360px);right:max(27%,calc((1600px - 100vw / var(--stage-scale)) / 2 + (16px + var(--rail-w)) / var(--stage-scale)))!important}
+ /* five or more cards share that width evenly (cards you can play used to spread out to a full finger width each) */
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand:has(>.hand-card:nth-child(5))>.hand-card+.hand-card{--card-w:max(112px,var(--touch-size,112px));margin-left:min(-18px,calc((100% - var(--card-w)) / var(--hand-gaps,4) - var(--card-w) - 6px))!important}
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand:has(>.hand-card:nth-child(5))>.hand-card+.hand-card.can-act{--card-w:max(112px,var(--touch-size,112px));margin-left:min(0px,calc((100% - var(--card-w)) / var(--hand-gaps,4) - var(--card-w) - 6px))!important}
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand:has(>.hand-card:nth-child(6)){--hand-gaps:5}
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand:has(>.hand-card:nth-child(7)){--hand-gaps:6}
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand:has(>.hand-card:nth-child(8)){--hand-gaps:7}
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand:has(>.hand-card:nth-child(9)){--hand-gaps:8}
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand:has(>.hand-card:nth-child(10)){--hand-gaps:9}
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand:has(>.hand-card:nth-child(11)){--hand-gaps:10}
+ html body.in-duel.tablet-stage:not(.portrait-overview)[data-pc-play="1"]:not(.in-guided):not(#_):not(#_) #duel #my-hand:has(>.hand-card:nth-child(12)){--hand-gaps:11}
+}

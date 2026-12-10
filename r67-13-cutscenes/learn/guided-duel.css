@@ -115,3 +115,137 @@
 }
 /* Short phones only: while a Hint or wrong-answer note is open, the one-line chain status steps aside so the note and the first answer fit together (it returns with the next view; the board still shows the chain) */
 @media (max-width:599px) and (max-height:740px){#guided-panel:has(.gd-hint,.gd-wrong)>.ddl-learning-cues,#guided-panel.gd-rail-rest>.ddl-learning-cues{display:none!important}}
+
+/* 10 Dec 13:00 (Claude, found in the Lesson 4 screenshots): the board itself.
+   Landscape tablet: the lesson panel sat over the right third of the board; the board now ends where the panel starts. */
+@media (orientation:landscape) and (min-width:1000px){
+ html body.in-duel.in-guided.tablet-stage:not(.portrait-overview):not(#_) #duel #arena-scroll{right:calc((1600px - 100vw / var(--stage-scale)) / 2 + (90px + min(340px,32vw)) / var(--stage-scale) + 40px)!important}
+}
+/* Phone: the normal phone layout (css/r49-mobile.css, stronger selectors) kept its full-height hand and bottom bar inside the shortened stage, so each zone was
+   10 px tall. Smaller hand, no second "Why this choice?" bar (the lesson panel explains the choice), and the room goes to the board. */
+@media (max-width:600px) and (orientation:portrait){
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) #my-hand{bottom:6px!important;height:92px!important;padding:4px 8px!important}
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) #my-hand .hand-card{flex:0 0 57px!important;width:57px!important;min-width:57px!important;max-width:57px!important;height:83px!important}
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) .player-bar.own{bottom:102px!important}
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) #arena-scroll{bottom:150px!important}
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) .field-cue{display:none!important}
+}
+/* Same compact piles and Extra Monster Zones as the short-phone layout in css/r49-mobile.css (760 px and under), for taller phones too: in a lesson the board is always short. */
+@media (max-width:600px) and (min-height:761px) and (orientation:portrait){
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .half{grid-template-columns:58px minmax(0,1fr) 58px!important}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .pile-col{gap:1px!important;min-width:0}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .pile-col .pile{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:2px;padding:0 4px!important;min-height:0!important;overflow:hidden}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .pile-col .pile .pile-stack{display:none!important}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .pile-col .pile::after{order:-1;font:700 10px/1 Inter,system-ui,sans-serif!important;letter-spacing:0;color:#F4E7C6}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .pile-col .pile b{position:static!important;font:800 11px/1 Inter,system-ui,sans-serif!important;color:#fff;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0!important;width:auto!important;height:auto!important}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .pile-col .pile{flex:1 1 0!important;height:auto!important}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .pile-col.field-side>.zone{flex:2 1 0!important;height:auto!important;width:100%!important}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .bridge-mark{display:none!important}
+}
+
+/* 10 Dec 16:45 (Claude, found in the Lesson 5 screenshots): the Chain banner stays on the board, never under the lesson panel or over the hand. */
+body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-compact=true] .event-copy{min-width:0!important}
+@media (orientation:landscape) and (min-width:1000px){
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-compact=true]{right:calc(90px + min(340px,32vw))!important}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-compact=true] .event-copy{flex:0 1 420px!important;width:auto!important}
+}
+@media (max-width:600px) and (orientation:portrait){
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-compact=true]{top:100px!important;bottom:calc(var(--gd-dock,0px) + 150px)!important;padding:4px 12px!important}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-compact=true] .event-copy{padding:6px 10px!important}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-compact=true] #event-seal{font-size:34px!important;line-height:1!important;margin:0!important}
+}
+@media (min-width:601px) and (orientation:portrait){
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-compact=true]{bottom:calc(var(--gd-dock,0px) + 190px)!important}
+}
+/* Short phones: the big number repeats "CHAIN LINK n"; without it the words fit over the board. */
+@media (max-width:600px) and (max-height:760px) and (orientation:portrait){body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-compact=true] #event-seal{display:none!important}}
+
+/* 10 Dec 19:00 (Claude, dot RELAY-574 row 4): the full card scene (card + effect text) stays on the board too: never under the lesson panel, the hand or the LP strip. */
+@media (orientation:landscape) and (min-width:1000px){
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-spotlight=true]{right:calc(90px + min(340px,32vw))!important;bottom:168px!important;max-height:none!important;padding:60px 16px 12px 132px!important;grid-template-columns:minmax(110px,190px) minmax(0,1fr)!important;gap:10px 18px!important}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-spotlight=true] .event-card-wrap img{max-height:46dvh!important}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-spotlight=true] .event-copy{width:auto!important;max-width:100%!important}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-spotlight=true] #event-title{font-size:22px!important;overflow-wrap:anywhere}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-spotlight=true] #event-line{font-size:17px!important}
+}
+@media (min-width:601px) and (orientation:portrait){
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-spotlight=true]{bottom:calc(var(--gd-dock,0px) + 200px)!important;max-height:none!important;padding:70px 90px 12px 24px!important;grid-template-columns:minmax(120px,190px) minmax(0,1fr)!important}
+}
+@media (max-width:600px) and (orientation:portrait){
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-spotlight=true]{bottom:calc(var(--gd-dock,0px) + 6px)!important;max-height:none!important;padding:56px 14px 8px!important} /* the scene may cover the hand for a moment; its words never run under the panel */
+}
+/* Skip FX in a lesson: beside the hand or the LP strip, never on the hand or under the panel (phones: css/r49-mobile.css). */
+@media (orientation:landscape) and (min-width:1000px){body.in-duel.in-guided:not(#_):not(#_) #skip-fx{inset:auto 78px 28px auto!important;transform:none!important}}
+@media (min-width:601px) and (orientation:portrait){body.in-duel.in-guided:not(#_):not(#_) #skip-fx{inset:auto 14px calc(var(--gd-dock,0px) + clamp(64px,10dvh,106px) + 20px) auto!important;transform:none!important}}
+/* Summon and phase scenes in a lesson keep to the board area too, so their words are not under the panel. */
+@media (orientation:landscape) and (min-width:1000px){
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage:not([data-compact=true]):not([data-spotlight=true]){right:calc(90px + min(340px,32vw))!important}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage:not([data-compact=true]):not([data-spotlight=true]) .event-copy{width:100%!important;max-width:100%!important}
+}
+@media (orientation:portrait){
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage:not([data-compact=true]):not([data-spotlight=true]){bottom:calc(var(--gd-dock,0px) + 10px)!important;height:auto!important}
+}
+
+/* 10 Dec 22:15 (Claude): phones held upright. The Cards button sat on the opponent's Extra Deck and corner zones; it now shares the top row with the gear. */
+@media (max-width:600px) and (orientation:portrait){
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #binder-duel{top:6px!important;right:62px!important;left:auto!important;bottom:auto!important;width:44px!important;min-width:0!important;height:44px!important;min-height:0!important;padding:0!important}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) .player-bar.opponent{max-width:calc(100vw - 118px)!important}
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) .player-bar.opponent .player-avatar{width:36px!important;flex:0 0 36px!important}
+ /* the opponent's face-down hand is a thin row above their cards, no longer hanging over their back row; the board starts higher */
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) #opp-hand{top:53px!important;height:24px!important;display:flex!important;justify-content:center;gap:3px!important;transform:none!important;left:0!important;right:0!important;width:100%!important}
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) #opp-hand>*{height:24px!important;min-height:0!important;width:17px!important;min-width:0!important;flex:0 0 17px!important;margin:0!important;padding:0!important}
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) #arena-scroll{top:72px!important}
+}
+/* Short phones (360 x 740): a smaller hand, and the room goes to the zones (they were about 18 px tall). */
+@media (max-width:600px) and (max-height:780px) and (orientation:portrait){
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) #my-hand{height:74px!important;padding:3px 8px!important}
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) #my-hand .hand-card{flex:0 0 46px!important;width:46px!important;min-width:46px!important;max-width:46px!important;height:67px!important}
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) .player-bar.own{bottom:82px!important}
+ html body.in-duel.in-guided:not(#_):not(#_):not(#_) #arena-scroll{bottom:130px!important}
+}
+
+/* 10 Dec 22:30 (dot RELAY-574 row 4): Lesson 5's "3 -> 2 -> 1" strip */
+#guided-panel .gd-strip{margin:6px 0 8px;padding:6px 10px;border:1px solid #64799b66;border-radius:8px;background:#111b32;font-size:13.5px;line-height:1.35}
+#guided-panel .gd-strip b{display:block;font-size:12px;color:#c9d3ff;margin-bottom:3px}
+#guided-panel .gd-links{display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center}
+#guided-panel .gd-links span{white-space:nowrap;font-weight:700}
+#guided-panel .gd-links i{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#F2D48A;color:#1B1205;font:800 12px/1 Inter,system-ui,sans-serif}
+#guided-panel .gd-links em{color:#F2D48A;font-style:normal}
+/* Phones: the ATK plate was bigger than the zone and hid the card under it. */
+@media (max-width:600px) and (orientation:portrait){
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #duel .zone .card-stats{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;transform:none!important;margin:0!important;padding:1px 0!important;font-size:8.5px!important;line-height:1.1!important;letter-spacing:0!important;border-radius:3px!important;white-space:nowrap}
+}
+/* 10 Dec 22:45 (Claude): lessons on a phone held sideways. Same short head as on an upright phone, one-line footer buttons and tighter answers, so the question, the note and an answer fit together. */
+@media (orientation:landscape) and (min-width:701px) and (max-width:999px) and (max-height:480px){
+ #guided-panel{top:8px;right:8px;width:248px;max-height:calc(100dvh - 16px);padding:7px 10px;background:#090f24}
+ #guided-panel .gd-brand{display:none}
+ #guided-panel .gd-head{gap:1px 8px;margin-bottom:3px}
+ #guided-panel .gd-count{margin-left:auto}
+ #guided-panel .gd-head b{order:2;flex-basis:100%;min-width:0;font-size:15px}
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-tl{display:none}
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-ts{display:inline}
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-move{display:none}
+ #guided-panel:is([data-mode=cue],[data-mode=sending]) .gd-backq{order:1}
+ #guided-panel .gd-text{margin:2px 0 4px;font-size:15px;line-height:1.35}
+ #guided-panel :is(.gd-hint,.gd-wrong,.gd-right){margin:3px 0;padding:5px 8px;font-size:14px;line-height:1.35}
+ #guided-panel .gd-opts{gap:5px;margin:3px 0 5px}
+ #guided-panel .gd-opt{padding:5px 10px;font-size:14px;line-height:1.25}
+ #guided-panel .gd-foot{margin-top:4px;padding-top:4px}
+ #guided-panel .gd-foot button{flex:1 1 0;padding:0 4px;font-size:13px;white-space:nowrap}
+ #guided-panel>.ddl-learning-cues{margin:0 0 3px;font-size:12px}
+ #guided-panel:has(.gd-hint,.gd-wrong)>.ddl-learning-cues,#guided-panel.gd-rail-rest>.ddl-learning-cues{display:none!important}
+}
+/* Same screens: scenes stop where the lesson panel starts, so their words are not under it. */
+@media (orientation:landscape) and (min-width:701px) and (max-width:999px){
+ #guided-panel>.ddl-learning-cues p{display:block}
+ #guided-panel>.ddl-learning-cues .ddl-cue-label{margin-right:.3rem}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage{right:264px!important}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage .event-copy{min-width:0!important;max-width:100%!important}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage #event-title{font-size:20px!important;overflow-wrap:anywhere}
+ body.in-duel.in-guided:not(#_):not(#_) #event-stage[data-spotlight=true]{padding:56px 10px 12px 10px!important;grid-template-columns:100px minmax(0,1fr)!important;max-height:none!important}
+}
+
+/* 11 Dec 01:00 (Claude): upright tablet. The opponent's face-down hand lay partly under their LP strip; it now starts right of it. */
+@media (min-width:601px) and (orientation:portrait){
+ body.in-duel.in-guided:not(#_):not(#_):not(#_) #opp-hand{left:346px!important;right:100px!important;width:auto!important;transform:none!important}
+}

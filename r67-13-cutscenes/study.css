@@ -163,7 +163,7 @@
 
 /* Dot: compact Lapis & Gold heading + native navigation. Study only; content and desktop tabs stay intact. */
 #branded-study .st-title-compact,#branded-study .st-compact-nav{display:none}
-@media (orientation:portrait){
+@media (orientation:portrait),(max-height:500px){/* 10 Dec: short landscape phones get the compact heading too */
  #branded-study .st-head{
   box-sizing:border-box;flex:none;align-items:center;min-height:56px;
   padding:6px 14px 6px 10px;gap:12px;overflow:visible;
@@ -248,3 +248,15 @@
 #branded-study .st-book-line summary span{color:#b9c8dd}
 #branded-study :is(button,input,summary,select):focus-visible{outline:2px solid #8be4ea;outline-offset:2px}
 @media (max-width:355px){#branded-study .st-lapis-hero{grid-template-columns:minmax(0,1fr)}#branded-study .st-crest{display:none}}
+
+/* 10 Dec (dot 528/529): quiz question first, number grid in a menu; synergy names end in … instead of being cut; Jump to threats */
+#branded-study .st-qtext:focus,#branded-study #st-threats:focus{outline:none}
+#branded-study .st-qjump{max-width:780px;margin:14px 0;border:1px solid var(--st-line);border-radius:14px;background:var(--st-card)}
+#branded-study .st-qjump summary{min-height:48px;display:flex;align-items:center;padding:0 16px;cursor:pointer;font-weight:700}
+#branded-study .st-qjump summary::before{content:'▸';margin-right:10px;color:var(--st-gold)}#branded-study .st-qjump[open] summary::before{content:'▾'}
+#branded-study .st-qjump .st-qdots{padding:4px 14px 0}#branded-study .st-qjump .st-qrestart{padding-bottom:10px}#branded-study .st-qjump .st-qdots button{width:44px;height:44px}
+#branded-study .st-qrestart{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 14px 14px}#branded-study .st-qrestart p{flex-basis:100%;margin:0}
+#branded-study .st-qrestart button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #64799b77;background:transparent;color:inherit;font-size:15px}
+#branded-study .st-synnode small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;hyphens:auto;padding-bottom:0;border-bottom:3px solid transparent}
+#branded-study #st-threats{scroll-margin-top:8px}
+@media (max-height:500px){#branded-study .st-lead{margin:0 0 8px}#branded-study .st-q{padding:12px}#branded-study .st-qtext{margin-bottom:10px}}

@@ -19,6 +19,8 @@ export function installDuelQuickbar(){
  const vis=e=>!!e&&!e.hidden&&!e.closest('[hidden]')&&e.getClientRects().length>0&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden';
  const hit=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
  function place(){raf=0;if(!document.body.classList.contains('in-duel'))return;
+  /* 10 Dec 19:00 (dot RELAY-571 row 1): Watch has fixed places for these (css/r49-mobile.css), clear of the hand, LP and every zone. */
+  if((innerWidth<=900&&innerHeight>innerWidth||innerWidth>=1000&&innerHeight>=600&&innerWidth>innerHeight)&&!document.body.hasAttribute('data-pc-play')){slot=null;for(const n of [skip,bar])if(n)for(const p of ['left','top','right','bottom'])n.style.removeProperty(p);return}
   if(skip){skip.style.removeProperty('bottom');if(innerWidth<=760&&vis(skip)&&vis(pace)){const s=skip.getBoundingClientRect(),q=pace.getBoundingClientRect();if(hit(s,q))skip.style.setProperty('bottom',Math.round(innerHeight-q.top+8)+'px','important')}}
   if(!vis(bar))return;
   if(vis(skip)){const s=skip.getBoundingClientRect();
@@ -33,6 +35,6 @@ export function installDuelQuickbar(){
   else for(const p of ['left','top','right','bottom'])bar.style.removeProperty(p)}
  const later=()=>{if(!raf)raf=requestAnimationFrame(place)};
  if(skip)new MutationObserver(later).observe(skip,{attributes:true,attributeFilter:['hidden','class']});
- addEventListener('resize',()=>{slot=null;later()});new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class']});later();
+ addEventListener('resize',()=>{slot=null;later()});new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class','data-pc-play']});later();
  return {sync,place};
 }

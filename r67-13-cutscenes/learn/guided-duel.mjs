@@ -7,10 +7,10 @@
 //  - Hint: text only.  Show me: plays the step as a labelled demo, never credited; Try again rewinds to the cue.
 //  - Any mismatch: "This lesson step didn't load" with Restart / Exit; no choice is made for the learner.
 // Copy: dot's screen copy (RELAY-505), authored by ChatGPT - pending Seto/team fact check.
-import R01 from '../theatre/routes-guided-01.mjs';import R02 from '../theatre/routes-guided-02.mjs';import R03 from '../theatre/routes-guided-03.mjs';
-const ROUTES=[...R01,...R02,...R03];/* 9 Dec: lesson 3 from dot's RELAY-537 *//* 5 Dec 06:15: lesson 2 from dot's Package 3 route + Package 5 copy / cue map r7 */
+import R01 from '../theatre/routes-guided-01.mjs';import R02 from '../theatre/routes-guided-02.mjs';import R03 from '../theatre/routes-guided-03.mjs';import R04 from '../theatre/routes-guided-04.mjs';import R05 from '../theatre/routes-guided-05.mjs';import R06 from '../theatre/routes-guided-06.mjs';import R07 from '../theatre/routes-guided-07.mjs';import R08 from '../theatre/routes-guided-08.mjs';
+const ROUTES=[...R01,...R02,...R03,...R04,...R05,...R06,...R07,...R08];/* 10 Dec 19:00: lesson 6 from dot's RELAY-575 *//* 10 Dec: lesson 5 from dot's RELAY-572 *//* 10 Dec: lesson 4 from dot's RELAY-569 *//* 9 Dec: lesson 3 from dot's RELAY-537 *//* 5 Dec 06:15: lesson 2 from dot's Package 3 route + Package 5 copy / cue map r7 */
 
-export const GUIDED_AVAILABLE=['guided-01','guided-02','guided-03'];
+export const GUIDED_AVAILABLE=['guided-01','guided-02','guided-03','guided-04','guided-05','guided-06','guided-07','guided-08'];
 const PROGRESS_KEY='ddl-guided-progress-v1';
 export function guidedProgress(){try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{}')||{}}catch{return {}}}
 function saveProgress(id){try{const p=guidedProgress();p[id]={done:true,at:new Date().toISOString().slice(0,10)};localStorage.setItem(PROGRESS_KEY,JSON.stringify(p))}catch{}}
@@ -32,6 +32,11 @@ export function guidedMode(t,paused,lesson,started=true){const g=t?.guided;if(!g
  if(at===0&&paused&&!g.solved.length)return {mode:'intro'};
  return {mode:paused?'held':'watch'}}
 
+/* 11 Dec 04:00: the recap waits for the last card scene. Pure; tested in Node. s = {busy, since (last scene start/stop), first (recap first due)}.
+   Shows 350 ms after the scenes stop (one scene can follow another), or after 20 s without any scene news so a lost "finished" can never block a lesson. */
+export const RECAP_SETTLE=350,RECAP_MAX=20000;
+export function recapWait(now,s){const from=Math.max(s.since,s.first);return Math.max(0,from+(s.busy?RECAP_MAX:RECAP_SETTLE)-now)}
+
 export function installGuided({theatre,getWorker,rewind,notify=()=>{}}={}){
  if(typeof document==='undefined'||document.getElementById('guided-panel'))return {state(){}};
  if(!document.querySelector('link[href$="guided-duel.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='./learn/guided-duel.css';document.head.append(l)}
@@ -42,7 +47,7 @@ export function installGuided({theatre,getWorker,rewind,notify=()=>{}}={}){
  const narrow=window.matchMedia('(orientation:portrait),(max-width:700px)');
  const updateDock=()=>{const stage=document.getElementById('duel');if(!stage)return;
   const reserve=narrow.matches&&!panel.hidden?Math.ceil(panel.getBoundingClientRect().height+(parseFloat(getComputedStyle(panel).bottom)||0)+6):0;
-  stage.style.setProperty('--gd-dock',reserve+'px');
+  stage.style.setProperty('--gd-dock',reserve+'px');document.body.style.setProperty('--gd-dock',reserve+'px');/* 10 Dec: the event stage sits outside #duel */
   stage.style.setProperty('--gd-compact-scale',String(Math.max(.1,Math.min((window.innerWidth-264)/1600,window.innerHeight/1000))))};
  if(typeof ResizeObserver==='function')new ResizeObserver(updateDock).observe(panel);
  window.addEventListener('resize',updateDock,{passive:true});
@@ -54,11 +59,13 @@ export function installGuided({theatre,getWorker,rewind,notify=()=>{}}={}){
   const ok=theatre?.launchRoute?.({...route,guided:{end:L.end}});if(!ok)return false;
   active=id;lastX=null;local=null;sent=null;lastRight=null;confirm=null;credited=false;started=false;rejectSeen=0;panel.hidden=false;panel.dataset.mode='loading';
   panel.innerHTML=`<div class="gd-head"><span class="gd-eyebrow">${esc(ui('title')).toUpperCase()} · LESSON ${L.lesson}</span><b>${esc(L.title)}</b></div><p class="gd-text">${esc(ui('loading'))}</p>`;return true}
- function leave(toLearn=true){const was=active;active=null;panel.hidden=true;panel.innerHTML='';local=null;sent=null;confirm=null;document.body.classList.remove('in-guided');
+ function leave(toLearn=true){clearTimeout(recapTimer);recapTimer=0;recapShown=false;fx.first=0;const was=active;active=null;panel.hidden=true;panel.innerHTML='';local=null;sent=null;confirm=null;document.body.classList.remove('in-guided');
   theatre?.exit?.();if(toLearn&&was)setTimeout(()=>document.dispatchEvent(new CustomEvent('ddl-learn-open',{detail:{view:'guided'}})),60)}
  function resume(){if(lastX?.paused)document.getElementById('pause')?.click()}
  function post(type,extra){const w=getWorker?.();if(!w||!lastX?.theatre)return false;w.postMessage({type,id:lastX.theatre.id,at:lastX.theatre.at,...extra});return true}
  const btn=(act,label,cls='')=>`<button type="button" data-gd="${act}"${cls?` class="${cls}"`:''}>${esc(label)}</button>`;
+ const fx={busy:false,since:0,first:0};let recapTimer=0,recapShown=false;
+ document.addEventListener('ddl-fx-busy',e=>{fx.busy=!!e.detail;fx.since=Date.now();if(active&&recapTimer)render()});
  let shownKey='';
  function replacePanel(html,key=''){
   const prior=document.activeElement;
@@ -106,6 +113,10 @@ export function installGuided({theatre,getWorker,rewind,notify=()=>{}}={}){
  }
  function render(){const x=lastX,t=x?.theatre,L=lessonCopy();if(!t||!L)return;let v=guidedMode(t,!!x.paused,L,started);
   if(sent!=null&&t.at===sent&&v.mode==='cue')v={...v,mode:'sending'};
+  clearTimeout(recapTimer);recapTimer=0;
+  if(v.mode!=='complete'){recapShown=false;fx.first=0}
+  else{if(!credited){credited=true;saveProgress(active)}/* credit is saved at once, even if the learner leaves during the scene */
+   if(!recapShown){fx.first||=Date.now();const ms=recapWait(Date.now(),fx);if(ms){v={mode:'watch'};recapTimer=setTimeout(render,ms+5)}else recapShown=true}}
   panel.dataset.mode=v.mode;panel.dataset.at=String(t.at);const n=L.choices.length,isCue=v.mode==='cue'||v.mode==='sending';
   /* 9 Dec 15:00 (dot RELAY-547 follow-up): after Try again the short-phone chain strip stays aside for the rest of that choice, so both answers stay in view (CSS limits this to short phones) */
   panel.classList.toggle('gd-rail-rest',isCue&&railRest===t.at);
@@ -115,9 +126,11 @@ export function installGuided({theatre,getWorker,rewind,notify=()=>{}}={}){
   /* 9 Dec 06:00 (dot RELAY-538): Restart and Exit live in a non-scrolling footer; only the lesson body scrolls, so Exit is always reachable on a phone */
   const quiet='',tools='',foot=`<div class="gd-foot">${btn('restart',ui('restart'),'gd-quiet')}${btn('exit',ui('exit'),'gd-quiet')}</div>`,wrap=(b,f)=>`<div class="gd-body">${b}</div>${f?foot:''}`;
   if(confirm){replacePanel(head+wrap(`<h3>${esc(ui(confirm+'Heading'))}</h3><p class="gd-text">${esc(ui(confirm+'Body'))}</p><div class="gd-actions">${btn('confirm-'+confirm,ui(confirm),'gd-main')}${btn('stay',ui('stay'))}</div>`),'confirm|'+confirm);return}
+  /* 10 Dec 22:30 (dot RELAY-574 row 4): the whole Chain in the order it resolves, so a glance away doesn't lose it */
+  const cs=L.chainStrip,strip=cs?`<p class="gd-strip"><b>${esc(cs.label)}</b><span class="gd-links">${cs.links.map(([n,name])=>`<span><i>${n}</i> ${esc(name)}</span>`).join('<em aria-hidden="true">→</em>')}</span></p>`:'';
   let body='';
   if(v.mode==='intro')body=`<p class="gd-text">${esc(L.intro)}</p><p class="gd-sub"><b>Goal:</b> ${esc(L.goal)}</p>${L.setup?`<p class="gd-sub">${esc(L.setup)}</p>`:''}<div class="gd-actions">${btn('start',ui('start'),'gd-main')}${quiet}</div>`;
-  else if(v.mode==='watch'||v.mode==='held')body=(lastRight!=null?`<p class="gd-right"><b>${esc(ui('rightHeading'))}</b> ${esc(lastRight)}</p>`:'')+`<p class="gd-text gd-watching">${esc(ui('watch'))}…</p>`+(v.mode==='held'?`<div class="gd-actions">${btn('resume',ui('continueButton'),'gd-main')}${quiet}</div>`:tools);
+  else if(v.mode==='watch'||v.mode==='held')body=(lastRight!=null?`<p class="gd-right"><b>${esc(ui('rightHeading'))}</b> ${esc(lastRight)}</p>`:'')+`<p class="gd-text gd-watching">${esc(ui('watch'))}…</p>`+(cs&&t.at>=cs.from&&t.at<cs.to?strip:'')+(v.mode==='held'?`<div class="gd-actions">${btn('resume',ui('continueButton'),'gd-main')}${quiet}</div>`:tools);
   else if(v.mode==='cue'||v.mode==='sending'){const c=v.choice;
    const opts=v.options.map(l=>`<button type="button" class="gd-opt" data-gd="pick" data-label="${esc(l)}"${v.mode==='sending'?' disabled':''}>${esc(l)}</button>`).join('');
    let fb='';const mine=local?.at===t.at,fold=mine&&local.clamp&&!local.full,fa=k=>fold?` gd-clamp" data-gd="fullfb" role="button" tabindex="0" aria-expanded="false" aria-label="${esc(ui(k))}`:'';
@@ -125,8 +138,8 @@ export function installGuided({theatre,getWorker,rewind,notify=()=>{}}={}){
    body=`<p class="gd-eyebrow gd-move${fb?' gd-move-fb':''}">${esc(ui('yourMove'))}</p><p class="gd-text gd-q" tabindex="-1">${esc(c.prompt)}</p>${fb}`+(local?.kind==='wrong'&&local.at===t.at?`<div class="gd-actions">${btn('retry',ui('tryAgain'),'gd-main')}${quiet}</div>`:`<div class="gd-opts">${opts}</div><div class="gd-actions">${btn('hint',ui('hint'))}${btn('show',ui('showMe'))}${quiet}</div>`)}
   else if(v.mode==='demo'){const c=L.choices.find(c=>c.at===v.demoAt);body=`<p class="gd-eyebrow gd-demo">${esc(ui('demoLabel'))}</p><p class="gd-text">${esc(c?.show||'')}</p>`+tools}
   else if(v.mode==='demo-done'){const c=L.choices.find(c=>c.at===v.demoAt);body=`<p class="gd-eyebrow gd-demo">${esc(ui('demoLabel'))}</p><p class="gd-text">${esc(c?.show||'')}</p><p class="gd-sub">${esc(ui('demoComplete'))}</p><div class="gd-actions">${btn('demo-retry',ui('tryAgain'),'gd-main')}${quiet}</div>`}
-  else if(v.mode==='complete'){if(!credited){credited=true;saveProgress(active)}const next=L.next&&GUIDED_AVAILABLE.includes(L.next);
-   body=`<h3 class="gd-done" tabindex="-1">✓ ${esc(ui('complete'))}</h3><p class="gd-eyebrow">${esc(ui('recap')).toUpperCase()}</p><ul class="gd-recap">${L.recap.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${L.recapSummary?`<p class="gd-text">${esc(L.recapSummary)}</p>`:''}${L.readyWhen?`<p class="gd-sub"><b>Ready for the next lesson when:</b> ${esc(L.readyWhen.replace(/^You can /,'you can '))}</p>`:''}${next?'':`<p class="gd-sub">${esc(L.nextTeaser)} ${esc(ui('nextUnavailable'))}</p>`}<div class="gd-actions">${next?btn('next',ui('next'),'gd-main'):''}${btn('back',ui('back'),next?'':'gd-main')}${btn('confirm-restart',ui('restart'))}</div>`}
+  else if(v.mode==='complete'){const next=L.next&&GUIDED_AVAILABLE.includes(L.next);
+   body=`<h3 class="gd-done" tabindex="-1">✓ ${esc(ui('complete'))}</h3><p class="gd-eyebrow">${esc(ui('recap')).toUpperCase()}</p>${strip}<ul class="gd-recap">${L.recap.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${L.recapSummary?`<p class="gd-text">${esc(L.recapSummary)}</p>`:''}${L.readyWhen?`<p class="gd-sub"><b>Ready for the next lesson when:</b> ${esc(L.readyWhen.replace(/^You can /,'you can '))}</p>`:''}${next?'':`<p class="gd-sub">${esc(L.nextTeaser)} ${esc(ui('nextUnavailable'))}</p>`}<div class="gd-actions">${next?btn('next',ui('next'),'gd-main'):''}${btn('back',ui('back'),next?'':'gd-main')}${btn('confirm-restart',ui('restart'))}</div>`}
   else if(v.mode==='fallback')body=`<h3>${esc(ui('fallbackHeading'))}</h3><p class="gd-text">${esc(ui('fallbackBody'))}</p><div class="gd-actions">${btn('confirm-restart',ui('restart'),'gd-main')}${btn('back',ui('back'))}</div>`;
   replacePanel(head+wrap(body,!['complete','fallback','loading'].includes(v.mode)),[v.mode,t.at,local?.at===t.at?local.kind+(local.full?'+full':''):''].join('|'))}
  panel.addEventListener('click',e=>{const b=e.target.closest?.('[data-gd]');if(!b||b.disabled||!lastX?.theatre)return;const a=b.dataset.gd,t=lastX.theatre,L=lessonCopy();

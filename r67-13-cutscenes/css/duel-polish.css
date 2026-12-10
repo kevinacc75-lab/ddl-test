@@ -28,3 +28,8 @@ body.quiet-motion .ddl-chain-halo{box-shadow:none}body.quiet-motion .ddl-lp-fram
 #event-stage#event-stage[data-kind="phase"] #event-title{font-variant:small-caps;letter-spacing:.2em;color:#f4e3b5!important;text-shadow:0 0 12px rgba(233,203,125,.45)}
 #event-stage#event-stage[data-kind="phase"][data-ddl-phase="battle"] #event-title{color:#ffc6da!important;text-shadow:0 0 14px rgba(255,110,165,.6),0 0 2px rgba(255,255,255,.6)}
 #event-stage#event-stage[data-kind="phase"][data-ddl-phase="battle"] .event-copy{border-color:rgba(255,170,205,.4)!important}
+/* 10 Dec (Claude, Seto B-F6): the turn badge can now hold a deck name. Phones: it stays on the phase line, never over the Extra Monster Zones. */
+.turn-word{font-style:normal}#duel .midline .turn-badge{white-space:nowrap}
+@media(max-width:600px){#duel .midline{flex-wrap:nowrap}#duel .midline>span:has(>.turn-badge){min-width:84px;flex:0 999 auto;display:flex}#duel .midline .turn-badge{overflow:hidden;text-overflow:ellipsis;min-width:0}.turn-word{display:none}}
+#duel-prep{position:fixed;left:0;right:0;top:44%;width:fit-content;max-width:min(88vw,420px);margin:0 auto;padding:12px 20px;border:1px solid #c7a65a80;border-radius:12px;background:#101a2ff2;color:#f5e3bb;font-size:16px;line-height:1.4;text-align:center;pointer-events:none;z-index:20}
+#duel-prep[hidden],body:not(.in-duel) #duel-prep,body.in-guided #duel-prep,body.in-matchup #duel-prep{display:none}/* 10 Dec: the Matchup Room has its own cover; two messages sat on top of each other */
