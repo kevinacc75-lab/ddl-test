@@ -160,6 +160,11 @@ body.in-duel #duel .pile-col.field-side .pile{height:35%}
  body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #spectator-tag{left:auto!important;right:82px!important;transform:none!important;top:64px!important}
  body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #duel-quickbar{left:auto!important;right:12px!important;top:auto!important;bottom:134px!important}
  body.in-duel:not(.in-guided):not(#_):not(#_) #skip-fx{inset:auto 228px 134px auto!important;transform:none!important}
+ /* 11 Dec 07:00 (dot RELAY-583 row 4): a scene lifts a hand card 63 px above the hand, under Skip FX. In Watch, Theatre and the Matchup Room both controls sit just above a lifted
+    card, in the gap under the board, and the big card scene ends above them so they are never on its words. */
+ body.in-duel:not([data-pc-play]):not(.in-guided):not(#_):not(#_) #skip-fx{bottom:180px!important}
+ body.in-duel:not([data-pc-play]):not(.in-theatre):not(#_):not(#_) #duel-quickbar{bottom:180px!important}
+ body.in-duel:not([data-pc-play]):not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true]{padding-bottom:236px!important}
 }
 /* Landscape tablet, Watch: they overlapped the lower edge of the learner's hand by 15 px; the corner right of the hand is free. */
 @media (min-width:1000px) and (orientation:landscape) and (min-height:600px){

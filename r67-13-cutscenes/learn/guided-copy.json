@@ -754,6 +754,95 @@
    "recapSummary": "Your opponent is on 6,600 LP. Blue-Eyes is still in Defense Position.",
    "readyWhen": "You can explain why attacking Beryl dealt damage but attacking this Blue-Eyes wouldn’t.",
    "nextTeaser": "Next: keep practising battle decisions.",
+   "next": "guided-09",
+   "end": {},
+   "_credit": "Authored by ChatGPT - pending Seto/team fact check"
+  },
+  "guided-09": {
+   "lesson": 9,
+   "title": "Build a threat and hold an answer",
+   "shortTitle": "Hold an answer",
+   "intro": "Build Mirrorjade, Set a backup and practise waiting for the move you want to stop.",
+   "goal": "Stop the summon from Kashtiratheosis while keeping your Set Spell.",
+   "setup": "You go first against Sealed Horizon. The lesson builds Mirrorjade and picks costs and targets.",
+   "choices": [
+    {
+     "at": 30,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Set · The Fallen & The Virtuous",
+     "options": [
+      "Set · The Fallen & The Virtuous",
+      "End turn"
+     ],
+     "prompt": "Mirrorjade is ready. How do you save a second answer for their turn?",
+     "hint": "A Quick-Play Spell has to be Set first if you want to use it on their turn.",
+     "wrong": "Passing leaves the Spell in your hand. You can’t activate it from there on their turn.",
+     "wrongBy": {
+      "End turn": "Passing leaves the Spell in your hand. You can’t activate it from there on their turn."
+     },
+     "right": "Set the Spell. You now have a monster effect and a Set Spell for later.",
+     "show": "Choose Set. The lesson picks the zone."
+    },
+    {
+     "at": 34,
+     "kind": "SELECT_IDLECMD",
+     "answer": "End turn",
+     "options": [
+      "End turn",
+      "Activate · Mirrorjade the Iceblade Dragon"
+     ],
+     "prompt": "Your Spell is Set and their field is empty. What now?",
+     "hint": "Keep Mirrorjade’s banish for a threat. You don’t have to use every effect right away.",
+     "wrong": "There’s no opposing monster to remove. Spending your banish now costs you that answer.",
+     "wrongBy": {
+      "Activate · Mirrorjade the Iceblade Dragon": "There’s no opposing monster to remove. Spending your banish now costs you that answer."
+     },
+     "right": "End your turn with both answers ready for when they commit.",
+     "show": "Choose End turn. Watch what the opponent adds to their hand."
+    },
+    {
+     "at": 49,
+     "kind": "SELECT_CHAIN",
+     "answer": "Do not chain",
+     "options": [
+      "Do not chain",
+      "Chain · Mirrorjade the Iceblade Dragon"
+     ],
+     "prompt": "Unicorn is searching. For this drill, spend Mirrorjade now or wait?",
+     "hint": "Let this search through. Watch whether they commit a Spell that needs Unicorn to stay on field.",
+     "wrong": "Removing Unicorn now is legal, but this drill saves Mirrorjade until their Spell picks its target.",
+     "wrongBy": {
+      "Chain · Mirrorjade the Iceblade Dragon": "Removing Unicorn now is legal, but this drill saves Mirrorjade until their Spell picks its target."
+     },
+     "right": "Wait for the follow-up. You can still answer after the Spell commits to Unicorn.",
+     "show": "Choose Do not chain. This is the drill’s plan, not a rule to always let Unicorn search."
+    },
+    {
+     "at": 57,
+     "kind": "SELECT_CHAIN",
+     "answer": "Chain · Mirrorjade the Iceblade Dragon",
+     "options": [
+      "Chain · Mirrorjade the Iceblade Dragon",
+      "Do not chain"
+     ],
+     "prompt": "Kashtiratheosis targeted Unicorn. Use Mirrorjade now or pass?",
+     "hint": "If Unicorn leaves before that Spell resolves, it can’t use Unicorn to check Attributes.",
+     "wrong": "Passing lets the Spell try to summon another monster from the Deck.",
+     "wrongBy": {
+      "Do not chain": "Passing lets the Spell try to summon another monster from the Deck."
+     },
+     "right": "Use Mirrorjade to remove Unicorn. You keep the Set Spell for another play.",
+     "show": "Chain Mirrorjade. The lesson sends Titaniklad and banishes Unicorn."
+    }
+   ],
+   "recap": [
+    "Set your Quick-Play before their turn if you want to use it on their turn.",
+    "In this drill you saved Mirrorjade until Kashtiratheosis targeted Unicorn.",
+    "Banish Unicorn before the Spell resolves, so it cannot use Unicorn to find a different Attribute."
+   ],
+   "recapSummary": "Unicorn is banished. Your Quick-Play is still Set, and both players have 8,000 LP.",
+   "readyWhen": "You can name the card you held, the move you waited for and why removing its target mattered.",
+   "nextTeaser": "Next: put the turn together.",
    "end": {},
    "_credit": "Authored by ChatGPT - pending Seto/team fact check"
   }

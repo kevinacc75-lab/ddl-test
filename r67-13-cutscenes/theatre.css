@@ -150,3 +150,35 @@ body.in-theatre #notice:not(.error){display:none!important}
  body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage .event-copy{min-width:0!important;max-width:100%!important}
  body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage #event-title{font-size:20px!important;overflow-wrap:anywhere}
 }
+
+/* 11 Dec 06:30 (Claude): the bar hid the title of every card scene in Theatre (and most of the card on phones). Scenes now start below it (--tb-end, theatre-ui.mjs).
+   "CHAIN RESOLUTION" goes because the title under it says the same; a phone also drops the "CHAIN LINK n RESOLVES" title of a resolving effect: the bar's live line and the
+   heading over the card text both say it. A negated effect keeps its title. */
+@media (min-height:600px) and (orientation:portrait),(min-height:600px) and (min-width:1000px){
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage:not([data-spotlight=true]){top:var(--tb-end,186px)!important;height:auto!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true]{padding-top:calc(var(--tb-end,186px) + 12px)!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true] #event-kicker{display:none}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true] #event-title{font-size:22px!important;line-height:1.25;overflow-wrap:anywhere}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true] #event-line{font-size:19px!important;margin:6px 0 3px}
+}
+@media (orientation:landscape) and (min-width:1000px) and (min-height:600px){
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true]{row-gap:10px!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true] #event-title{font-size:19px!important} /* one line, so the card text keeps its room */
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true] .event-copy{padding-bottom:6px!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true] .event-card-wrap img{max-height:calc(100dvh - var(--tb-end,186px) - 110px)}
+}
+@media (max-width:600px) and (min-height:600px) and (orientation:portrait){
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true]{grid-template-columns:66px minmax(0,1fr)!important;gap:8px 14px!important;padding-inline:14px!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true] .event-card-wrap{max-width:66px}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true][data-kind=resolve]:not([data-negated=true]) :is(#event-title,#event-effect-caption){display:none}
+}
+/* The CARD / EFFECT / RESOLVE row repeats the bar's live line; on a phone the card text needs that room more. */
+@media (max-width:600px) and (min-height:600px) and (orientation:portrait){body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true] #effect-sequence{display:none!important}}
+@media (max-width:600px) and (min-height:600px) and (max-height:780px) and (orientation:portrait){
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true]{padding-top:calc(var(--tb-end,186px) + 4px)!important}
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true] #event-effect-text{font-size:16px!important;line-height:1.45!important}
+}
+/* Upright tablet: the card text had a 262 px column with empty space on both sides. */
+@media (min-width:601px) and (max-width:999px) and (orientation:portrait) and (min-height:600px){
+ body.in-duel.in-theatre:not(.in-guided):not(#_):not(#_) #event-stage[data-spotlight=true]{padding-inline:40px!important;grid-template-columns:minmax(120px,230px) minmax(0,1fr)!important}
+}

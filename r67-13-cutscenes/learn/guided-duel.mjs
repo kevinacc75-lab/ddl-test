@@ -7,10 +7,10 @@
 //  - Hint: text only.  Show me: plays the step as a labelled demo, never credited; Try again rewinds to the cue.
 //  - Any mismatch: "This lesson step didn't load" with Restart / Exit; no choice is made for the learner.
 // Copy: dot's screen copy (RELAY-505), authored by ChatGPT - pending Seto/team fact check.
-import R01 from '../theatre/routes-guided-01.mjs';import R02 from '../theatre/routes-guided-02.mjs';import R03 from '../theatre/routes-guided-03.mjs';import R04 from '../theatre/routes-guided-04.mjs';import R05 from '../theatre/routes-guided-05.mjs';import R06 from '../theatre/routes-guided-06.mjs';import R07 from '../theatre/routes-guided-07.mjs';import R08 from '../theatre/routes-guided-08.mjs';
-const ROUTES=[...R01,...R02,...R03,...R04,...R05,...R06,...R07,...R08];/* 10 Dec 19:00: lesson 6 from dot's RELAY-575 *//* 10 Dec: lesson 5 from dot's RELAY-572 *//* 10 Dec: lesson 4 from dot's RELAY-569 *//* 9 Dec: lesson 3 from dot's RELAY-537 *//* 5 Dec 06:15: lesson 2 from dot's Package 3 route + Package 5 copy / cue map r7 */
+import R01 from '../theatre/routes-guided-01.mjs';import R02 from '../theatre/routes-guided-02.mjs';import R03 from '../theatre/routes-guided-03.mjs';import R04 from '../theatre/routes-guided-04.mjs';import R05 from '../theatre/routes-guided-05.mjs';import R06 from '../theatre/routes-guided-06.mjs';import R07 from '../theatre/routes-guided-07.mjs';import R08 from '../theatre/routes-guided-08.mjs';import R09 from '../theatre/routes-guided-09.mjs';
+const ROUTES=[...R01,...R02,...R03,...R04,...R05,...R06,...R07,...R08,...R09];/* 11 Dec 07:00: lesson 9 from dot's RELAY-587 *//* 10 Dec 19:00: lesson 6 from dot's RELAY-575 *//* 10 Dec: lesson 5 from dot's RELAY-572 *//* 10 Dec: lesson 4 from dot's RELAY-569 *//* 9 Dec: lesson 3 from dot's RELAY-537 *//* 5 Dec 06:15: lesson 2 from dot's Package 3 route + Package 5 copy / cue map r7 */
 
-export const GUIDED_AVAILABLE=['guided-01','guided-02','guided-03','guided-04','guided-05','guided-06','guided-07','guided-08'];
+export const GUIDED_AVAILABLE=['guided-01','guided-02','guided-03','guided-04','guided-05','guided-06','guided-07','guided-08','guided-09'];
 const PROGRESS_KEY='ddl-guided-progress-v1';
 export function guidedProgress(){try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{}')||{}}catch{return {}}}
 function saveProgress(id){try{const p=guidedProgress();p[id]={done:true,at:new Date().toISOString().slice(0,10)};localStorage.setItem(PROGRESS_KEY,JSON.stringify(p))}catch{}}
