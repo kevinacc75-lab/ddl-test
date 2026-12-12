@@ -20,7 +20,11 @@
 // worker heals itself (any same-origin file it serves is saved; a missing core file is fetched again when the page asks),
 // it reports honestly whether every core file is saved, and the core download starts only when the page asks for it (after
 // the first duel has loaded, or after the player has been idle; never on Data Saver or a 2g/3g connection).
-const CACHE_PREFIX='ddl-test-r21-',SCOPE=new URL(self.registration.scope).pathname,CACHE=CACHE_PREFIX+'2026-12-11-m5-0700'+'@'+SCOPE,OLD_PREFIXES=[CACHE_PREFIX,'duel-lab-'];
+// build-M5-2026-12-11-2100 (Claude, Seto RELAY-596 / RELAY-605): Lesson 9 and 10A text fixes; Mulcharmy Fuwalos's End Phase row is named; a plain Yes/No effect question names the effect.
+// build-M5-2026-12-11-1830 (Claude, dot RELAY-592 row 1): in the upright-phone Learning Watch lane the card scene sits above flying cards, route lines and field badges, so none cross the effect text. Display only.
+// build-M5-2026-12-12-0600 (Claude, dot 12 Dec 03:10 note): upright-phone response windows with two or more answers show every answer and No; "Your LP n" on the decision line while the sheet covers your LP; three reviewed effect titles (True Light x2, Kashtira Preparations); the Kashtira Fenrir / Ogre attack-trigger Yes/No names its effect (Seto RELAY-616 F1).
+// build-M5-2026-12-12-2100 (Claude): 1800 + Ogre short name (dot RELAY-624), Mind Scan same-link name, "Declare a card name" heading, Respond to line without "#n (Deck X)" (dot RELAY-637 row 7), whole-duel turn numbers (Seto RELAY-599 F2). Display only: cache 2026-12-12-m5-2100.
+const CACHE_PREFIX='ddl-test-r21-',SCOPE=new URL(self.registration.scope).pathname,CACHE=CACHE_PREFIX+'2026-12-12-m5-2100'+'@'+SCOPE,OLD_PREFIXES=[CACHE_PREFIX,'duel-lab-'];
 const LAZY=path=>/\.mp3$/i.test(path)||path.startsWith('./art/')||path.startsWith('./learn/tutors/');
 const SKIP=path=>path.startsWith('./wb/')||path.startsWith('./_build/');
 async function coreList(cache){try{const r=await fetch('./offline-assets.json',{cache:'no-store'});if(r.ok){await cache.put('./offline-assets.json',r.clone());return (await r.json()).filter(f=>!LAZY(f))}}catch{}

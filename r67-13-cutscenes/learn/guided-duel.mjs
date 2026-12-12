@@ -7,10 +7,10 @@
 //  - Hint: text only.  Show me: plays the step as a labelled demo, never credited; Try again rewinds to the cue.
 //  - Any mismatch: "This lesson step didn't load" with Restart / Exit; no choice is made for the learner.
 // Copy: dot's screen copy (RELAY-505), authored by ChatGPT - pending Seto/team fact check.
-import R01 from '../theatre/routes-guided-01.mjs';import R02 from '../theatre/routes-guided-02.mjs';import R03 from '../theatre/routes-guided-03.mjs';import R04 from '../theatre/routes-guided-04.mjs';import R05 from '../theatre/routes-guided-05.mjs';import R06 from '../theatre/routes-guided-06.mjs';import R07 from '../theatre/routes-guided-07.mjs';import R08 from '../theatre/routes-guided-08.mjs';import R09 from '../theatre/routes-guided-09.mjs';
-const ROUTES=[...R01,...R02,...R03,...R04,...R05,...R06,...R07,...R08,...R09];/* 11 Dec 07:00: lesson 9 from dot's RELAY-587 *//* 10 Dec 19:00: lesson 6 from dot's RELAY-575 *//* 10 Dec: lesson 5 from dot's RELAY-572 *//* 10 Dec: lesson 4 from dot's RELAY-569 *//* 9 Dec: lesson 3 from dot's RELAY-537 *//* 5 Dec 06:15: lesson 2 from dot's Package 3 route + Package 5 copy / cue map r7 */
+import R01 from '../theatre/routes-guided-01.mjs';import R02 from '../theatre/routes-guided-02.mjs';import R03 from '../theatre/routes-guided-03.mjs';import R04 from '../theatre/routes-guided-04.mjs';import R05 from '../theatre/routes-guided-05.mjs';import R06 from '../theatre/routes-guided-06.mjs';import R07 from '../theatre/routes-guided-07.mjs';import R08 from '../theatre/routes-guided-08.mjs';import R09 from '../theatre/routes-guided-09.mjs';import R10 from '../theatre/routes-guided-10.mjs';
+const ROUTES=[...R01,...R02,...R03,...R04,...R05,...R06,...R07,...R08,...R09,...R10];/* 11 Dec 12:00: lessons 10A and 10B (one module) from dot's RELAY-590 *//* 11 Dec 07:00: lesson 9 from dot's RELAY-587 *//* 10 Dec 19:00: lesson 6 from dot's RELAY-575 *//* 10 Dec: lesson 5 from dot's RELAY-572 *//* 10 Dec: lesson 4 from dot's RELAY-569 *//* 9 Dec: lesson 3 from dot's RELAY-537 *//* 5 Dec 06:15: lesson 2 from dot's Package 3 route + Package 5 copy / cue map r7 */
 
-export const GUIDED_AVAILABLE=['guided-01','guided-02','guided-03','guided-04','guided-05','guided-06','guided-07','guided-08','guided-09'];
+export const GUIDED_AVAILABLE=['guided-01','guided-02','guided-03','guided-04','guided-05','guided-06','guided-07','guided-08','guided-09','guided-10','guided-10b'];
 const PROGRESS_KEY='ddl-guided-progress-v1';
 export function guidedProgress(){try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{}')||{}}catch{return {}}}
 function saveProgress(id){try{const p=guidedProgress();p[id]={done:true,at:new Date().toISOString().slice(0,10)};localStorage.setItem(PROGRESS_KEY,JSON.stringify(p))}catch{}}
@@ -65,6 +65,7 @@ export function installGuided({theatre,getWorker,rewind,notify=()=>{}}={}){
  function post(type,extra){const w=getWorker?.();if(!w||!lastX?.theatre)return false;w.postMessage({type,id:lastX.theatre.id,at:lastX.theatre.at,...extra});return true}
  const btn=(act,label,cls='')=>`<button type="button" data-gd="${act}"${cls?` class="${cls}"`:''}>${esc(label)}</button>`;
  const fx={busy:false,since:0,first:0};let recapTimer=0,recapShown=false;
+ {const v=document.getElementById('victory-scene');if(v&&window.MutationObserver)new MutationObserver(()=>{if(v.open&&active){try{v.close()}catch{}}}).observe(v,{attributes:true,attributeFilter:['open']})}/* 11 Dec 12:00 (dot RELAY-590, Lesson 10B ends in a real win): in a Guided lesson the duel's own Victory screen is closed at once so it never covers the lesson recap; the recap is the lesson's ending */
  document.addEventListener('ddl-fx-busy',e=>{fx.busy=!!e.detail;fx.since=Date.now();if(active&&recapTimer)render()});
  let shownKey='';
  function replacePanel(html,key=''){
@@ -100,7 +101,8 @@ export function installGuided({theatre,getWorker,rewind,notify=()=>{}}={}){
  const refit=typeof ResizeObserver==='function'?new ResizeObserver(es=>{const body=es[es.length-1]?.target;requestAnimationFrame(()=>{const fb=body?.querySelector('.gd-hint,.gd-wrong');
   if(body?.isConnected&&fb&&autoTop!=null&&Math.abs(body.scrollTop-autoTop)<2){fitFeedback(body,fb);syncQ?.()}})}):null;
  function fitFeedback(body,fb){
-  const target=body.querySelector('.gd-opt,[data-gd="retry"]'),B=()=>body.getBoundingClientRect();
+  /* 12 Dec 03:00 (dot's 12 Dec phone wording check, rows 1 and 5): a Hint keeps EVERY answer in view, not just the first - the target is the last answer (or Try again) */
+  const opts=body.querySelectorAll('.gd-opt'),target=opts.length?opts[opts.length-1]:body.querySelector('[data-gd="retry"]'),B=()=>body.getBoundingClientRect();
   if(local?.full){body.scrollTop+=fb.getBoundingClientRect().top-B().top-4;autoTop=body.scrollTop;return}
   const show=()=>{const t=target?target.getBoundingClientRect().bottom:fb.getBoundingClientRect().bottom;body.scrollTop+=Math.max(0,t-B().bottom+2)};
   show();
@@ -128,9 +130,14 @@ export function installGuided({theatre,getWorker,rewind,notify=()=>{}}={}){
   if(confirm){replacePanel(head+wrap(`<h3>${esc(ui(confirm+'Heading'))}</h3><p class="gd-text">${esc(ui(confirm+'Body'))}</p><div class="gd-actions">${btn('confirm-'+confirm,ui(confirm),'gd-main')}${btn('stay',ui('stay'))}</div>`),'confirm|'+confirm);return}
   /* 10 Dec 22:30 (dot RELAY-574 row 4): the whole Chain in the order it resolves, so a glance away doesn't lose it */
   const cs=L.chainStrip,strip=cs?`<p class="gd-strip"><b>${esc(cs.label)}</b><span class="gd-links">${cs.links.map(([n,name])=>`<span><i>${n}</i> ${esc(name)}</span>`).join('<em aria-hidden="true">→</em>')}</span></p>`:'';
+  /* 11 Dec 15:00 (Kevy: "for 10B, a simple 'Replaying Part 1' progress line, not a Skip button"): while 10B replays 10A's moves
+     before its first choice, the coach panel says how far the replay has got. dot's RELAY-597 JOB E copy can replace the
+     wording through the lesson's "replayProgress" ({n} = moves replayed, {m} = moves before your first choice). */
+  const firstCue=t.guided?.cues?.[0],rp=L.replayProgress||(active==='guided-10b'?'Replaying Part 1 · move {n} of {m}':null);
+  const replay=rp&&firstCue>0&&t.at<firstCue&&!(t.guided?.solved?.length)?`<p class="gd-sub gd-replay" role="status">${esc(rp.replace('{n}',Math.min(t.at+1,firstCue)).replace('{m}',firstCue))}</p><progress class="gd-replay-bar" max="${firstCue}" value="${Math.min(t.at+1,firstCue)}" aria-hidden="true"></progress>`:'';
   let body='';
   if(v.mode==='intro')body=`<p class="gd-text">${esc(L.intro)}</p><p class="gd-sub"><b>Goal:</b> ${esc(L.goal)}</p>${L.setup?`<p class="gd-sub">${esc(L.setup)}</p>`:''}<div class="gd-actions">${btn('start',ui('start'),'gd-main')}${quiet}</div>`;
-  else if(v.mode==='watch'||v.mode==='held')body=(lastRight!=null?`<p class="gd-right"><b>${esc(ui('rightHeading'))}</b> ${esc(lastRight)}</p>`:'')+`<p class="gd-text gd-watching">${esc(ui('watch'))}…</p>`+(cs&&t.at>=cs.from&&t.at<cs.to?strip:'')+(v.mode==='held'?`<div class="gd-actions">${btn('resume',ui('continueButton'),'gd-main')}${quiet}</div>`:tools);
+  else if(v.mode==='watch'||v.mode==='held')body=(lastRight!=null?`<p class="gd-right"><b>${esc(ui('rightHeading'))}</b> ${esc(lastRight)}</p>`:'')+`<p class="gd-text gd-watching">${esc(ui('watch'))}…</p>`+replay+(cs&&t.at>=cs.from&&t.at<cs.to?strip:'')+(v.mode==='held'?`<div class="gd-actions">${btn('resume',ui('continueButton'),'gd-main')}${quiet}</div>`:tools);
   else if(v.mode==='cue'||v.mode==='sending'){const c=v.choice;
    const opts=v.options.map(l=>`<button type="button" class="gd-opt" data-gd="pick" data-label="${esc(l)}"${v.mode==='sending'?' disabled':''}>${esc(l)}</button>`).join('');
    let fb='';const mine=local?.at===t.at,fold=mine&&local.clamp&&!local.full,fa=k=>fold?` gd-clamp" data-gd="fullfb" role="button" tabindex="0" aria-expanded="false" aria-label="${esc(ui(k))}`:'';

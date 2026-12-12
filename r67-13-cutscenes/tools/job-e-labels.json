@@ -1,0 +1,203 @@
+{
+  "notice": "Authored by ChatGPT - pending Seto/team fact check",
+  "scope": "Targeted JOB E delta only. Not the all-deck map. Official text reviewed; browser rendering of proposed data not checked.",
+  "replaceEffectTitlesByCodeAndKey": {
+    "5043010": {
+      "0": {
+        "clause": "Once while face-up on the field (Quick Effect): You can target monsters on the field and/or GY up to the number of monsters co-linked to this card; return them to the hand.",
+        "title": "Return targeted monsters to hand"
+      },
+      "1": {
+        "clause": "If a monster this card points to is destroyed by battle or sent to the GY: You can Special Summon 1 Cyberse monster from your hand.",
+        "title": "Summon a Cyberse from your hand"
+      }
+    },
+    "13935001": {
+      "0": {
+        "clause": "When a Fusion Monster(s) is Fusion Summoned to your field (except during the Damage Step): You can target 1 of those monsters; apply these effects in sequence.\n●Special Summon 1 \"Lunalight Token\" (Beast-Warrior/DARK/Level 4/ATK 2000/DEF 2000) to your opponent's field.\n●That target gains 500 ATK for each monster your opponent controls (even if this card leaves the field).",
+        "title": "Give a Token; boost your Fusion"
+      }
+    },
+    "15259703": {
+      "zero": {
+        "clause": "Activate this card by paying 1000 LP.",
+        "title": "Pay 1000 LP: activate Toon World"
+      }
+    },
+    "21639276": {
+      "0": {
+        "clause": "During either player's turn: You can Special Summon 1 of your \"Kashtira\" monsters that is banished or in your hand.",
+        "title": "Summon a Kashtira: hand or banishment"
+      }
+    },
+    "24382602": {
+      "1": {
+        "clause": "(You can only gain this effect once per turn.) Once per turn: You can target 1 face-up monster you control; send 1 Normal Monster from your hand or Deck to the GY, and if you do, the targeted monster gains ATK/DEF equal to the Level of the monster sent to the GY x 100, until the end of this turn (even if this card leaves the field).",
+        "title": "Send a Normal Monster; boost ATK/DEF"
+      },
+      "2": {
+        "clause": "You can banish this card from your GY; add 1 \"Burst Stream of Destruction\" from your Deck to your hand.",
+        "title": "Search Burst Stream of Destruction"
+      }
+    },
+    "32909498": {
+      "1": {
+        "clause": "When this card declares an attack, or if your opponent activates a monster effect (except during the Damage Step): You can target 1 face-up card your opponent controls; banish it, face-down.",
+        "title": "Banish a face-up card, face-down"
+      }
+    },
+    "34298391": {
+      "0": {
+        "clause": "If you have a Toon monster and a \"Toon\" Spell in your field and/or GY: You can declare 1 card name that is not among the cards/effects activated in this Chain; negate the activated effects of cards with that original name until the end of this turn, while this card is face-up on the field.",
+        "title": "Name a card: negate activated effects"
+      }
+    },
+    "60303688": {
+      "0": {
+        "clause": "If a monster Special Summoned from the Extra Deck is on the field: You can Special Summon this card from your hand.",
+        "title": "Summon Ecclesia from your hand"
+      },
+      "1": {
+        "clause": "If this card is Normal or Special Summoned: You can activate this effect; add 1 \"Dogmatika\" card from your Deck to your hand, except \"Dogmatika Ecclesia, the Virtuous\", also you cannot Special Summon monsters from the Extra Deck for the rest of this turn.",
+        "title": "Search a different Dogmatika card"
+      }
+    },
+    "62089826": {
+      "1": {
+        "clause": "You can activate 1 of these effects;\r\n● Special Summon 1 \"Blue-Eyes White Dragon\" from your hand or GY.",
+        "title": "Summon Blue-Eyes White Dragon"
+      },
+      "2": {
+        "clause": "You can activate 1 of these effects;\r\n● Special Summon 1 \"Blue-Eyes White Dragon\" from your hand or GY.\r\n● Set 1 Spell/Trap directly from your Deck, that specifically lists \"Blue-Eyes White Dragon\" in its text, with a different name from the cards you control and in your GY.",
+        "title": "Set a Spell/Trap that mentions Blue-Eyes"
+      }
+    },
+    "68304193": {
+      "1": {
+        "clause": "When this card declares an attack, or if your opponent activates a monster effect (except during the Damage Step): You can look at your opponent's Extra Deck, and if you do, banish 1 monster from it, face-down.",
+        "title": "Banish 1 from their Extra Deck face-down"
+      }
+    },
+    "71166481": {
+      "0": {
+        "clause": "Once per turn, when an opponent's monster activates its effect (Quick Effect): You can detach 2 materials from this card; the activated effect becomes \"each player draws 1 card\".",
+        "title": "Change their effect: both draw 1"
+      },
+      "1": {
+        "clause": "You can target 1 other \"Number\" Xyz Monster you control; attach this card to it as material.",
+        "title": "Attach this to another Number Xyz"
+      }
+    },
+    "94392192": {
+      "1": {
+        "clause": "When this card declares an attack, or if your opponent activates a monster effect (except during the Damage Step): You can excavate up to 5 cards from the top of your opponent's Deck, banish 1 excavated card, face-down, and place the rest on the top of the Deck in the same order.",
+        "title": "Banish 1 of up to 5 cards face-down"
+      }
+    }
+  },
+  "replaceZeroTitlesByCode": {
+    "27204311": [
+      {
+        "loc": [
+          2
+        ],
+        "clause": "During the Main Phase, if your opponent Normal or Special Summoned 5 or more monsters this turn (Quick Effect): You can Tribute as many face-up monsters on the field as possible, and if you do, Special Summon this card from your hand, then Special Summon 1 \"Primal Being Token\" (Rock/LIGHT/Level 11/ATK ?/DEF ?) to your opponent's field.",
+        "title": "Tribute face-up monsters; summon Nibiru"
+      }
+    ],
+    "32909498": [
+      {
+        "loc": [
+          4
+        ],
+        "clause": "When this card declares an attack, or if your opponent activates a monster effect (except during the Damage Step): You can target 1 face-up card your opponent controls; banish it, face-down.",
+        "title": "Banish a face-up card, face-down"
+      }
+    ],
+    "43219114": [
+      {
+        "loc": [
+          16
+        ],
+        "clause": "You can banish this card from your GY; Ritual Summon 1 Ritual Monster from your hand, by Tributing \"Blue-Eyes White Dragon(s)\" from your hand or field whose total Levels equal its Level.",
+        "title": "Banish from GY: Ritual Summon"
+      }
+    ],
+    "44405066": [
+      {
+        "loc": [
+          4
+        ],
+        "clause": "Once per turn (Quick Effect): You can detach 1 material from this card, then target 1 \"Red-Eyes\" Normal Monster in your GY; Special Summon it.",
+        "title": "Detach: revive a Red-Eyes Normal Monster"
+      }
+    ],
+    "59438930": [
+      {
+        "loc": [
+          2,
+          4
+        ],
+        "clause": "When a monster on the field activates its effect, or when a Spell/Trap that is already face-up on the field activates its effect (Quick Effect): You can send this card from your hand or field to the GY; destroy that card on the field.",
+        "title": "Send to GY: destroy the activating card"
+      }
+    ],
+    "67515699": [
+      {
+        "loc": [
+          4
+        ],
+        "clause": "If this card is Xyz Summoned, or if your opponent activates a monster effect in the hand or GY: You can detach 1 material from this card, then target 1 monster on the field; destroy it.",
+        "title": "Detach: destroy 1 monster"
+      }
+    ],
+    "68304193": [
+      {
+        "loc": [
+          4
+        ],
+        "clause": "When this card declares an attack, or if your opponent activates a monster effect (except during the Damage Step): You can look at your opponent's Extra Deck, and if you do, banish 1 monster from it, face-down.",
+        "title": "Banish 1 from their Extra Deck face-down"
+      }
+    ],
+    "94392192": [
+      {
+        "loc": [
+          4
+        ],
+        "clause": "When this card declares an attack, or if your opponent activates a monster effect (except during the Damage Step): You can excavate up to 5 cards from the top of your opponent's Deck, banish 1 excavated card, face-down, and place the rest on the top of the Deck in the same order.",
+        "title": "Banish 1 of up to 5 cards face-down"
+      }
+    ]
+  },
+  "replacePlainActivationsByCode": {
+    "2344618": "Activate Lunalight Masquerade",
+    "2606417": "Activate Reversal Box",
+    "7293697": "Activate Perfect Toon World",
+    "13935001": "Activate Lunalight Serenade Dance",
+    "21639276": "Activate Kashtira Preparations",
+    "24010609": "Activate Multirole",
+    "24382602": "Activate Mausoleum of White",
+    "34298391": "Activate Mind Scan",
+    "50005218": "Activate Area Zero",
+    "62089826": "Activate True Light",
+    "69540484": "Activate Kashtira Birth"
+  },
+  "removePlainActivationCodes": [
+    15259703
+  ],
+  "replaceExistingPresentationOverrideLabels": {
+    "2344618:0": "Activate Lunalight Masquerade"
+  },
+  "renderNotes": {
+    "rule": "Merge nested indexed keys without removing unrelated entries. Preserve other effect records; raw zero is not index 0.",
+    "toonWorld": "Remove the early no-effect map entry so the existing indexed-zero cost clause and title can render. If a different activation fallback still wins, show the explicit Pay 1000 LP label before payment.",
+    "sameLink": [
+      "62089826",
+      "21639276",
+      "34298391",
+      "13935001"
+    ],
+    "effectPromptFollowUp": "Use an effect now?"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "notice": "Authored by ChatGPT - pending Seto/team fact check",
+  "replaceEffectTitlesByCodeAndKey": {
+    "8915275": {
+      "0": {
+        "clause": "If you control \"Toon World\": You can Special Summon this card from your hand, then you can add to your hand or Set 1 \"Toon\" Trap from your Deck.",
+        "title": "Summon Evil Box; get a Toon Trap"
+      },
+      "1": {
+        "clause": "Once per turn (Quick Effect): You can target 1 card in either GY; place it on the bottom of the Deck.",
+        "title": "Put a card from either GY on bottom"
+      }
+    },
+    "13243124": {
+      "0": {
+        "clause": "When an attack is declared involving this card and a monster with 2200 or more ATK: You can make this card gain 1000 ATK, then you can Special Summon 1 Level 4 or lower monster from your hand in Defense Position.",
+        "title": "Gain 1000 ATK; may summon from hand"
+      },
+      "1": {
+        "clause": "If a monster(s) was destroyed by battle this turn (Quick Effect): You can Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field.",
+        "title": "Fusion Summon after a battle KO"
+      }
+    },
+    "15693423": {
+      "1": {
+        "clause": "At the end of the Battle Phase, if your opponent controls more cards than you do: You can make your opponent banish cards from their field face-down so they control the same number of cards as you do.",
+        "title": "Banish their excess cards face-down"
+      }
+    },
+    "19304410": {
+      "0": {
+        "clause": "If you control a \"Tri-Brigade\" or \"Springans\" monster, except \"Tri-Brigade Springans Kitt\": You can Special Summon this card from your hand.",
+        "title": "Summon this Kitt from your hand"
+      },
+      "1": {
+        "clause": "If this card is sent to the GY: You can Special Summon 1 of the following monsters from your GY in Defense Position, except \"Tri-Brigade Springans Kitt\".\r\n● \"Tri-Brigade\" monster\r\n● \"Springans\" monster\r\n● \"Fallen of Albaz\" or 1 monster that mentions it",
+        "title": "Revive an eligible monster in Defense"
+      }
+    },
+    "21637210": {
+      "0": {
+        "clause": "(Quick Effect): You can target cards your opponent controls or in their GY up to the number of different card types (Ritual, Fusion, Synchro, Xyz) you control and in your GY; return them to the hand, also this card gains 500 ATK for each returned card.",
+        "title": "Return their cards; gain ATK"
+      },
+      "1": {
+        "clause": "If a monster this card points to is destroyed by battle, or sent to the GY: You can target 1 Cyberse monster in your GY; Special Summon it.",
+        "title": "Revive a Cyberse monster"
+      }
+    },
+    "27420823": {
+      "0": {
+        "clause": "You can detach 1 material from this card; add 1 \"K9\" card from your Deck to your hand, then if your opponent has activated a monster effect this turn, you can Set 1 \"K9\" Quick-Play Spell from your Deck or GY.",
+        "title": "Search a K9; may Set a K9 Quick-Play"
+      },
+      "1": {
+        "clause": "When your opponent activates a monster effect in the hand or GY (Quick Effect): You can detach 1 material from this card; negate that effect.",
+        "title": "Detach: negate a hand or GY effect"
+      }
+    },
+    "28642461": {
+      "1": {
+        "clause": "You can reveal this card and 1 other Level 5 monster in your hand; Special Summon both, but they cannot be used as material for the Xyz Summon of a LIGHT monster.",
+        "title": "Summon Jokul and a Level 5 from hand"
+      },
+      "2": {
+        "clause": "During your Main Phase: You can add 1 non-Aqua \"K9\" monster from your Deck to your hand.",
+        "title": "Search a non-Aqua K9 monster"
+      }
+    },
+    "34267821": {
+      "0": {
+        "clause": "During your opponent's turn, if this Set card in the Spell & Trap Zone is destroyed and sent to your GY: Special Summon it.",
+        "title": "Summon Lancea after its Set card breaks"
+      },
+      "1": {
+        "clause": "During your opponent's turn (Quick Effect): You can Tribute this card from your hand or face-up field; neither player can banish cards for the rest of this turn.",
+        "title": "Tribute Lancea: stop both banishing"
+      }
+    },
+    "45536531": {
+      "0": {
+        "clause": "Once per turn: You can add to your hand or place face-up on your field, 1 \"Toon\" Field or Continuous Spell from your Deck.",
+        "title": "Search or place a Toon Spell"
+      }
+    },
+    "49456901": {
+      "0": {
+        "clause": "When this card is Special Summoned: You can target 1 Spell/Trap on the field; destroy that target.",
+        "title": "Destroy a Spell/Trap on summon"
+      },
+      "1": {
+        "clause": "Once per turn, when a monster effect is activated on your opponent's field (Quick Effect): You can detach 1 material from this card; negate the activation, then you can send 1 random card from your opponent's hand to the GY, and if you do, halve your opponent's LP.",
+        "title": "Negate their field monster effect"
+      }
+    },
+    "53792930": {
+      "0": {
+        "clause": "During the Main Phase: Target 1 \"K9\" Xyz Monster you control; Special Summon from your Extra Deck, 1 \"K9\" Xyz Monster with a different name, by using that monster you control (this is treated as an Xyz Summon, transfer its materials to the Summoned monster), then you can destroy 1 card your opponent controls.",
+        "title": "Rank up your K9 Xyz; may destroy a card"
+      },
+      "1": {
+        "clause": "At the end of the Battle Phase, if your \"K9\" monster battled this turn: You can Set this card from your GY.",
+        "title": "Set Forced Release from your GY"
+      }
+    },
+    "54143349": {
+      "1": {
+        "clause": "If this card is Normal or Special Summoned: You can add 1 \"Radiant Typhoon\" monster (except \"Radiant Typhoon Eldam\") or 1 \"Mystical Space Typhoon\" from your Deck to your hand.",
+        "title": "Search a Typhoon monster or MST"
+      }
+    },
+    "59400890": {
+      "1": {
+        "clause": "If this card is Special Summoned: You can add 1 \"Dark Magician\" or 1 card that mentions it from your Deck to your hand.",
+        "title": "Search Dark Magician or a named card"
+      }
+    },
+    "67115133": {
+      "0": {
+        "clause": "Activate 1 of these effects (but you can only use each of these effects of \"Radiant Typhoon Chant\" once per turn);\r\n● Add 1 Level 4 or lower \"Radiant Typhoon\" monster from your Deck to your hand.\r\n● Add 1 \"Mystical Space Typhoon\" from your Deck or GY to your hand.",
+        "title": "Choose what to search"
+      },
+      "1": {
+        "clause": "If this card is destroyed by the effect of \"Mystical Space Typhoon\": You can Set this card.",
+        "title": "Set Chant after MST destroys it"
+      }
+    },
+    "71808988": {
+      "1": {
+        "clause": "Once per turn: You can add 1 \"Toon\" card, or 1 card that mentions a \"Toon\" card's name, from your GY to your hand.",
+        "title": "Recover a Toon or a card that names it"
+      },
+      "2": {
+        "clause": "During damage calculation, if your Toon monster is attacked: You can banish it until the end of the Damage Step.",
+        "title": "Banish your attacked Toon briefly"
+      }
+    },
+    "74405783": {
+      "0": {
+        "clause": "If this card is Synchro Summoned: You can add 1 Level 4 or 8 Spellcaster monster whose ATK equals its own DEF from your Deck or GY to your hand.",
+        "title": "Find a matching-ATK/DEF Spellcaster"
+      },
+      "1": {
+        "clause": "You can target 1 face-up card on the field; negate its effects, then if an \"Ecclesia\" monster or \"Fallen of Albaz\" is in your GY, you can destroy that card.",
+        "title": "Negate a face-up card; may destroy it"
+      }
+    },
+    "78114463": {
+      "1": {
+        "clause": "When a Spell/Trap Card is activated: You can activate 1 of these effects;\r\n● Pay 1500 LP; negate the activation, and if you do, destroy it, and if you do that, neither player can activate cards, or the effects of cards, with the same original name as that destroyed card for the rest of this turn.\r\n● Pay 3000 LP; negate the activation, and if you do, banish it, then your opponent banishes all cards from their hand and Deck with the same original name as that banished card.",
+        "title": "Choose a cost to negate Spell/Trap"
+      }
+    },
+    "78199891": {
+      "0": {
+        "clause": "If you control a \"Mikanko\" monster: Target 1 face-up monster on the field; equip it with 1 Equip Spell from your Deck that can equip to it.",
+        "title": "Equip a monster using a Deck Spell"
+      },
+      "1": {
+        "clause": "If an Equip Spell(s) is sent to your GY, while this card is in your GY (except during the Damage Step): You can banish this card, then target 1 Equip Spell in your GY; add it to your hand.",
+        "title": "Recover an Equip Spell from your GY"
+      }
+    },
+    "78397661": {
+      "0": {
+        "clause": "During the Main Phase (Quick Effect): You can banish this card (until the End Phase), and if you do, Special Summon 1 \"Fallen of Albaz\" or 1 Level 4 or lower monster that mentions it from your Deck or GY.",
+        "title": "Banish this; summon Albaz or an ally"
+      },
+      "1": {
+        "clause": "If this card is in your GY: You can target 1 Level 8 Fusion Monster in your GY or banishment and 1 card on the field; shuffle both of those cards and this card into the Deck.",
+        "title": "Shuffle this, a Fusion and a field card"
+      }
+    },
+    "80181649": {
+      "0": {
+        "clause": "When this card is activated: You can add 1 \"K9\" monster from your Deck to your hand.",
+        "title": "Search a K9 monster on activation"
+      },
+      "1": {
+        "clause": "If this card in the Spell & Trap Zone is destroyed by card effect: You can Set 1 \"K9\" Quick-Play Spell from your Deck or GY.",
+        "title": "Set a K9 Quick-Play after destruction"
+      }
+    },
+    "80538047": {
+      "1": {
+        "clause": "If this card is Normal or Special Summoned: You can add 1 \"Radiant Typhoon\" Spell/Trap or 1 \"Mystical Space Typhoon\" from your Deck to your hand.",
+        "title": "Search a Typhoon Spell/Trap or MST"
+      }
+    },
+    "85442146": {
+      "0": {
+        "clause": "When a Spell/Trap Card, or monster effect, is activated while you control a monster with 2500 original ATK or DEF: Negate the activation, and if you do, destroy that card.",
+        "title": "Negate the activation; destroy the card"
+      },
+      "1": {
+        "clause": "If this card is in your GY: You can pay 2500 LP; Set this card, but banish it when it leaves the field.",
+        "title": "Pay 2,500 LP: Set this from your GY"
+      }
+    },
+    "87758525": {
+      "0": {
+        "clause": "If this card is Special Summoned from the Extra Deck: You can shuffle 5 monsters from your GY into the Deck, then draw 2 cards, and if you do, this card gains 1000 ATK.",
+        "title": "Recycle 5 monsters; draw 2, gain ATK"
+      },
+      "1": {
+        "clause": "If this card destroys a monster by battle: Inflict damage to your opponent equal to that monster's original ATK.",
+        "title": "Deal damage after a battle KO"
+      }
+    },
+    "91025875": {
+      "0": {
+        "clause": "During the Main Phase, if your opponent has activated a monster effect in the hand or GY this turn (Quick Effect): You can Special Summon this card from your hand or GY, but banish it when it leaves the field.",
+        "title": "Summon Lupis from your hand or GY"
+      },
+      "1": {
+        "clause": "During your opponent's turn, you can (Quick Effect): Immediately after this effect resolves, Xyz Summon using this card you control.",
+        "title": "Xyz Summon using Lupis"
+      }
+    },
+    "92221402": {
+      "0": {
+        "clause": "Add 1 Level 5 or higher monster (LIGHT or DARK, Pyro or Aqua) from your Deck or GY to your hand, then if you have 3 or more Pyro and/or Aqua monsters in your GY, you can destroy 1 card on the field.",
+        "title": "Search a Pyro or Aqua; may destroy"
+      },
+      "1": {
+        "clause": "If your opponent controls a monster (LIGHT or DARK, Pyro or Aqua): You can banish this card from your GY, then target 1 monster your opponent controls; take control of it until the End Phase.",
+        "title": "Banish this: take their monster"
+      }
+    },
+    "92248362": {
+      "1": {
+        "clause": "During the Main Phase, if your opponent has activated a monster effect in the hand or GY this turn (Quick Effect): You can Special Summon this card from your hand.",
+        "title": "Summon Izuna from your hand"
+      },
+      "2": {
+        "clause": "If this card is Normal or Special Summoned: You can send 1 \"K9\" card from your Deck to the GY, except \"K9-17 Izuna\".",
+        "title": "Send a K9 card from Deck to GY"
+      }
+    },
+    "94395649": {
+      "0": {
+        "clause": "If this card is in your hand or GY: You can Tribute 1 Beast, Beast-Warrior, or Winged Beast monster; Special Summon this card, but banish it when it leaves the field.",
+        "title": "Tribute a monster: summon Cocatorium"
+      },
+      "1": {
+        "clause": "You can banish 1 Level 4 or lower Beast, Beast-Warrior, or Winged Beast monster from your Deck; this card's name becomes that banished monster's name, also it becomes the same Type, Attribute and Level as that monster's, until the End Phase.",
+        "title": "Copy a monster’s name, Type and more"
+      }
+    }
+  }
+}

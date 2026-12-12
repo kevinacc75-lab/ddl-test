@@ -78,7 +78,7 @@ export const PRESENTATION_OVERRIDES={
   },
   "2344618:0": {
     "excerpt": null,
-    "label": "Continuous Spell activated \u00b7 no printed effect resolves",
+    "label": "Activate Lunalight Masquerade",
     "noEffect": true
   }
 };

@@ -2,7 +2,8 @@ import {PRESENTATION_OVERRIDES} from './effect-overrides.mjs';
 import {decodeEffectId} from './effect-id.mjs';
 import {EFFECT_CLAUSES,EFFECT_ZONES} from './effect-clauses.mjs';
 import {EFFECT_CLAUSES_TCG,PRESENTATION_EXCERPTS_TCG} from './effect-clauses-tcg.mjs';
-import {EFFECT_TITLES} from './effect-titles.mjs'; // r34: clause map + action titles for unmapped deck cards (RELAY-023) // r22: TCG-wording clauses, used only when the shown text is the TCG text
+import {EFFECT_TITLES} from './effect-titles.mjs';
+import {PLAIN_ACTIVATIONS,ZERO_TITLES,TITLE_PATCHES} from './effect-zero.mjs'; // M6 JOB E (12 Dec): TITLE_PATCHES = dot's reviewed names, key by key over EFFECT_TITLES; // M6: description-0 names (tools/build-effect-zero.mjs) // r34: clause map + action titles for unmapped deck cards (RELAY-023) // r22: TCG-wording clauses, used only when the shown text is the TCG text
 // Exact engine Stringid indices, paired with literal text excerpts in the bundled
 // card database. Unknown effects retain their engine label and full card text.
 const focus={
@@ -39,13 +40,15 @@ export function effectFocus(code,description,db,context={}){
  const official=card.strings?.[index]?.trim();
  const label=override?.label||(index===null?'Full printed effect':labels[code]?.[index]||official||'Active printed effect');
  const key=n===0n?'zero':index,location=context.effectLocation??context.location;
- const tcgOf=t=>t&&text.includes(t)?t:null,overrideExcerpt=override?.excerpt&&!text.includes(override.excerpt)?tcgOf(PRESENTATION_EXCERPTS_TCG[code+':'+String(n)])||override.excerpt:override?.excerpt,clause=EFFECT_CLAUSES[code]?.[key]&&!text.includes(EFFECT_CLAUSES[code][key])?tcgOf(EFFECT_CLAUSES_TCG[code]?.[key])||EFFECT_CLAUSES[code][key]:EFFECT_CLAUSES[code]?.[key];
+ // M6 (RELAY-599 F1): a Continuous / Field Spell or Trap whose activation resolves nothing says so (offered from hand or S/T zone only).
+ if(!override&&n===0n&&PLAIN_ACTIVATIONS[code]&&(location===2||location===8))return {text,excerpt:null,mapped:true,noEffect:true,label:PLAIN_ACTIVATIONS[code],index};
+ const tcgOf=t=>t&&text.includes(t)?t:null,overrideExcerpt=override?.excerpt&&!text.includes(override.excerpt)?tcgOf(PRESENTATION_EXCERPTS_TCG[code+':'+String(n)])||matchShownClause(text,override.excerpt)||override.excerpt:override?.excerpt,clause=EFFECT_CLAUSES[code]?.[key]&&!text.includes(EFFECT_CLAUSES[code][key])?tcgOf(EFFECT_CLAUSES_TCG[code]?.[key])||matchShownClause(text,EFFECT_CLAUSES[code][key])||EFFECT_CLAUSES[code][key]:EFFECT_CLAUSES[code]?.[key];
  // r35 (RELAY-026): shared engine descriptions (< 10000) route first as "native:<n>", then raw 0 ("zero"), then the Stringid index.
  // A yes/no prompt chosen during resolution (effectChosen -> focusDescription) has no title of its own; then the
  // activation's own description (context.description) is tried. The containment check below still applies.
  const titleKey=v=>{let m;try{m=BigInt(v??0)}catch{return null}if(m===0n)return 'zero';if(m<10000n)return 'native:'+m;const d=decodeEffectId(m);return d.code===(card.alias||code)||d.code===code?String(d.index):null};
- const titleOf=v=>{const k=titleKey(v);return k===null?null:pickTitle(EFFECT_TITLES[code]?.[k],context,location)};
- const mappedExtra=titleOf(n)||(context.description!=null&&String(context.description)!==String(n)?titleOf(context.description):null),extraClause=mappedExtra&&[mappedExtra.clause,mappedExtra.tcgClause].find(c=>c&&text.includes(c))||null;
+ const titleOf=v=>{const k=titleKey(v);return k===null?null:pickTitle(TITLE_PATCHES[code]?.[k]||EFFECT_TITLES[code]?.[k]||(k==='zero'&&ZERO_TITLES[code]?{variants:ZERO_TITLES[code]}:null),context,location)};
+ const mappedExtra=titleOf(n)||(context.description!=null&&String(context.description)!==String(n)?titleOf(context.description):null),extraClause=mappedExtra&&([mappedExtra.clause,mappedExtra.tcgClause].find(c=>c&&text.includes(c))||matchShownClause(text,mappedExtra.clause))||null;
  let excerpt=overrideExcerpt||EFFECT_ZONES[code]?.[key]?.[location]||clause||extraClause||(index!==null?text.match(focus[code]?.[index]||/^(?!)$/)?.[0]?.trim():null);
  // A single non-persistent Spell/Trap activation with a zero description uses
  // its printed text as a whole; it has no indexed clause to invent.
@@ -64,11 +67,33 @@ export function effectFocus(code,description,db,context={}){
  if(mappedExtra?.title&&extraClause&&fullExcerpt&&extraClause.includes(fullExcerpt))return {fullExcerpt,label:mappedExtra.title,text,excerpt,mapped:true,index,title:mappedExtra.title};
  return {fullExcerpt,label:whole||n===0n&&excerpt?(labels[code]?.zero||(context.type==='resolve'?'Resolving printed effect':'Printed activation effect')):mapped?label:card.name+' · '+(official&&!/Card interaction/i.test(official)?official:'Printed text preview'),text,excerpt:excerpt||(whole?text:preview),mapped,index};
 }
+// M6 (RELAY-599 F1, 11 Dec): the page shows the TCG wording (text-overrides-tcg.json) while the reviewed clauses quote
+// the bundled database wording, so "True Light", "Graceful & Skull Dice", "Dark Time Wizard" and others lost their effect
+// name in the response window. Find the same clause in the shown text: the contiguous run of 1-4 sentences / bullet lines
+// whose words match the reviewed clause best (Dice score >= 0.8, a unique best). Returns a literal slice of the shown text,
+// or null. The effect itself is still chosen by its engine Stringid; this only places the highlight on the shown wording.
+const wordsOf=s=>String(s).toLowerCase().replace(/[“”"'’]/g,'').match(/[a-z0-9]+/g)||[];
+export function matchShownClause(text,clause){
+ if(!text||!clause)return null;if(text.includes(clause))return clause;
+ const want=wordsOf(clause);if(want.length<3)return null;
+ const units=[];const re=/[^\r\n]*?(?:[.;:](?=\s|$)|$)/g;let m;
+ for(const line of text.matchAll(/[^\r\n]+/g)){const base=line.index;re.lastIndex=0;const str=line[0];
+  while((m=re.exec(str))&&m.index<str.length){if(!m[0].length){re.lastIndex++;continue}const lead=m[0].match(/^\s*/)[0].length;if(m[0].trim())units.push({start:base+m.index+lead,end:base+m.index+m[0].length})}}
+ const bag=a=>{const b=new Map();for(const w of a)b.set(w,(b.get(w)||0)+1);return b},wb=bag(want);
+ const spans=[];
+ for(let i=0;i<units.length;i++)for(let j=i;j<Math.min(units.length,i+4);j++){
+  const a=units[i].start,b=units[j].end,got=wordsOf(text.slice(a,b)),gb=bag(got);let both=0;for(const [w,c] of gb)both+=Math.min(c,wb.get(w)||0);
+  spans.push({a,b,score:2*both/(got.length+want.length)});
+ }
+ spans.sort((x,y)=>y.score-x.score);const best=spans[0],rival=best&&spans.find(x=>x.b<=best.a||x.a>=best.b),second=rival?.score||0;
+ // A near-tie with a span elsewhere in the text means the clause is ambiguous there: no highlight rather than a guess.
+ return best&&best.score>=0.8&&best.score-second>=0.05?text.slice(best.a,best.b).trim():null;
+}
 // r35: a context-dependent record (several effects share one description) picks its variant by effect location,
 // chain link number or event type; with no matching context there is no title.
 function pickTitle(entry,context,location){
  if(!entry?.variants)return entry||null;
- const ok=v=>(!v.loc||v.loc.includes(location))&&(!v.chain||context.chain>=v.chain[0]&&context.chain<=v.chain[1])&&(!v.types||v.types.includes(context.type));
+ const ok=v=>(!v.loc||v.loc.includes(location))&&(!v.window||v.window===context.window)&&(!v.chain||context.chain>=v.chain[0]&&context.chain<=v.chain[1])&&(!v.types||v.types.includes(context.type));
  return entry.variants.find(ok)||null;
 }
 export function effectMarkup(effect,escape){

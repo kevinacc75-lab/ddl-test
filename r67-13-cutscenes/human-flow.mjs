@@ -11,20 +11,27 @@ export function promptSignature(ctx,state,count,mode){
  return [mode||'',ctx?.ai?'ai':'human',ctx?.disabled?'off':'on',state?.revision??'',p?.type??'',p?.forced?'forced':'opt',count??0,state?.finished?'done':'live'].join('|');
 }
 
-export function describeChainCandidate(candidate,db,choices=[],index=0){
+export function describeChainCandidate(candidate,db,choices=[],index=0,extra={}){
  const card=db?.[candidate?.code]||null,cardName=card?.name||'Card';
  const native=String(choices?.[index]?.detail||'');
- const fx=card?effectFocus(candidate.code,candidate.description,db,{location:candidate.location}):null;
+ const fx=card?effectFocus(candidate.code,candidate.description,db,{location:candidate.location,window:'chain',chain:extra.chain}):null;
  // Opening's native activation has no Stringid: its verified zero clause is
  // already in EFFECT_CLAUSES. Do not reinterpret other missing IDs as index 0.
  const openingZero=candidate?.code===36637374&&String(candidate?.description)==='0';
- const mapped=!!(fx&&fx.mapped&&!fx.noEffect&&(openingZero||fx.title||fx.index!==null&&fx.index!==undefined));/* r35: a RELAY-026 title is an exact-clause match, also for raw 0 / shared descriptions */
+ /* M6 (RELAY-599 F1): a reviewed "no printed effect resolves" label names exactly what the activation does, so it is shown too. */const mapped=!!(fx&&fx.mapped&&(fx.noEffect&&fx.label||(openingZero||fx.title||fx.index!==null&&fx.index!==undefined)));/* r35: a RELAY-026 title is an exact-clause match, also for raw 0 / shared descriptions */
  const where=LOC[candidate?.location]||'';
+ // M6 (RELAY-599 F1, Kevy "tell me which effect"): with no reviewed clause, the card database's own name for this exact
+ // engine effect (its Stringid hint string) still says which effect it is. The highlight stays off; full text stays.
+ const hint=!mapped&&fx&&fx.index!==null&&fx.index!==undefined?String(card?.strings?.[fx.index]||'').trim():'';
+ // A Normal / Quick-Play Spell or Normal Trap offered from the hand or S/T zone with no other name is its own activation.
+ const t=card?.type||0,plainCard=!!card&&(t&(2|4))&&!(t&(131072|262144|524288))&&(candidate?.location===2||candidate?.location===8);
+ const named=!!hint&&!/^Affected by|^Afected by/i.test(hint)&&hint.length<=160;
+ const own=!mapped&&!named&&plainCard?'Activate the card · its printed effect':'';
  return {
   code:candidate?.code,cardName,locationLabel:where,
-  effectLabel:mapped?fx.label:UNMAPPED,
-  clauseStatus:mapped?'mapped':'unmapped',
-  clauseNote:mapped?'':'Exact clause not mapped.',
+  effectLabel:mapped?fx.label:named?hint.replace(/[;:]$/,''):own||UNMAPPED,
+  clauseStatus:mapped?'mapped':named||own?'named':'unmapped',
+  clauseNote:mapped||named||own?'':'Exact clause not mapped.',
   nativeLabel:native,
   fullText:card?.desc||'Read the card’s printed effect.'
  };
@@ -34,7 +41,7 @@ function candidatesOf(state,choices,db){
  const selects=state.prompt.selects||[],copies=new Map(),physical=new Map();
  for(const c of selects){const k=c.code+':'+(c.controller??'');const set=physical.get(k)||[];const pk=(c.location??'')+':'+(c.sequence??'');if(!set.includes(pk))set.push(pk);physical.set(k,set)}
  return selects.map((c,i)=>{
-  const info=describeChainCandidate(c,db,choices,i),k=c.code+':'+(c.controller??''),set=physical.get(k),n=set.indexOf((c.location??'')+':'+(c.sequence??''))+1;
+  const info=describeChainCandidate(c,db,choices,i,{chain:(state.chain?.length||0)+1}),k=c.code+':'+(c.controller??''),set=physical.get(k),n=set.indexOf((c.location??'')+':'+(c.sequence??''))+1;
   return {...info,index:i,controller:c.controller,location:c.location,sequence:c.sequence,copy:set.length>1?n:0,
    displayCardName:set.length>1?info.cardName+' (copy '+n+')':info.cardName,response:{type:R.SELECT_CHAIN,index:i}};
  });
@@ -69,7 +76,7 @@ export function shouldAutoOpenDecision({state,isAi,disabled,mode,sig,lastOpenedS
 
 export function renderChainChoicesHTML(model,img=()=>'',name=c=>String(c)){
  if(!model)return '';
- const prior=model.priorContext?`<p class="chain-prior">Chain Link ${esc(model.priorContext.chainSize)}: ${esc(model.priorContext.name)}</p>`:'';
+ const prior=model.priorContext?`<p class="chain-prior" data-chain-link="${esc(model.priorContext.chainSize)}" data-chain-name="${esc(model.priorContext.name)}" title="${esc(model.priorContext.name)} (Chain Link ${esc(model.priorContext.chainSize)})">Respond to: ${esc(String(model.priorContext.name).replace(/\s*#\d+\s*\(Deck [AB]\)\s*$/,''))}</p>`/* 2100 (dot RELAY-637 row 7): the visible line drops the internal "#n (Deck X)" suffix so the card name gets the space; title and accessible name keep the full identity */:'';/* 12 Dec (dot RELAY-628 row 1): plain words for a new player; the Chain Link number stays in the title, the accessible name and the choice header */
  const pass=model.passResponse?`<button type="button" class="choice chain-pass" data-chain-pass="true">${esc(model.passLabel)}</button>`:'';
  const inspect=c=>c.code?`<span class="inspect" data-inspect="${esc(c.code)}" role="button" tabindex="0" aria-label="Inspect ${esc(name(c.code))}">ⓘ</span>`:'';
  const card=c=>`${img(c.code)}<span class="choice-text"><b>${esc(c.displayCardName)}</b><small>${esc(c.locationLabel)}${c.locationLabel?' · ':''}${esc(c.effectLabel)}${c.clauseNote?' · '+esc(c.clauseNote):''}</small></span>`;/* r23 (LOW-432-1 chain, RELAY-446): Inspect is a sibling of the answer button, so a queued (disabled) answer no longer swallows the tap */

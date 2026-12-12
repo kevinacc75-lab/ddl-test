@@ -671,7 +671,7 @@
       "Do not chain": "Passing lets the search resolve. This is the response window you Set the Spell for."
      },
      "right": "The Spell was Set on your turn. You can chain it now to destroy Lode before it resolves.",
-     "show": "Chain The Fallen & The Virtuous. The lesson picks the cost and target."
+     "show": "Chain The Fallen & The Virtuous. The lesson picks which monster to send and the target."
     }
    ],
    "recap": [
@@ -793,9 +793,9 @@
      ],
      "prompt": "Your Spell is Set and their field is empty. What now?",
      "hint": "Keep Mirrorjade’s banish for a threat. You don’t have to use every effect right away.",
-     "wrong": "There’s no opposing monster to remove. Spending your banish now costs you that answer.",
+     "wrong": "There’s no opposing monster to remove. Mirrorjade can’t use this effect again next turn, so spending it now leaves you without it on their turn.",
      "wrongBy": {
-      "Activate · Mirrorjade the Iceblade Dragon": "There’s no opposing monster to remove. Spending your banish now costs you that answer."
+      "Activate · Mirrorjade the Iceblade Dragon": "There’s no opposing monster to remove. Mirrorjade can’t use this effect again next turn, so spending it now leaves you without it on their turn."
      },
      "right": "End your turn with both answers ready for when they commit.",
      "show": "Choose End turn. Watch what the opponent adds to their hand."
@@ -810,9 +810,9 @@
      ],
      "prompt": "Unicorn is searching. For this drill, spend Mirrorjade now or wait?",
      "hint": "Let this search through. Watch whether they commit a Spell that needs Unicorn to stay on field.",
-     "wrong": "Removing Unicorn now is legal, but this drill saves Mirrorjade until their Spell picks its target.",
+     "wrong": "Removing Unicorn now is legal, but it wouldn’t stop this search. This drill saves Mirrorjade until their Spell picks its target.",
      "wrongBy": {
-      "Chain · Mirrorjade the Iceblade Dragon": "Removing Unicorn now is legal, but this drill saves Mirrorjade until their Spell picks its target."
+      "Chain · Mirrorjade the Iceblade Dragon": "Removing Unicorn now is legal, but it wouldn’t stop this search. This drill saves Mirrorjade until their Spell picks its target."
      },
      "right": "Wait for the follow-up. You can still answer after the Spell commits to Unicorn.",
      "show": "Choose Do not chain. This is the drill’s plan, not a rule to always let Unicorn search."
@@ -826,7 +826,7 @@
       "Do not chain"
      ],
      "prompt": "Kashtiratheosis targeted Unicorn. Use Mirrorjade now or pass?",
-     "hint": "If Unicorn leaves before that Spell resolves, it can’t use Unicorn to check Attributes.",
+     "hint": "Banish Unicorn first. No target, no summon.",
      "wrong": "Passing lets the Spell try to summon another monster from the Deck.",
      "wrongBy": {
       "Do not chain": "Passing lets the Spell try to summon another monster from the Deck."
@@ -838,11 +838,257 @@
    "recap": [
     "Set your Quick-Play before their turn if you want to use it on their turn.",
     "In this drill you saved Mirrorjade until Kashtiratheosis targeted Unicorn.",
-    "Banish Unicorn before the Spell resolves, so it cannot use Unicorn to find a different Attribute."
+    "Banish Unicorn in response, before the Spell resolves. Its target is gone, so the Spell can’t Special Summon anything."
    ],
    "recapSummary": "Unicorn is banished. Your Quick-Play is still Set, and both players have 8,000 LP.",
    "readyWhen": "You can name the card you held, the move you waited for and why removing its target mattered.",
    "nextTeaser": "Next: put the turn together.",
+   "next": "guided-10",
+   "end": {},
+   "_credit": "Authored by ChatGPT - pending Seto/team fact check"
+  },
+  "guided-10": {
+   "lesson": 10,
+   "title": "Play your first duel: set up and defend",
+   "shortTitle": "Set up and defend",
+   "intro": "Part 1 of your first complete duel. Put a threat on the field and keep a backup.",
+   "goal": "Stop the summon from Kashtiratheosis and keep Mirrorjade ready for your next turn.",
+   "setup": "You go first against Sealed Horizon. The drill handles card targets and the Fusion setup.",
+   "choices": [
+    {
+     "at": 0,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Normal Summon · Aluber the Jester of Despia",
+     "options": [
+      "Normal Summon · Aluber the Jester of Despia",
+      "Set monster · Aluber the Jester of Despia"
+     ],
+     "prompt": "Start with Aluber face-up. Which action does that?",
+     "hint": "Choose Normal Summon to put Aluber face-up.",
+     "wrong": "Setting Aluber does not start its summon effect.",
+     "wrongBy": {
+      "Set monster · Aluber the Jester of Despia": "Setting Aluber does not start its summon effect."
+     },
+     "right": "Normal Summon Aluber. The drill uses its effect to get Branded Fusion.",
+     "show": "Choose Normal Summon. The drill picks the zone."
+    },
+    {
+     "at": 10,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Activate · Branded Fusion",
+     "options": [
+      "Activate · Branded Fusion",
+      "End turn"
+     ],
+     "prompt": "Aluber found Branded Fusion. How do you build your first threat?",
+     "hint": "Branded Fusion is in your hand. Use it before you pass.",
+     "wrong": "You can end the turn, but you would leave your main threat unbuilt.",
+     "wrongBy": {
+      "End turn": "You can end the turn, but you would leave your main threat unbuilt."
+     },
+     "right": "Use Branded Fusion. The drill turns Lubellion into Mirrorjade.",
+     "show": "Choose Activate Branded Fusion. The drill handles the materials."
+    },
+    {
+     "at": 30,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Set · The Fallen & The Virtuous",
+     "options": [
+      "Set · The Fallen & The Virtuous",
+      "End turn"
+     ],
+     "prompt": "How do you prepare your Quick-Play Spell for their turn?",
+     "hint": "Set it now so you can use it in a legal window next turn.",
+     "wrong": "Ending now leaves it in your hand, where it cannot respond on their turn.",
+     "wrongBy": {
+      "End turn": "Ending now leaves it in your hand, where it cannot respond on their turn."
+     },
+     "right": "Set the Quick-Play so it is ready for a later turn.",
+     "show": "Choose Set. The drill picks the zone."
+    },
+    {
+     "at": 34,
+     "kind": "SELECT_IDLECMD",
+     "answer": "End turn",
+     "options": [
+      "End turn",
+      "Activate · Mirrorjade the Iceblade Dragon"
+     ],
+     "prompt": "Your Spell is Set. How do you keep both answers ready?",
+     "hint": "Their field is empty. Save Mirrorjade and pass the turn.",
+     "wrong": "Spending Mirrorjade now costs you an answer before they show a threat.",
+     "wrongBy": {
+      "Activate · Mirrorjade the Iceblade Dragon": "Spending Mirrorjade now costs you an answer before they show a threat."
+     },
+     "right": "End turn. You still have a Set Spell and Mirrorjade.",
+     "show": "Choose End turn to let them play."
+    },
+    {
+     "at": 49,
+     "kind": "SELECT_CHAIN",
+     "answer": "Do not chain",
+     "options": [
+      "Do not chain",
+      "Chain · Mirrorjade the Iceblade Dragon"
+     ],
+     "prompt": "Unicorn is searching. For this drill, do you spend Mirrorjade or wait?",
+     "hint": "Wait for a Spell that commits to a monster already on the field.",
+     "wrong": "Banish now is legal. This drill saves Mirrorjade and waits for their Spell.",
+     "wrongBy": {
+      "Chain · Mirrorjade the Iceblade Dragon": "Banish now is legal. This drill saves Mirrorjade and waits for their Spell."
+     },
+     "right": "Wait. Watch which monster the opponent’s summon Spell targets.",
+     "show": "Choose Do not chain. This is a plan for this replay, not every duel."
+    },
+    {
+     "at": 64,
+     "kind": "SELECT_CHAIN",
+     "answer": "Chain · The Fallen & The Virtuous",
+     "options": [
+      "Chain · The Fallen & The Virtuous",
+      "Do not chain"
+     ],
+     "prompt": "They targeted Unicorn. Which answer stops the summon and saves Mirrorjade?",
+     "hint": "Destroy Unicorn with your Set Quick-Play before their Spell resolves.",
+     "wrong": "Passing lets Kashtiratheosis try to summon another monster.",
+     "wrongBy": {
+      "Do not chain": "Passing lets Kashtiratheosis try to summon another monster."
+     },
+     "right": "Chain the Set Spell. Unicorn leaves, so their Spell cannot summon from the Deck.",
+     "show": "Chain The Fallen & The Virtuous. The drill picks which monster to send and the target."
+    }
+   ],
+   "recap": [
+    "Start with Aluber and Branded Fusion to build Mirrorjade.",
+    "Set the Quick-Play before their turn. Use it when the summon Spell targets Unicorn.",
+    "Keep Mirrorjade for the monster that survives."
+   ],
+   "recapSummary": "Their summon Spell resolved without summoning. The Ascended of Thunder is still on their field, and they paid 3,000 LP to Special Summon it, so they are at 5,000 LP.",
+   "readyWhen": "You can say which answer you used and which one you saved.",
+   "next": "guided-10b",
+   "nextTeaser": "Next: finish this duel.",
+   "end": {},
+   "_credit": "Authored by ChatGPT - pending Seto/team fact check"
+  },
+  "guided-10b": {
+   "lesson": 10,
+   "title": "Play your first duel: close it out",
+   "shortTitle": "Close it out",
+   "intro": "Part 2 of your first complete duel. The drill replays the first half, then you take over.",
+   "goal": "Use the answer you saved, then finish the duel with direct attacks.",
+   "setup": "When you take over, your opponent has 5,000 LP. They paid 3,000 LP to Special Summon The Ascended of Thunder.",
+   "choices": [
+    {
+     "at": 78,
+     "kind": "SELECT_OPTION",
+     "answer": "Special Summon it",
+     "options": [
+      "Special Summon it",
+      "Add the card(s) to your hand"
+     ],
+     "prompt": "Titaniklad found White Dragon. How do you put it on the field now?",
+     "hint": "Titaniklad can summon the card it found rather than adding it to your hand.",
+     "wrong": "Adding it is legal, but this drill wants an attacker ready for your next turn.",
+     "wrongBy": {
+      "Add the card(s) to your hand": "Adding it is legal, but this drill wants an attacker ready for your next turn."
+     },
+     "right": "Special Summon it. White Dragon will also help bring out Ecclesia.",
+     "show": "Choose Special Summon it. The drill picks the zone and position."
+    },
+    {
+     "at": 94,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Activate · Mirrorjade the Iceblade Dragon",
+     "options": [
+      "Activate · Mirrorjade the Iceblade Dragon",
+      "Enter Battle Phase"
+     ],
+     "prompt": "Their monster blocks direct attacks. How do you clear it before battle?",
+     "hint": "Banish it with Mirrorjade. Destroy it and they gain 5,000 LP.",
+     "wrong": "Going to Battle now leaves a monster between you and their Life Points.",
+     "wrongBy": {
+      "Enter Battle Phase": "Going to Battle now leaves a monster between you and their Life Points."
+     },
+     "right": "Use Mirrorjade to banish their monster. The attack lane is clear.",
+     "show": "Activate Mirrorjade. The drill picks the cost and banishes their monster."
+    },
+    {
+     "at": 101,
+     "kind": "SELECT_IDLECMD",
+     "answer": "Enter Battle Phase",
+     "options": [
+      "Enter Battle Phase",
+      "End turn"
+     ],
+     "prompt": "Their field is clear. Which phase lets you attack now?",
+     "hint": "You have more total ATK than their remaining Life Points.",
+     "wrong": "Ending the turn gives up a chance to win now.",
+     "wrongBy": {
+      "End turn": "Ending the turn gives up a chance to win now."
+     },
+     "right": "Enter Battle Phase. Your monsters can attack directly in this position.",
+     "show": "Choose Enter Battle Phase."
+    },
+    {
+     "at": 103,
+     "kind": "SELECT_BATTLECMD",
+     "answer": "Attack · Mirrorjade the Iceblade Dragon",
+     "options": [
+      "Attack · Mirrorjade the Iceblade Dragon",
+      "Enter Main Phase 2"
+     ],
+     "prompt": "Start your direct attacks. Which attacker deals 3,000?",
+     "hint": "Mirrorjade has 3,000 ATK. The opponent has no monsters to intercept it.",
+     "wrong": "Entering Main Phase 2 ends battle before you deal damage.",
+     "wrongBy": {
+      "Enter Main Phase 2": "Entering Main Phase 2 ends battle before you deal damage."
+     },
+     "right": "Attack with Mirrorjade for 3,000. Keep attacking while you have damage left.",
+     "show": "Choose Attack with Mirrorjade."
+    },
+    {
+     "at": 118,
+     "kind": "SELECT_BATTLECMD",
+     "answer": "Attack · Aluber the Jester of Despia",
+     "options": [
+      "Attack · Aluber the Jester of Despia",
+      "Enter Main Phase 2"
+     ],
+     "prompt": "Which 1,800 ATK attacker comes next in this drill?",
+     "hint": "Pick Aluber. White Dragon will take the last attack in this replay.",
+     "wrong": "Going to Main Phase 2 skips the rest of your attacks.",
+     "wrongBy": {
+      "Enter Main Phase 2": "Going to Main Phase 2 skips the rest of your attacks."
+     },
+     "right": "Attack with Aluber for 1,800, then check how much LP remains.",
+     "show": "Choose Attack with Aluber."
+    },
+    {
+     "at": 133,
+     "kind": "SELECT_BATTLECMD",
+     "answer": "Attack · Fallen of the White Dragon",
+     "options": [
+      "Attack · Fallen of the White Dragon",
+      "Enter Main Phase 2"
+     ],
+     "prompt": "Their LP are low. Which attack finishes this replay?",
+     "hint": "White Dragon has 1,800 ATK and can attack their Life Points directly.",
+     "wrong": "Main Phase 2 ends combat. You have a winning attack available now.",
+     "wrongBy": {
+      "Enter Main Phase 2": "Main Phase 2 ends combat. You have a winning attack available now."
+     },
+     "right": "White Dragon attacks directly and drops their LP to zero.",
+     "show": "Choose Attack with Fallen of the White Dragon."
+    }
+   ],
+   "recap": [
+    "Titaniklad’s End Phase effect put an attacker on your field before your turn. Look for effects like that.",
+    "Clear the remaining monster before declaring your direct attacks.",
+    "Check remaining LP after each attack. You stop once the duel is over."
+   ],
+   "recapSummary": "Mirrorjade, Aluber and White Dragon ended the duel at 8,000 LP to 0.",
+   "readyWhen": "You can explain why saving Mirrorjade in Part 1 mattered for Part 2.",
+   "nextTeaser": "Next: practise a duel without the script.",
    "end": {},
    "_credit": "Authored by ChatGPT - pending Seto/team fact check"
   }

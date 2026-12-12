@@ -466,4 +466,26 @@ body[data-theme=showtime]:not([data-graphics=smooth]):has(#event-stage.live[data
 body[data-theme=showtime] #duel-quickbar button{background:var(--ph-ink);color:var(--ph-paper);border:0;border-radius:0;font:italic 900 12px/1 var(--st-head,var(--font-display));
  clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);padding:10px 16px;filter:drop-shadow(3px 3px 0 var(--ph-red))}
 body[data-theme=showtime] #duel-quickbar button[aria-pressed=true]{background:var(--ph-red);color:#fff}
-
+/* dot RELAY-587 2b (11 Dec): Watch at Learning pace, upright phone. One route caption in a lane under the effect card; the
+   CARD / EFFECT / RESOLVE row moves down to make the lane (the effect text keeps its size). Word + icon, not colour alone. */
+#event-stage.lr-lane #effect-sequence{translate:0 var(--lr-lane-shift,0px)}
+/* 11 Dec 18:30 (Claude, dot RELAY-592 row 1): in that upright-phone lane the card scene is painted above the board's moving
+   pictures, so flying cards, route lines, field zone badges (DISCARDED / SENT TO GY), summon light columns and chain hexes pass
+   behind the effect text instead of across it. They still show on the board outside the scene panel. The spotlight scene is
+   normally z 22 (below #fx-layer 40) so cards fly over it on tablets; that is unchanged outside this lane. Coin / dice chips,
+   LP bursts and the final-blow picture keep their place. The lane caption (z 47) stays on top. Display only. */
+#event-stage.live.lr-lane:not([hidden]){z-index:45}
+#event-stage.live.lr-lane:not([hidden])~:is(.dlfx-zonetag,.dlfx-pillar,.dlfx-chain,.dlfx-slash,.dlfx-slashtag),
+#event-stage.live.lr-lane:not([hidden])~* :is(.dlfx-zonetag,.dlfx-pillar,.dlfx-chain,.dlfx-slash,.dlfx-slashtag){z-index:41}
+.lr-caption{position:fixed;z-index:47;pointer-events:none;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 10px;overflow:hidden;white-space:nowrap;background:#07070c;color:#fff;border:2px solid var(--lr-color);border-radius:6px;box-shadow:3px 3px 0 var(--lr-color);opacity:0;animation:lr-cap-in .2s ease-out forwards}
+.lr-caption b{flex:none;font:900 15px/1 "Bebas Neue","Arial Black",system-ui,sans-serif;letter-spacing:.06em;color:var(--lr-color)}
+.lr-caption span{min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 12px/1 system-ui,sans-serif;color:#f1f5f9}
+.lr-caption.lr-cost{border-style:dashed}
+@media (prefers-reduced-motion:reduce){.lr-caption{animation:none!important;opacity:1}}
+/* 12 Dec 03:00 (Claude, dot RELAY-607 row 3): the caption borrowed the name "lr-in", and r53-learn.css (loaded later) redefines
+   lr-in with a 10 px slide and a .94 scale, so the caption's entrance dipped 2-4 px into the CARD / EFFECT / RESOLVE row.
+   Its own fade-only keyframe keeps it inside its lane for the whole entrance. */
+@keyframes lr-cap-in{from{opacity:0}to{opacity:1}}
+/* dot RELAY-607 row 4: while the lane caption names the move, the dim route line behind the card scene is hidden (the
+   caption and the duel journal still carry the move; zone glows stay). Upright-phone Learning Watch only. */
+body:has(> .lr-caption) > * .lr-route.lr-docked,body:has(> .lr-caption) > .lr-route.lr-docked{visibility:hidden}

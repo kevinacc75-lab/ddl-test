@@ -6,7 +6,10 @@ export function chainLabel(e){const n=Number(e.chain??e.count);const cl=Number.i
 export function createDuelPolish({options=()=>({}),doc=document,win=window}={}){
  const media=win.matchMedia?.('(prefers-reduced-motion: reduce)');let bar,phase,pill,view=0,key=null,ready=false,lastPhase='',disposed=false,generation=0,anchor=-1,terminal=false;
  if(!doc.getElementById('ddl-polish-style')){const link=doc.createElement('link');link.id='ddl-polish-style';link.rel='stylesheet';link.href=new URL('./css/duel-polish.css',import.meta.url).href;doc.head?.append(link);}
- const animations=new Set(),rings=new Map(),nodes=new Set();let clearPill;
+ const animations=new Set(),rings=new Map(),nodes=new Set();let clearPill,pending=0;
+ /* 12 Dec (dot RELAY-628 row 1, Claude build 1800): while the duel's own snapshot holds an unresolved Chain Link (for example the sheet is asking you to respond to it), an idle pill shows that pending link instead of "No active chain". Display only: read from the accepted snapshot's chain length; event labels (Building / Resolving / Negated) still win while they are showing. */
+ function idlePill(){if(!pill)return;if(pending>0){pill.textContent='Chain pending';pill.dataset.stage='pending'}else {pill.textContent='No active chain';delete pill.dataset.stage}}
+ function syncChain(st){const n=Array.isArray(st?.chain)&&!st.finished&&!terminal?st.chain.length:0;pending=n;if(!pill)return;const idle=!pill.dataset.stage||pill.dataset.stage==='pending'||pill.dataset.stage==='chainEnd';if(n>0&&idle)idlePill();else if(n===0&&pill.dataset.stage==='pending')idlePill()}
  const policy=()=>polishPolicy(options(),!!media?.matches);
  function cancel(){generation++;for(const a of animations)a.cancel();animations.clear();for(const n of nodes)n.remove();nodes.clear();rings.clear();clearTimeout(clearPill);}
  function mount(){if(bar?.isConnected)return true;const lane=doc.querySelector('.arena-surface .midline');if(!lane)return false;
@@ -32,9 +35,9 @@ export function createDuelPolish({options=()=>({}),doc=document,win=window}={}){
   const label=chainLabel(e);if(label){clearTimeout(clearPill);pill.textContent=label;pill.dataset.stage=e.type;animate(pill,[{opacity:.35,transform:'translateY(2px)'},{opacity:1,transform:'translateY(0)'}],160)}
   if(e.type==='activate'){const gen=generation;queueMicrotask(()=>{if(ready&&!disposed&&gen===generation)ring(e)})}
   if(e.type==='negate'){const n=rings.get(e.chain);if(n)n.classList.add('is-negated')}
-  if(e.type==='chainEnd'){generation++;clearRings();if(!p.instant)clearPill=setTimeout(()=>{pill.textContent='No active chain';delete pill.dataset.stage},Math.round(900*p.scale));else {pill.textContent='No active chain';delete pill.dataset.stage}}
+  if(e.type==='chainEnd'){generation++;clearRings();if(!p.instant)clearPill=setTimeout(idlePill,Math.round(900*p.scale));else idlePill()}
   if(e.type==='move'){generation++;const hit=[e.from,e.to].filter(Boolean).map(s=>[s.controller,s.location,s.sequence].join(':'));for(const [id,n]of rings)if(hit.includes(n.dataset.ringSlot)){n.remove();nodes.delete(n);rings.delete(id)}}
-  if(e.type==='turn'||e.type==='win'){generation++;clearRings();clearTimeout(clearPill);pill.textContent='No active chain';delete pill.dataset.stage;if(e.type==='win'){terminal=true;lastPhase='';phase.textContent='Duel complete';delete phase.dataset.battle;stage('')}}
+  if(e.type==='turn'||e.type==='win'){generation++;clearRings();clearTimeout(clearPill);if(e.type==='win')pending=0;idlePill();if(e.type==='win'){terminal=true;lastPhase='';phase.textContent='Duel complete';delete phase.dataset.battle;stage('')}}
  }
  function onLp({detail:d}){if(!ready||disposed||d?.type!=='start')return;const p=policy(),e=d.event;if(!p.enabled||p.instant||!e||![0,1].includes(e.player))return;
   const host=doc.querySelector(e.player===view?'#my-lp':'#opp-lp');if(!host)return;
@@ -43,9 +46,9 @@ export function createDuelPolish({options=()=>({}),doc=document,win=window}={}){
   if(a)a.finished.catch(()=>{}).finally(()=>{frame.remove();nodes.delete(frame)});else {frame.remove();nodes.delete(frame)}
   // Existing createLpFx owns count-up/count-down, timing, sound and authoritative final values.
  }
- function reset(){ready=false;key=null;lastPhase='';anchor=-1;terminal=false;cancel();if(phase){phase.textContent='Duel ready';delete phase.dataset.battle}if(pill){pill.textContent='Chain details in panel';delete pill.dataset.stage}}
+ function reset(){ready=false;key=null;pending=0;lastPhase='';anchor=-1;terminal=false;cancel();if(phase){phase.textContent='Duel ready';delete phase.dataset.battle}if(pill){pill.textContent='Chain details in panel';delete pill.dataset.stage}}
  function configure(){cancel();const p=policy();if(bar)bar.hidden=!p.enabled;doc.body.classList.toggle('ddl-polish-enabled',p.enabled&&!!bar?.isConnected);}
- function accept(msg){if(disposed||!msg?.state)return;const next=[msg.human?.epoch??0,msg.match?.seed??'',msg.mode].join(':');if(key!==next){reset();key=next}else if((msg.view??0)!==view)cancel();/* same duel, other seat: drop decorations as before, keep the phase */view=msg.view??0;ready=true;mount();if(bar)bar.hidden=!policy().enabled;syncPhase(msg.state,msg.lastEventId);}
+ function accept(msg){if(disposed||!msg?.state)return;const next=[msg.human?.epoch??0,msg.match?.seed??'',msg.mode].join(':');if(key!==next){reset();key=next}else if((msg.view??0)!==view)cancel();/* same duel, other seat: drop decorations as before, keep the phase */view=msg.view??0;ready=true;mount();if(bar)bar.hidden=!policy().enabled;syncPhase(msg.state,msg.lastEventId);syncChain(msg.state);}
  // F4 (RELAY-330, Claude build): a seat-view change is the same duel, so it no longer resets the plate. After a reset the plate is taken from the
  // current duel state; 'Duel ready' only before turn 1; an unknown mid-duel phase is left blank until a verified phase arrives. Events still drive changes.
  // n3 (RELAY-334, F4 r3): the newest accepted snapshot's known phase is painted before its prompt. Ordering = event ids: a snapshot covers events up to
